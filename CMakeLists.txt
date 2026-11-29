@@ -8,7 +8,10 @@ else()
   set(NOT_SUBPROJECT OFF)
 endif()
 
-set_property(GLOBAL PROPERTY USE_FOLDERS ON)
+get_property(_catch2_use_folders_set GLOBAL PROPERTY USE_FOLDERS SET)
+if(NOT _catch2_use_folders_set)
+  set_property(GLOBAL PROPERTY USE_FOLDERS ON)
+endif()
 
 option(CATCH_INSTALL_DOCS "Install documentation alongside library" ON)
 option(CATCH_INSTALL_EXTRAS "Install extras (CMake scripts, debugger helpers) alongside library" ON)
