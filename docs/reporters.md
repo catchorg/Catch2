@@ -26,6 +26,17 @@ You can also select multiple reporters to be used at the same time.
 In that case you should read the [section on using multiple
 reporters](#multiple-reporters) to avoid any surprises from doing so.
 
+### JSON benchmark results
+
+> [Introduced](https://github.com/catchorg/Catch2/issues/2879) in Catch2 X.Y.Z
+
+The JSON reporter writes benchmarks into the containing section's `path`
+array with `"kind": "benchmark"`. Successful benchmarks include their
+configuration in `details` and timing statistics in `mean`,
+`standard-deviation`, and `outliers`. Timing values are in nanoseconds.
+Failed benchmarks include an `error` field instead. The benchmark's `path`
+array contains any assertions reported while the benchmark ran.
+
 
 <a id="multiple-reporters"></a>
 ## Using multiple reporters

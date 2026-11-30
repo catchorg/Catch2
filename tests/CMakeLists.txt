@@ -718,6 +718,13 @@ foreach(reporterName # "Automake" - the simple .trs format does not support any 
   )
 endforeach()
 
+add_test(NAME "Reporters:JSON:Benchmarks"
+  COMMAND Python3::Interpreter
+    "${CMAKE_CURRENT_LIST_DIR}/TestScripts/testJsonReporterBenchmarks.py"
+    "$<TARGET_FILE:SelfTest>"
+)
+set_tests_properties("Reporters:JSON:Benchmarks" PROPERTIES LABELS "uses-python")
+
 add_test(NAME "Bazel::RngSeedEnvVar::JustEnv"
   COMMAND
     $<TARGET_FILE:SelfTest> "Factorials are computed"
