@@ -1060,6 +1060,12 @@ ok {test-number} - enumInfo.lookup(3) == "{** unexpected enum value **}" for: {*
 ok {test-number} -  # SKIP 'This generator is empty'
 # Empty stream name opens cout stream
 ok {test-number} - Catch::makeStream( "" )->isConsole() for: true
+# Empty tag is an invalid test spec
+ok {test-number} - !(spec.hasFilters()) for: !false
+# Empty tag is an invalid test spec
+ok {test-number} - spec.getInvalidSpecs().size() == 1 for: 1 == 1
+# Empty tag is an invalid test spec
+ok {test-number} - spec.getInvalidSpecs().front() == "[]" for: "[]" == "[]"
 # EndsWith string matcher
 not ok {test-number} - testStringForMatching(), EndsWith( "Substring" ) for: "this string contains 'abc' as a substring" ends with: "Substring"
 # EndsWith string matcher
@@ -4874,5 +4880,5 @@ ok {test-number} - q3 == 23. for: 23.0 == 23.0
 ok {test-number} -
 # xmlentitycheck
 ok {test-number} -
-1..2445
+1..2448
 

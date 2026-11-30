@@ -141,6 +141,7 @@
 :test-result: PASS Directly creating an EnumInfo
 :test-result: SKIP Empty generators can SKIP in constructor
 :test-result: PASS Empty stream name opens cout stream
+:test-result: PASS Empty tag is an invalid test spec
 :test-result: FAIL EndsWith string matcher
 :test-result: PASS Enum backed by larger underlying type
 :test-result: PASS Enums can quickly have stringification enabled using CATCH_REGISTER_ENUM

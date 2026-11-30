@@ -214,7 +214,9 @@ namespace Catch {
     void TestSpecParser::addTagPattern() {
         auto token = preprocessPattern();
 
-        if (!token.empty()) {
+        if ( token.empty() ) {
+            m_testSpec.m_invalidSpecs.push_back( m_substring );
+        } else {
             // If the tag pattern is the "hide and tag" shorthand (e.g. [.foo])
             // we have to create a separate hide tag and shorten the real one
             if (token.size() > 1 && token[0] == '.') {
