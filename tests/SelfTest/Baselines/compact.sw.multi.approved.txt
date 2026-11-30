@@ -550,6 +550,13 @@ GeneratorsImpl.tests.cpp:<line number>: passed: c.get() == i + 1 for: 4 == 4
 GeneratorsImpl.tests.cpp:<line number>: passed: c.next() for: true
 GeneratorsImpl.tests.cpp:<line number>: passed: c.get() == 5 for: 5 == 5
 GeneratorsImpl.tests.cpp:<line number>: passed: !(c.next()) for: !false
+Reporters.tests.cpp:<line number>: passed: givenPos != std::string::npos for: 9
+!=
+18446744073709551615 (0x<hex digits>)
+Reporters.tests.cpp:<line number>: passed: thenPos != std::string::npos for: 31
+!=
+18446744073709551615 (0x<hex digits>)
+Reporters.tests.cpp:<line number>: passed: givenPos < thenPos for: 9 < 31
 Matchers.tests.cpp:<line number>: failed: testStringForMatching(), ContainsSubstring( "not there", Catch::CaseSensitive::No ) for: "this string contains 'abc' as a substring" contains: "not there" (case insensitive)
 Matchers.tests.cpp:<line number>: failed: testStringForMatching(), ContainsSubstring( "STRING" ) for: "this string contains 'abc' as a substring" contains: "STRING"
 Generators.tests.cpp:<line number>: passed: elem % 2 == 1 for: 1 == 1
@@ -2982,7 +2989,7 @@ InternalBenchmark.tests.cpp:<line number>: passed: med == 18. for: 18.0 == 18.0
 InternalBenchmark.tests.cpp:<line number>: passed: q3 == 23. for: 23.0 == 23.0
 Misc.tests.cpp:<line number>: passed:
 Misc.tests.cpp:<line number>: passed:
-test cases:  456 |  336 passed |  96 failed | 6 skipped | 18 failed as expected
-assertions: 2433 | 2232 passed | 158 failed | 43 failed as expected
+test cases:  457 |  337 passed |  96 failed | 6 skipped | 18 failed as expected
+assertions: 2436 | 2235 passed | 158 failed | 43 failed as expected
 
 

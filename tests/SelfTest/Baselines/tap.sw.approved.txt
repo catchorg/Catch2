@@ -1004,6 +1004,12 @@ ok {test-number} - c.next() for: true
 ok {test-number} - c.get() == 5 for: 5 == 5
 # ConcatGenerator
 ok {test-number} - !(c.next()) for: !false
+# Console reporter prints nested section durations in entry order
+ok {test-number} - givenPos != std::string::npos for: 9 != 18446744073709551615 (0x<hex digits>)
+# Console reporter prints nested section durations in entry order
+ok {test-number} - thenPos != std::string::npos for: 31 != 18446744073709551615 (0x<hex digits>)
+# Console reporter prints nested section durations in entry order
+ok {test-number} - givenPos < thenPos for: 9 < 31
 # Contains string matcher
 not ok {test-number} - testStringForMatching(), ContainsSubstring( "not there", Catch::CaseSensitive::No ) for: "this string contains 'abc' as a substring" contains: "not there" (case insensitive)
 # Contains string matcher
@@ -4885,5 +4891,5 @@ ok {test-number} - q3 == 23. for: 23.0 == 23.0
 ok {test-number} -
 # xmlentitycheck
 ok {test-number} -
-1..2445
+1..2448
 
