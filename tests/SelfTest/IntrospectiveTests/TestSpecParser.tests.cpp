@@ -53,3 +53,13 @@ TEST_CASE("Parsed tags are matched case insensitive",
 
     REQUIRE( spec.matches( testCase ) );
 }
+
+TEST_CASE( "Empty tag is an invalid test spec",
+           "[test-spec][test-spec-parser]" ) {
+    Catch::TagAliasRegistry registry;
+    auto spec = Catch::TestSpecParser( registry ).parse( "[]" ).testSpec();
+
+    REQUIRE_FALSE( spec.hasFilters() );
+    REQUIRE( spec.getInvalidSpecs().size() == 1 );
+    REQUIRE( spec.getInvalidSpecs().front() == "[]" );
+}
