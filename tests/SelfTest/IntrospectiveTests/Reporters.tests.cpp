@@ -21,6 +21,7 @@
 #include <catch2/matchers/catch_matchers_string.hpp>
 #include <catch2/reporters/catch_reporter_helpers.hpp>
 #include <catch2/reporters/catch_reporter_event_listener.hpp>
+#include <catch2/reporters/catch_reporter_console.hpp>
 #include <catch2/reporters/catch_reporter_streaming_base.hpp>
 #include <catch2/reporters/catch_reporter_multi.hpp>
 #include <catch2/internal/catch_move_and_forward.hpp>
@@ -154,6 +155,45 @@ TEST_CASE( "Reporter's write listings to provided stream", "[reporters]" ) {
 
 TEST_CASE("Reproducer for #2309 - a very long description past 80 chars (default console width) with a late colon : blablabla", "[console-reporter]") {
     SUCCEED();
+}
+
+TEST_CASE( "Console reporter prints nested section durations in entry order",
+           "[reporters][console-reporter]" ) {
+    Catch::ConfigData configData;
+    configData.showDurations = Catch::ShowDurations::Always;
+    Catch::Config config( configData );
+
+    auto stream = Catch::Detail::make_unique<StringIStream>();
+    auto& streamRef = *stream;
+    Catch::ConsoleReporter reporter( Catch::ReporterConfig{
+        &config,
+        CATCH_MOVE( stream ),
+        Catch::ColourMode::None,
+        Catch::Verbosity::Normal,
+        {} } );
+
+    Catch::SectionInfo given{ { "file.cpp", 1 }, "Given: outer" };
+    Catch::SectionInfo then{ { "file.cpp", 2 }, "Then: inner" };
+
+    reporter.sectionStarting( given );
+    reporter.sectionStarting( then );
+    reporter.sectionEnded(
+        { Catch::SectionInfo{ { "file.cpp", 2 }, "Then: inner" },
+          Catch::Counts{},
+          0.1,
+          false } );
+    reporter.sectionEnded(
+        { Catch::SectionInfo{ { "file.cpp", 1 }, "Given: outer" },
+          Catch::Counts{},
+          0.2,
+          false } );
+
+    auto const output = streamRef.str();
+    auto const givenPos = output.find( "Given: outer" );
+    auto const thenPos = output.find( "Then: inner" );
+    REQUIRE( givenPos != std::string::npos );
+    REQUIRE( thenPos != std::string::npos );
+    CHECK( givenPos < thenPos );
 }
 
 namespace {
