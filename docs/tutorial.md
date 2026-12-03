@@ -12,11 +12,22 @@
 
 ## Getting Catch2
 
-Ideally you should be using Catch2 through its [CMake integration](cmake-integration.md#top).
-Catch2 also provides pkg-config files and two file (header + cpp)
-distribution, but this documentation will assume you are using CMake. If
-you are using the two file distribution instead, remember to replace
-the included header with `catch_amalgamated.hpp` ([step by step instructions](migrate-v2-to-v3.md#how-to-migrate-projects-from-v2-to-v3)).
+With CMake, the examples below use `Catch2::Catch2WithMain`, which provides
+the default test runner. See the [CMake target examples](cmake-integration.md#cmake-targets)
+for how to link it.
+
+For a build without CMake, download `catch_amalgamated.hpp` and
+`catch_amalgamated.cpp` from the same [Catch2 release](https://github.com/catchorg/Catch2/releases).
+Save both next to your `test.cpp` and use `#include "catch_amalgamated.hpp"`
+in your test file. With a GCC- or Clang-style compiler, compile both source
+files and run the test executable.
+
+```sh
+c++ -std=c++14 test.cpp catch_amalgamated.cpp -o tests
+./tests
+```
+
+Catch2 also provides [pkg-config files](ci-and-misc.md#pkg-config) for an installed library.
 
 
 ## Writing tests
