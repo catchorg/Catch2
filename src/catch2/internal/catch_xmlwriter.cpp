@@ -104,10 +104,12 @@ namespace {
             default:
                 // Check for control characters and invalid utf-8
 
-                // Escape control characters in standard ascii
+                // Escape control characters in standard ascii. Only tab, line
+                // feed and carriage return are valid XML 1.0 characters.
                 // see
                 // http://stackoverflow.com/questions/404107/why-are-control-characters-illegal-in-xml-1-0
-                if ( c < 0x09 || ( c > 0x0D && c < 0x20 ) || c == 0x7F ) {
+                if ( c < 0x09 || c == 0x0B || c == 0x0C ||
+                     ( c > 0x0D && c < 0x20 ) || c == 0x7F ) {
                     write_to( idx );
                     hexEscapeChar( os, c );
                     break;
