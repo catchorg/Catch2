@@ -809,13 +809,9 @@ namespace Catch {
     }
 
     void RunContext::handleUnfinishedSections() {
-        // If sections ended prematurely due to an exception we stored their
-        // infos here so we can tear them down outside the unwind process.
-        for ( auto it = m_unfinishedSections.rbegin(),
-                   itEnd = m_unfinishedSections.rend();
-              it != itEnd;
-              ++it ) {
-            sectionEnded( CATCH_MOVE( *it ) );
+        // Deferred section endings are stored from innermost to outermost.
+        for ( auto& section : m_unfinishedSections ) {
+            sectionEnded( CATCH_MOVE( section ) );
         }
         m_unfinishedSections.clear();
     }
