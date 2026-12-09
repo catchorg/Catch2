@@ -326,7 +326,34 @@ does not matter. For example "1, 2, 3" would match "3, 2, 1", but not
 the individual elements using `operator==` by default.
 
 Both `RangeEquals` and `UnorderedRangeEquals` optionally accept a
-predicate which can be used to compare the containers element-wise.
+predicate which can be used to compare the containers element-wise. For
+example, use `RangeEquals` with `WithinAbs` to compare two floating-point
+vectors in order with an absolute tolerance for each pair:
+
+```cpp
+#include <catch2/catch_test_macros.hpp>
+#include <catch2/matchers/catch_matchers_floating_point.hpp>
+#include <catch2/matchers/catch_matchers_range_equals.hpp>
+
+#include <vector>
+
+TEST_CASE("Measurements match at each index") {
+    using Catch::Matchers::RangeEquals;
+    using Catch::Matchers::WithinAbs;
+
+    const std::vector<double> actual{1.00005, 1.99995};
+    const std::vector<double> expected{1.0, 2.0};
+
+    const auto withinMargin = [](double value, double target) {
+        return WithinAbs(target, 0.0001).match(value);
+    };
+    REQUIRE_THAT(actual, RangeEquals(expected, withinMargin));
+}
+```
+
+`RangeEquals` still requires both ranges to contain the same number of
+elements. Each call to `withinMargin` receives an element from the tested
+range and the corresponding element from the target range.
 
 To check a container elementwise against a given matcher, use
 `AllMatch`.
