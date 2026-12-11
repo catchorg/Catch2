@@ -8,4 +8,3 @@ Message from section two
 loose text artifact
 a!
 b1!
-!

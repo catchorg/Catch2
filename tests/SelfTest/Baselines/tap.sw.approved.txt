@@ -3551,6 +3551,82 @@ ok {test-number} - s1.isComplete() for: true
 ok {test-number} - testCase.isComplete() == false for: false == false
 # Tracker
 ok {test-number} - testCase.isComplete() for: true
+# Tracker
+ok {test-number} - testCase.isOpen() for: true
+# Tracker
+ok {test-number} - s1.isOpen() for: true
+# Tracker
+ok {test-number} - s1.hasReachedEnd() for: true
+# Tracker
+ok {test-number} - s2.isOpen() == false for: false == false
+# Tracker
+ok {test-number} - testCase.hasReachedEnd() for: true
+# Tracker
+ok {test-number} - s2.hasReachedEnd() == false for: false == false
+# Tracker
+ok {test-number} - testCase.isComplete() == false for: false == false
+# Tracker
+ok {test-number} - testCase2.isOpen() for: true
+# Tracker
+ok {test-number} - s1b.isOpen() == false for: false == false
+# Tracker
+ok {test-number} - s2b.isOpen() for: true
+# Tracker
+ok {test-number} - ctx.completedCycle() for: true
+# Tracker
+ok {test-number} - s2b.isComplete() for: true
+# Tracker
+ok {test-number} - s2b.isSuccessfullyCompleted() == false for: false == false
+# Tracker
+ok {test-number} - testCase2.isSuccessfullyCompleted() for: true
+# Tracker
+ok {test-number} - testCase.isOpen() for: true
+# Tracker
+ok {test-number} - s1.isOpen() for: true
+# Tracker
+ok {test-number} - s1_1.isOpen() for: true
+# Tracker
+ok {test-number} - s1_2.isOpen() == false for: false == false
+# Tracker
+ok {test-number} - s1.isComplete() == false for: false == false
+# Tracker
+ok {test-number} - testCase.hasReachedEnd() for: true
+# Tracker
+ok {test-number} - testCase.isComplete() == false for: false == false
+# Tracker
+ok {test-number} - s1b.isOpen() for: true
+# Tracker
+ok {test-number} - s1_1b.isOpen() == false for: false == false
+# Tracker
+ok {test-number} - s1_2b.isOpen() for: true
+# Tracker
+ok {test-number} - s1b.isSuccessfullyCompleted() == testCaseReachedEnd for: true == true
+# Tracker
+ok {test-number} - testCase2.isSuccessfullyCompleted() == testCaseReachedEnd for: true == true
+# Tracker
+ok {test-number} - testCase.isOpen() for: true
+# Tracker
+ok {test-number} - s1.isOpen() for: true
+# Tracker
+ok {test-number} - s1_1.isOpen() for: true
+# Tracker
+ok {test-number} - s1_2.isOpen() == false for: false == false
+# Tracker
+ok {test-number} - s1.isComplete() == false for: false == false
+# Tracker
+ok {test-number} - testCase.hasReachedEnd() == false for: false == false
+# Tracker
+ok {test-number} - testCase.isComplete() == false for: false == false
+# Tracker
+ok {test-number} - s1b.isOpen() for: true
+# Tracker
+ok {test-number} - s1_1b.isOpen() == false for: false == false
+# Tracker
+ok {test-number} - s1_2b.isOpen() for: true
+# Tracker
+ok {test-number} - s1b.isSuccessfullyCompleted() == testCaseReachedEnd for: false == false
+# Tracker
+ok {test-number} - testCase2.isSuccessfullyCompleted() == testCaseReachedEnd for: false == false
 # Trim strings
 ok {test-number} - trim(std::string(no_whitespace)) == no_whitespace for: "There is no extra whitespace here" == "There is no extra whitespace here"
 # Trim strings
@@ -4416,7 +4492,6 @@ a!
 b1!
 # nested sections can be skipped dynamically at runtime
 ok {test-number} -  # SKIP
-!
 # non streamable - with conv. op
 ok {test-number} - s == "7" for: "7" == "7"
 # non-copyable objects
@@ -4885,5 +4960,5 @@ ok {test-number} - q3 == 23. for: 23.0 == 23.0
 ok {test-number} -
 # xmlentitycheck
 ok {test-number} -
-1..2445
+1..2483
 
