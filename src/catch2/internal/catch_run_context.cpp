@@ -189,6 +189,8 @@ namespace Catch {
                             && m_generator->countedNext() ) ) {
                         m_children.clear();
                         m_runState = Executing;
+                        // The children have to be discovered again
+                        m_reachedEnd = false;
                     }
                 }
 
@@ -592,6 +594,12 @@ namespace Catch {
         bool missingAssertions = testForMissingAssertions(assertions);
 
         if (!m_activeSections.empty()) {
+            // The section was left normally, so its code has run until the
+            // end, unless a nested section failed during this run, and the
+            // exception skipped over some of our code before being caught.
+            if ( m_unfinishedSections.empty() ) {
+                m_trackerContext.markAsReachedEnd( *m_activeSections.back() );
+            }
             m_activeSections.back()->close();
             m_activeSections.pop_back();
         }
@@ -766,6 +774,10 @@ namespace Catch {
                 invokeActiveTestCase();
             }
             duration = timer.getElapsedSeconds();
+            // The test case was left normally, see `sectionEnded`
+            if ( m_unfinishedSections.empty() ) {
+                m_trackerContext.markAsReachedEnd( *m_testCaseTracker );
+            }
         } CATCH_CATCH_ANON (TestFailureException&) {
             // This just means the test was aborted due to failure
         } CATCH_CATCH_ANON (TestSkipException&) {

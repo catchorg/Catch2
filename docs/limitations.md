@@ -36,13 +36,24 @@ TEST_CASE( "Looped section" ) {
 }
 ```
 
-### Tests might be run again if last section fails
+### Aborting a section can rerun the test case
 
-If the last section in a test fails, it might be run again. This is because
-Catch2 discovers `SECTION`s dynamically, as they are about to run, and
-if the last section in test case is aborted during execution (e.g. via
-the `REQUIRE` family of macros), Catch2 does not know that there are no
-more sections in that test case and must run the test case again.
+Catch2 discovers `SECTION`s dynamically, as they are about to run. If a
+section is aborted (e.g. via `REQUIRE`, `SKIP`, or an uncaught exception),
+the code after it does not run, so Catch2 cannot tell from that cycle alone
+whether more sections follow. When an earlier run of the same scope (under
+the same generator values) has already reached the end without any section
+failing, Catch2 assumes all following sections are already known and avoids
+rerunning the test case just to check for more.
+
+Otherwise, Catch2 runs the test case again to check for undiscovered
+sections (which may either enter a newly discovered section or run only the
+code outside of sections). This happens, for example, when the only section
+in a test case is aborted or when earlier runs never reached the end. Note
+that this optimization assumes section discovery after a given point does
+not depend on which sibling section ran earlier or on cross-cycle persistent
+fixture state; otherwise a conditionally guarded section might not be
+discovered.
 
 
 ### MinGW/CygWin compilation (linking) is extremely slow
