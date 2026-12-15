@@ -304,24 +304,24 @@ namespace {
     };
 
     template <>
-    struct uniform_integer_test_params<int8_t> {
-        static constexpr int8_t lowest = -27;
-        static constexpr int8_t highest = 73;
-        static constexpr int8_t expected[] = { '5',
-                                               '%',
-                                               '#',
-                                               ' ',
-                                               '*',
-                                               25,
-                                               2,
-                                               '9',
-                                               '&',
-                                               29,
-                                               'A',
-                                               ':',
-                                               1,
-                                               28,
-                                               '?' };
+    struct uniform_integer_test_params<signed char> {
+        static constexpr signed char lowest = -27;
+        static constexpr signed char highest = 73;
+        static constexpr signed char expected[] = { '5',
+                                                    '%',
+                                                    '#',
+                                                    ' ',
+                                                    '*',
+                                                    25,
+                                                    2,
+                                                    '9',
+                                                    '&',
+                                                    29,
+                                                    'A',
+                                                    ':',
+                                                    1,
+                                                    28,
+                                                    '?' };
     };
 
     template <>
@@ -456,7 +456,7 @@ namespace {
     constexpr bool uniform_integer_test_params<bool>::expected[];
     constexpr char uniform_integer_test_params<char>::expected[];
     constexpr uint8_t uniform_integer_test_params<uint8_t>::expected[];
-    constexpr int8_t uniform_integer_test_params<int8_t>::expected[];
+    constexpr signed char uniform_integer_test_params<signed char>::expected[];
     constexpr uint16_t uniform_integer_test_params<uint16_t>::expected[];
     constexpr int16_t uniform_integer_test_params<int16_t>::expected[];
     constexpr uint32_t uniform_integer_test_params<uint32_t>::expected[];
@@ -472,7 +472,7 @@ TEMPLATE_TEST_CASE( "uniform_integer_distribution is reproducible",
                    bool,
                    char,
                    uint8_t,
-                   int8_t,
+                   signed char,
                    uint16_t,
                    int16_t,
                    uint32_t,
