@@ -344,3 +344,45 @@ TEST_CASE( "cat generator", "[generators][concat]" ) {
         REQUIRE( input % 2 == 0 );
     }
 }
+
+TEST_CASE( "Repeat generator with nested sections and generators",
+           "[generators][repeat][approvals]" ) {
+    static int nested_gen_seen[16] = {};
+    static std::size_t nested_gen_count = 0;
+    SECTION( "Nested GENERATE" ) {
+        auto a = GENERATE( repeat( 2, values( { 1, 2 } ) ) );
+        auto b = GENERATE( 10, 20 );
+        REQUIRE( nested_gen_count < 16 );
+        nested_gen_seen[nested_gen_count++] = a * 100 + b;
+    }
+    SECTION( "Validate nested GENERATE" ) {
+        REQUIRE( nested_gen_count == 8 );
+        int const expected[8] = { 110, 120, 210, 220, 110, 120, 210, 220 };
+        for ( std::size_t i = 0; i < 8; ++i ) {
+            REQUIRE( nested_gen_seen[i] == expected[i] );
+        }
+        nested_gen_count = 0;
+    }
+
+    static int nested_sec_seen[16] = {};
+    static std::size_t nested_sec_count = 0;
+    SECTION( "Nested SECTIONs" ) {
+        auto a = GENERATE( repeat( 2, values( { 1, 2 } ) ) );
+        SECTION( "first" ) {
+            REQUIRE( nested_sec_count < 16 );
+            nested_sec_seen[nested_sec_count++] = a * 10 + 1;
+        }
+        SECTION( "second" ) {
+            REQUIRE( nested_sec_count < 16 );
+            nested_sec_seen[nested_sec_count++] = a * 10 + 2;
+        }
+    }
+    SECTION( "Validate nested SECTIONs" ) {
+        REQUIRE( nested_sec_count == 8 );
+        int const expected[8] = { 11, 12, 21, 22, 11, 12, 21, 22 };
+        for ( std::size_t i = 0; i < 8; ++i ) {
+            REQUIRE( nested_sec_seen[i] == expected[i] );
+        }
+        nested_sec_count = 0;
+    }
+}
