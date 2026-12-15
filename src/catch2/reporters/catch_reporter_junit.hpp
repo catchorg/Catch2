@@ -23,9 +23,6 @@ namespace Catch {
 
         void testRunStarting(TestRunInfo const& runInfo) override;
 
-        void testCaseStarting(TestCaseInfo const& testCaseInfo) override;
-        void assertionEnded(AssertionStats const& assertionStats) override;
-
         void testCaseEnded(TestCaseStats const& testCaseStats) override;
 
         void testRunEndedCumulative() override;
@@ -37,18 +34,14 @@ namespace Catch {
 
         void writeSection( std::string const& className,
                            std::string const& rootName,
-                           SectionNode const& sectionNode,
-                           bool testOkToFail );
+                           SectionNode const& sectionNode );
 
-        void writeAssertions(SectionNode const& sectionNode);
-        bool writeAssertion(AssertionStats const& stats);
+        void writeAssertion( AssertionStats const& stats );
 
         XmlWriter xml;
         Timer suiteTimer;
         std::string stdOutForSuite;
         std::string stdErrForSuite;
-        unsigned int unexpectedExceptions = 0;
-        bool m_okToFail = false;
     };
 
 } // end namespace Catch

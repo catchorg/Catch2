@@ -633,6 +633,17 @@ set_tests_properties("Reporters::JUnit::NamespacesAreNormalized"
     PASS_REGULAR_EXPRESSION "testcase classname=\"SelfTest(\.exe)?\\.A\\.B\\.TestClass\""
 )
 
+add_test(NAME "Reporters::JUnit::CountsTestCases"
+  COMMAND
+    $<TARGET_FILE:SelfTest>
+      --reporter junit
+      "Scoped message applies to all assertions in scope"
+)
+set_tests_properties("Reporters::JUnit::CountsTestCases"
+  PROPERTIES
+    PASS_REGULAR_EXPRESSION "errors=\"0\" failures=\"1\" skipped=\"0\" tests=\"1\""
+)
+
 if(CATCH_ENABLE_CONFIGURE_TESTS)
   foreach(testName "DefaultReporter" "Disable" "DisableStringification"
                     "ExperimentalRedirect")

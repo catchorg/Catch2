@@ -17,6 +17,7 @@
 #include <catch2/internal/catch_move_and_forward.hpp>
 
 #include <cassert>
+#include <cstdint>
 #include <ctime>
 #include <algorithm>
 #include <iomanip>
@@ -81,6 +82,75 @@ namespace Catch {
             }
         }
 
+        using SectionNode = CumulativeReporterBase::SectionNode;
+
+        bool shouldReport( SectionNode const& section ) {
+            return section.stats.assertions.total() > 0 ||
+                   !section.stdOut.empty() || !section.stdErr.empty();
+        }
+
+        // JUnit reports only the first failure, error or skip per testcase.
+        AssertionStats const* firstReportedAssertion( SectionNode const& section ) {
+            for ( auto const& entry : section.assertionsAndBenchmarks ) {
+                if ( !entry.isAssertion() ) { continue; }
+                auto const& stats = entry.asAssertion();
+                auto const& result = stats.assertionResult;
+                if ( !result.isOk() ||
+                     result.getResultType() == ResultWas::ExplicitSkip ) {
+                    return &stats;
+                }
+            }
+            return nullptr;
+        }
+
+        char const* assertionElement( AssertionResult const& result ) {
+            switch ( result.getResultType() ) {
+            case ResultWas::ThrewException:
+            case ResultWas::FatalErrorCondition:
+                return "error";
+            case ResultWas::ExplicitFailure:
+            case ResultWas::ExpressionFailed:
+            case ResultWas::DidntThrowException:
+                return "failure";
+            case ResultWas::ExplicitSkip:
+                return "skipped";
+            // We should never see these here:
+            case ResultWas::Info:
+            case ResultWas::Warning:
+            case ResultWas::Ok:
+            case ResultWas::Unknown:
+            case ResultWas::FailureBit:
+            case ResultWas::Exception:
+                break;
+            }
+            return "internalError";
+        }
+
+        struct JunitCounts {
+            std::uint64_t tests = 0;
+            std::uint64_t errors = 0;
+            std::uint64_t failures = 0;
+            std::uint64_t skipped = 0;
+
+            void countSection( SectionNode const& section ) {
+                if ( shouldReport( section ) ) {
+                    ++tests;
+                    // Allowed failures are marked skipped before any details.
+                    if ( section.stats.assertions.failedButOk ) {
+                        ++skipped;
+                    } else if ( auto const* stats = firstReportedAssertion( section ) ) {
+                        StringRef element = assertionElement( stats->assertionResult );
+                        if ( element == "error"_sr ) { ++errors; }
+                        else if ( element == "failure"_sr ) { ++failures; }
+                        else if ( element == "skipped"_sr ) { ++skipped; }
+                    }
+                }
+                for ( auto const& child : section.childSections ) {
+                    countSection( *child );
+                }
+            }
+        };
+
     } // anonymous namespace
 
     JunitReporter::JunitReporter( ReporterConfig&& _config )
@@ -105,17 +175,6 @@ namespace Catch {
         suiteTimer.start();
         stdOutForSuite.clear();
         stdErrForSuite.clear();
-        unexpectedExceptions = 0;
-    }
-
-    void JunitReporter::testCaseStarting( TestCaseInfo const& testCaseInfo ) {
-        m_okToFail = testCaseInfo.okToFail();
-    }
-
-    void JunitReporter::assertionEnded( AssertionStats const& assertionStats ) {
-        if( assertionStats.assertionResult.getResultType() == ResultWas::ThrewException && !m_okToFail )
-            unexpectedExceptions++;
-        CumulativeReporterBase::assertionEnded( assertionStats );
     }
 
     void JunitReporter::testCaseEnded( TestCaseStats const& testCaseStats ) {
@@ -134,11 +193,18 @@ namespace Catch {
         XmlWriter::ScopedElement e = xml.scopedElement( "testsuite" );
 
         TestRunStats const& stats = testRunNode.value;
+        JunitCounts counts;
+        for ( auto const& testCase : testRunNode.children ) {
+            // Each test case has one root section with 0-n nested sections.
+            assert( testCase->children.size() == 1 );
+            counts.countSection( *testCase->children.front() );
+        }
+
         xml.writeAttribute( "name"_sr, stats.runInfo.name );
-        xml.writeAttribute( "errors"_sr, unexpectedExceptions );
-        xml.writeAttribute( "failures"_sr, stats.totals.assertions.failed-unexpectedExceptions );
-        xml.writeAttribute( "skipped"_sr, stats.totals.assertions.skipped );
-        xml.writeAttribute( "tests"_sr, stats.totals.assertions.total() );
+        xml.writeAttribute( "errors"_sr, counts.errors );
+        xml.writeAttribute( "failures"_sr, counts.failures );
+        xml.writeAttribute( "skipped"_sr, counts.skipped );
+        xml.writeAttribute( "tests"_sr, counts.tests );
         xml.writeAttribute( "hostname"_sr, "tbd"_sr ); // !TBD
         if( m_config->showDurations() == ShowDurations::Never )
             xml.writeAttribute( "time"_sr, ""_sr );
@@ -152,6 +218,9 @@ namespace Catch {
             xml.scopedElement("property")
                 .writeAttribute("name"_sr, "random-seed"_sr)
                 .writeAttribute("value"_sr, m_config->rngSeed());
+            xml.scopedElement( "property" )
+                .writeAttribute( "name"_sr, "assertions"_sr )
+                .writeAttribute( "value"_sr, stats.totals.assertions.total() );
             if (m_config->testSpec().hasFilters()) {
                 xml.scopedElement("property")
                     .writeAttribute("name"_sr, "filters"_sr)
@@ -170,9 +239,6 @@ namespace Catch {
     void JunitReporter::writeTestCase( TestCaseNode const& testCaseNode ) {
         TestCaseStats const& stats = testCaseNode.value;
 
-        // All test cases have exactly one section - which represents the
-        // test case itself. That section may have 0-n nested sections
-        assert( testCaseNode.children.size() == 1 );
         SectionNode const& rootSection = *testCaseNode.children.front();
 
         std::string className =
@@ -190,20 +256,17 @@ namespace Catch {
 
         normalizeNamespaceMarkers(className);
 
-        writeSection( className, "", rootSection, stats.testInfo->okToFail() );
+        writeSection( className, "", rootSection );
     }
 
     void JunitReporter::writeSection( std::string const& className,
                                       std::string const& rootName,
-                                      SectionNode const& sectionNode,
-                                      bool testOkToFail) {
+                                      SectionNode const& sectionNode ) {
         std::string name = trim( sectionNode.stats.sectionInfo.name );
         if( !rootName.empty() )
             name = rootName + '/' + name;
 
-        if ( sectionNode.stats.assertions.total() > 0
-           || !sectionNode.stdOut.empty()
-           || !sectionNode.stdErr.empty() ) {
+        if ( shouldReport( sectionNode ) ) {
             XmlWriter::ScopedElement e = xml.scopedElement( "testcase" );
             if( className.empty() ) {
                 xml.writeAttribute( "classname"_sr, name );
@@ -225,8 +288,9 @@ namespace Catch {
                     .writeAttribute("message", "TEST_CASE tagged with !mayfail");
             }
 
-            writeAssertions( sectionNode );
-
+            if ( auto const* stats = firstReportedAssertion( sectionNode ) ) {
+                writeAssertion( *stats );
+            }
 
             if( !sectionNode.stdOut.empty() )
                 xml.scopedElement( "system-out" ).writeText( trim( sectionNode.stdOut ), XmlFormatting::Newline );
@@ -235,55 +299,14 @@ namespace Catch {
         }
         for( auto const& childNode : sectionNode.childSections )
             if( className.empty() )
-                writeSection( name, "", *childNode, testOkToFail );
+                writeSection( name, "", *childNode );
             else
-                writeSection( className, name, *childNode, testOkToFail );
+                writeSection( className, name, *childNode );
     }
 
-    void JunitReporter::writeAssertions( SectionNode const& sectionNode ) {
-        for (auto const& assertionOrBenchmark : sectionNode.assertionsAndBenchmarks) {
-            if (assertionOrBenchmark.isAssertion()) {
-                // JUnit XML format supports only 1 error/failure/skip
-                // assertion elements per test case
-                if (writeAssertion(assertionOrBenchmark.asAssertion())) {
-                    break;
-                }
-            }
-        }
-    }
-
-    bool JunitReporter::writeAssertion( AssertionStats const& stats ) {
+    void JunitReporter::writeAssertion( AssertionStats const& stats ) {
         AssertionResult const& result = stats.assertionResult;
-        if ( result.isOk() &&
-             result.getResultType() != ResultWas::ExplicitSkip ) {
-            return false;
-        }
-        std::string elementName;
-        switch ( result.getResultType() ) {
-        case ResultWas::ThrewException:
-        case ResultWas::FatalErrorCondition:
-            elementName = "error";
-            break;
-        case ResultWas::ExplicitFailure:
-        case ResultWas::ExpressionFailed:
-        case ResultWas::DidntThrowException:
-            elementName = "failure";
-            break;
-        case ResultWas::ExplicitSkip:
-            elementName = "skipped";
-            break;
-        // We should never see these here:
-        case ResultWas::Info:
-        case ResultWas::Warning:
-        case ResultWas::Ok:
-        case ResultWas::Unknown:
-        case ResultWas::FailureBit:
-        case ResultWas::Exception:
-            elementName = "internalError";
-            break;
-        }
-
-        XmlWriter::ScopedElement e = xml.scopedElement( elementName );
+        auto e = xml.scopedElement( assertionElement( result ) );
 
         xml.writeAttribute( "message"_sr, result.getExpression() );
         xml.writeAttribute( "type"_sr, result.getTestMacroName() );
@@ -313,7 +336,6 @@ namespace Catch {
 
         rss << "at " << result.getSourceInfo();
         xml.writeText( rss.str(), XmlFormatting::Newline );
-        return true;
     }
 
 } // end namespace Catch
