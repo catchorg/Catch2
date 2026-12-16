@@ -1408,6 +1408,22 @@ at Matchers.tests.cpp:<line number>
       </failure>
     </testCase>
     <testCase name="Exception matchers that succeed" duration="{duration}"/>
+    <testCase name="Exception matchers use registered exception translators" duration="{duration}">
+      <failure message="CHECK_THROWS_MATCHES(throwsTranslatedException( 2 ), TranslatedException, TranslatedMatcher{})">
+FAILED:
+	CHECK_THROWS_MATCHES( throwsTranslatedException( 2 ), TranslatedException, TranslatedMatcher{} )
+with expansion:
+	TranslatedException with value 2 has value of 1
+at Matchers.tests.cpp:<line number>
+      </failure>
+      <failure message="REQUIRE_THROWS_MATCHES(throwsTranslatedException( 3 ), TranslatedException, TranslatedMatcher{})">
+FAILED:
+	REQUIRE_THROWS_MATCHES( throwsTranslatedException( 3 ), TranslatedException, TranslatedMatcher{} )
+with expansion:
+	TranslatedException with value 3 has value of 1
+at Matchers.tests.cpp:<line number>
+      </failure>
+    </testCase>
     <testCase name="Exception message can be matched" duration="{duration}"/>
     <testCase name="Exceptions matchers" duration="{duration}"/>
     <testCase name="Floating point matchers: double" duration="{duration}"/>

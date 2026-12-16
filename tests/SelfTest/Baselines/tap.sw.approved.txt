@@ -1158,6 +1158,10 @@ not ok {test-number} - throwsSpecialException( 4 ), SpecialException, ExceptionM
 ok {test-number} - throwsSpecialException( 1 ), SpecialException, ExceptionMatcher{ 1 } for: SpecialException::what special exception has value of 1
 # Exception matchers that succeed
 ok {test-number} - throwsSpecialException( 2 ), SpecialException, ExceptionMatcher{ 2 } for: SpecialException::what special exception has value of 2
+# Exception matchers use registered exception translators
+not ok {test-number} - throwsTranslatedException( 2 ), TranslatedException, TranslatedMatcher{} for: TranslatedException with value 2 has value of 1
+# Exception matchers use registered exception translators
+not ok {test-number} - throwsTranslatedException( 3 ), TranslatedException, TranslatedMatcher{} for: TranslatedException with value 3 has value of 1
 # Exception message can be matched
 ok {test-number} - throwsDerivedException(), DerivedException, MessageMatches( StartsWith( "Derived" ) ) for: DerivedException::what  matches "starts with: "Derived""
 # Exception message can be matched
@@ -4885,5 +4889,5 @@ ok {test-number} - q3 == 23. for: 23.0 == 23.0
 ok {test-number} -
 # xmlentitycheck
 ok {test-number} -
-1..2445
+1..2447
 

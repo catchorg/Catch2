@@ -8,6 +8,7 @@
 
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/catch_template_test_macros.hpp>
+#include <catch2/catch_translate_exception.hpp>
 #include <catch2/matchers/catch_matchers_exception.hpp>
 #include <catch2/matchers/catch_matchers_floating_point.hpp>
 #include <catch2/matchers/catch_matchers_predicate.hpp>
@@ -1135,4 +1136,35 @@ TEMPLATE_TEST_CASE(
 
     CHECK_THAT( smallest_non_zero, WithinULP( -smallest_non_zero, 2 ) );
     CHECK_THAT( smallest_non_zero, !WithinULP( -smallest_non_zero, 1 ) );
+}
+
+namespace {
+    struct TranslatedException {
+        int i;
+    };
+
+    struct TranslatedMatcher
+        : public Catch::Matchers::MatcherBase<TranslatedException> {
+        bool match( TranslatedException const& te ) const override {
+            return te.i == 1;
+        }
+
+        std::string describe() const override { return "has value of 1"; }
+    };
+
+    [[noreturn]] void throwsTranslatedException( int i ) {
+        throw TranslatedException{ i };
+    }
+} // namespace
+
+CATCH_TRANSLATE_EXCEPTION( TranslatedException const& ex ) {
+    return "TranslatedException with value " + std::to_string( ex.i );
+}
+
+TEST_CASE( "Exception matchers use registered exception translators",
+           "[matchers][exceptions][!throws][.failing]" ) {
+    CHECK_THROWS_MATCHES(
+        throwsTranslatedException( 2 ), TranslatedException, TranslatedMatcher{} );
+    REQUIRE_THROWS_MATCHES(
+        throwsTranslatedException( 3 ), TranslatedException, TranslatedMatcher{} );
 }
