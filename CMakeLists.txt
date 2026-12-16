@@ -15,6 +15,7 @@ endif()
 
 option(CATCH_INSTALL_DOCS "Install documentation alongside library" ON)
 option(CATCH_INSTALL_EXTRAS "Install extras (CMake scripts, debugger helpers) alongside library" ON)
+option(CATCH_INSTALL "Generate install rules for Catch2, defaults to OFF when used as a subproject" ${NOT_SUBPROJECT})
 option(CATCH_DEVELOPMENT_BUILD "Build tests, enable warnings, enable Werror, etc" OFF)
 option(CATCH_ENABLE_REPRODUCIBLE_BUILD "Add compiler flags for improving build reproducibility" ON)
 
@@ -121,10 +122,11 @@ if(CATCH_DEVELOPMENT_BUILD)
   add_cxx_flag_if_supported_to_targets("-Wno-missing-noreturn" "${CATCH_TEST_TARGETS}")
 endif()
 
-# Only perform the installation steps when Catch is not being used as
-# a subproject via `add_subdirectory`, or the destinations will break,
-# see https://github.com/catchorg/Catch2/issues/1373
-if(NOT_SUBPROJECT)
+# By default, only perform the installation steps when Catch is not being
+# used as a subproject via `add_subdirectory`, see
+# https://github.com/catchorg/Catch2/issues/1373. Projects that want to
+# install Catch2 alongside themselves can set CATCH_INSTALL to ON.
+if(CATCH_INSTALL)
   configure_package_config_file(
     ${CMAKE_CURRENT_LIST_DIR}/CMake/Catch2Config.cmake.in
     ${CMAKE_CURRENT_BINARY_DIR}/Catch2Config.cmake
@@ -227,7 +229,10 @@ if(NOT_SUBPROJECT)
   )
   install(CODE "${install_script}")
 
-  set(CPACK_PACKAGE_CONTACT "https://github.com/catchorg/Catch2/")
+  # CPack should only be configured by the top level project
+  if(NOT_SUBPROJECT)
+    set(CPACK_PACKAGE_CONTACT "https://github.com/catchorg/Catch2/")
 
-  include(CPack)
+    include(CPack)
+  endif()
 endif()
