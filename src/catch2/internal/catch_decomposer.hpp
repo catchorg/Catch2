@@ -105,7 +105,11 @@
 #pragma warning(disable:4018) // more "signed/unsigned mismatch"
 #pragma warning(disable:4312) // Converting int to T* using reinterpret_cast (issue on x64 platform)
 #pragma warning(disable:4180) // qualifier applied to function type has no meaning
+// C4800 does not exist in VS 2017 (MSVC 19.1x), and naming it there
+// triggers C4619 ("there is no warning number") if that is enabled
+#if _MSC_VER < 1910 || _MSC_VER >= 1920
 #pragma warning(disable:4800) // Forcing result to true or false
+#endif
 #endif
 
 #ifdef __clang__
