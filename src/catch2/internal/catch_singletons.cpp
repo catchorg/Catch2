@@ -12,11 +12,17 @@
 namespace Catch {
 
     namespace {
-        static auto getSingletons() -> std::vector<ISingleton*>*& {
+        // Does not allocate, so it is safe to use during cleanup
+        static auto getSingletonsStorage() -> std::vector<ISingleton*>*& {
             static std::vector<ISingleton*>* g_singletons = nullptr;
-            if( !g_singletons )
-                g_singletons = new std::vector<ISingleton*>();
             return g_singletons;
+        }
+
+        static auto getSingletons() -> std::vector<ISingleton*>*& {
+            auto& singletons = getSingletonsStorage();
+            if( !singletons )
+                singletons = new std::vector<ISingleton*>();
+            return singletons;
         }
     }
 
@@ -26,7 +32,11 @@ namespace Catch {
         getSingletons()->push_back( singleton );
     }
     void cleanupSingletons() {
-        auto& singletons = getSingletons();
+        // Cleanup can run more than once (e.g. from both Session and
+        // LeakDetector destructors), and must not allocate when it does.
+        auto& singletons = getSingletonsStorage();
+        if( !singletons )
+            return;
         for( auto singleton : *singletons )
             delete singleton;
         delete singletons;
