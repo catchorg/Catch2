@@ -45,6 +45,15 @@ the `REQUIRE` family of macros), Catch2 does not know that there are no
 more sections in that test case and must run the test case again.
 
 
+### Unexpected exceptions are reported at the last known location
+
+Catch2 cannot know where an unexpected exception was thrown from, so when
+an exception escapes a test case, it is reported at the last source
+location Catch2 knows about. This is the location of the last assertion,
+`SECTION`, or generator that was reached, or of the `TEST_CASE` itself
+if none were. The exception was thrown somewhere after that location.
+
+
 ### MinGW/CygWin compilation (linking) is extremely slow
 
 Compiling Catch2 with MinGW can be exceedingly slow, especially during
