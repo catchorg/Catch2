@@ -673,6 +673,10 @@ ok {test-number} - inner_lists_are_empty, !IsEmpty() for: { {  } } not is empty
 # Basic use of the Empty range matcher
 ok {test-number} - inner_lists_are_empty.front(), IsEmpty() for: {  } is empty
 # Basic use of the Empty range matcher
+ok {test-number} - empty_list, IsEmpty() for: {  } is empty
+# Basic use of the Empty range matcher
+ok {test-number} - non_empty_list, !IsEmpty() for: { 1, 2 } not is empty
+# Basic use of the Empty range matcher
 ok {test-number} - has_empty{}, !IsEmpty() for: {?} not is empty
 # Basic use of the Empty range matcher
 ok {test-number} - unrelated::ADL_empty{}, IsEmpty() for: {?} is empty
@@ -4874,5 +4878,5 @@ ok {test-number} - q3 == 23. for: 23.0 == 23.0
 ok {test-number} -
 # xmlentitycheck
 ok {test-number} -
-1..2445
+1..2447
 

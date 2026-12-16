@@ -51,7 +51,7 @@ namespace Detail {
     }
     template <typename T>
     constexpr bool empty(std::initializer_list<T> list) noexcept {
-        return list.size() > 0;
+        return list.size() == 0;
     }
 
 
