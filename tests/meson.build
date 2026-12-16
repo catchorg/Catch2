@@ -10,6 +10,7 @@
 self_test_sources = files(
   'SelfTest/helpers/parse_test_spec.cpp',
   'SelfTest/IntrospectiveTests/Algorithms.tests.cpp',
+  'SelfTest/IntrospectiveTests/AssertionHandler.tests.cpp',
   'SelfTest/IntrospectiveTests/Clara.tests.cpp',
   'SelfTest/IntrospectiveTests/CmdLine.tests.cpp',
   'SelfTest/IntrospectiveTests/CmdLineHelpers.tests.cpp',
@@ -19,6 +20,7 @@ self_test_sources = files(
   'SelfTest/IntrospectiveTests/GeneratorsImpl.tests.cpp',
   'SelfTest/IntrospectiveTests/Integer.tests.cpp',
   'SelfTest/IntrospectiveTests/InternalBenchmark.tests.cpp',
+  'SelfTest/IntrospectiveTests/Json.tests.cpp',
   'SelfTest/IntrospectiveTests/Parse.tests.cpp',
   'SelfTest/IntrospectiveTests/PartTracker.tests.cpp',
   'SelfTest/IntrospectiveTests/RandomNumberGeneration.tests.cpp',
@@ -53,6 +55,7 @@ self_test_sources = files(
   'SelfTest/UsageTests/MatchersRanges.tests.cpp',
   'SelfTest/UsageTests/Message.tests.cpp',
   'SelfTest/UsageTests/Misc.tests.cpp',
+  'SelfTest/UsageTests/Skip.tests.cpp',
   'SelfTest/UsageTests/ToStringByte.tests.cpp',
   'SelfTest/UsageTests/ToStringChrono.tests.cpp',
   'SelfTest/UsageTests/ToStringGeneral.tests.cpp',
