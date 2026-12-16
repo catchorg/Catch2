@@ -32,18 +32,25 @@ configure_and_build(catch2_source_path,
                     build_dir_path,
                     [("CATCH_CONFIG_EXPERIMENTAL_REDIRECT", "ON")])
 
+# We run two test cases that write to stdout, so that the output of the
+# second one is captured only after the captured output of the first one
+# was read and cleared. With lexicographic order, "has printf" runs second.
 stdout, _ = run_and_return_output(os.path.join(build_dir_path, 'tests'),
                                   'SelfTest',
-                                  ['-r', 'xml', '"has printf"'])
+                                  ['-r', 'xml', '--order', 'lex',
+                                   '"Sends stuff to stdout and stderr",'
+                                   '"has printf"'])
 
 
-# The print from printf must be within the XML's reporter stdout tag.
-required_output = '''\
+# The output of both test cases, including the print from printf,
+# must be within the XML's reporter stdout tag.
+for text in ['A string sent directly to stdout', 'loose text artifact']:
+    required_output = '''\
       <StdOut>
-loose text artifact
+{}
       </StdOut>
-'''
-if not required_output in stdout:
-    print("Could not find '{}' in the stdout".format(required_output))
-    print('stdout: "{}"'.format(stdout))
-    exit(2)
+'''.format(text)
+    if not required_output in stdout:
+        print("Could not find '{}' in the stdout".format(required_output))
+        print('stdout: "{}"'.format(stdout))
+        exit(2)
