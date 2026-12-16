@@ -72,6 +72,19 @@ REQUIRE_THAT(1.1, WithinRel(1.0, 0.1));
 REQUIRE_THAT(INFINITY, WithinRel(INFINITY));
 ```
 
+Because the allowed difference scales with the magnitude of the
+compared numbers, and `eps` has to be smaller than 1, `WithinRel(0)`
+only matches `0` (or `-0`), and no non-zero number is ever relatively
+close to zero, however small it is. To compare against zero with some
+tolerance, combine `WithinRel` with `WithinAbs`, as in the example at
+the top of this page.
+
+```cpp
+REQUIRE_THAT(0.0, WithinRel(0.0, 0.1));
+REQUIRE_THAT(1e-300, !WithinRel(0.0, 0.1));
+REQUIRE_THAT(1e-300, WithinAbs(0.0, 1e-6));
+```
+
 
 ### WithinULP
 
