@@ -45,7 +45,9 @@ namespace Catch {
 ## Catch::is_range specialisation
 As a fallback, Catch attempts to detect if the type can be iterated
 (`begin(T)` and `end(T)` are valid) and if it can be, it is stringified
-as a range. For certain types this can lead to infinite recursion, so
+as a range. Types that can only be iterated through a non-const reference
+(e.g. `std::ranges::filter_view`) are also detected, as long as they are
+copy constructible, because the copy is what is iterated. For certain types this can lead to infinite recursion, so
 it can be disabled by specializing `Catch::is_range` like so:
 
 ```cpp

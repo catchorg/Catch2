@@ -479,11 +479,36 @@ namespace Catch {
     using std::end;
 
     namespace Detail {
+        // Some ranges (e.g. `std::ranges::filter_view`) cannot be iterated
+        // through a const reference, but can be iterated through a mutable
+        // one. We accept them as ranges as long as we can make a copy to
+        // iterate over, because stringification only has access to a const
+        // reference.
         template <typename T, typename = void>
-        struct is_range_impl : std::false_type {};
+        struct is_mutable_range_impl : std::false_type {};
+
+        template <typename T>
+        struct is_mutable_range_impl<
+            T,
+            void_t<decltype( begin( std::declval<T&>() ) ),
+                   decltype( end( std::declval<T&>() ) )>>:
+            std::is_copy_constructible<T> {};
+
+        template <typename T, typename = void>
+        struct is_range_impl : is_mutable_range_impl<T> {};
 
         template <typename T>
         struct is_range_impl<T, void_t<decltype(begin(std::declval<T>()))>> : std::true_type {};
+
+        template <typename T, typename = void>
+        struct is_const_iterable_range : std::false_type {};
+
+        template <typename T>
+        struct is_const_iterable_range<
+            T,
+            void_t<decltype( begin( std::declval<T const&>() ) ),
+                   decltype( end( std::declval<T const&>() ) )>>:
+            std::true_type {};
     } // namespace Detail
 
     template <typename T>
@@ -518,10 +543,26 @@ namespace Catch {
         return rss.str();
     }
 
+    namespace Detail {
+        template <typename R>
+        std::string rangeToStringImpl( R const& range, std::true_type ) {
+            return ::Catch::rangeToString( range );
+        }
+
+        // Ranges that are not const-iterable have to be iterated through
+        // a (cheap to copy) mutable copy.
+        template <typename R>
+        std::string rangeToStringImpl( R const& range, std::false_type ) {
+            R copy( range );
+            return ::Catch::Detail::rangeToString( begin( copy ), end( copy ) );
+        }
+    } // namespace Detail
+
     template<typename R>
     struct StringMaker<R, std::enable_if_t<is_range<R>::value && !::Catch::Detail::IsStreamInsertable_v<R>>> {
         static std::string convert( R const& range ) {
-            return rangeToString( range );
+            return ::Catch::Detail::rangeToStringImpl(
+                range, Detail::is_const_iterable_range<R>{} );
         }
     };
 
