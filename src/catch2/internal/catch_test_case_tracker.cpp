@@ -152,7 +152,23 @@ namespace TestCaseTracking {
         m_ctx.completeCycle();
     }
     void TrackerBase::fail() {
-        m_runState = Failed;
+        // Close any still open children (e.g. generators), so that they
+        // can move on to their next value, same as in `close`.
+        while ( &m_ctx.currentTracker() != this ) {
+            m_ctx.currentTracker().close();
+        }
+
+        // A tracker that still has unfinished children (e.g. a generator
+        // with values left to produce) cannot be marked as failed, because
+        // it has to be entered again to run them.
+        const bool hasUnfinishedChildren =
+            m_runState == ExecutingChildren &&
+            !std::all_of( m_children.begin(),
+                          m_children.end(),
+                          []( ITrackerPtr const& t ) {
+                              return t->isComplete();
+                          } );
+        if ( !hasUnfinishedChildren ) { m_runState = Failed; }
         if( m_parent )
             m_parent->markAsNeedingAnotherRun();
         moveToParent();
