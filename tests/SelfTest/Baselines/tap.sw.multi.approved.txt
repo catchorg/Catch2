@@ -2692,6 +2692,10 @@ ok {test-number} - !(Catch::Generators::random( TestType{ 0 }, TestType{ 100 } )
 ok {test-number} - !(Catch::Generators::random( TestType{ 0 }, TestType{ 100 } ).isFinite()) for: !false
 # Range type with sentinel
 ok {test-number} - Catch::Detail::stringify(UsesSentinel{}) == "{  }" for: "{  }" == "{  }"
+# Reconstructed expressions are split based on console width
+ok {test-number} - oss.str() == lhs + " == " + rhs for: "aaaaaaaaaaaaaaaaaaaa == bbbbbbbbbbbbbbbbbbb" == "aaaaaaaaaaaaaaaaaaaa == bbbbbbbbbbbbbbbbbbb"
+# Reconstructed expressions are split based on console width
+ok {test-number} - oss.str() == lhs + "\n==\n" + rhs for: "aaaaaaaaaaaaaaaaaaaa == bbbbbbbbbbbbbbbbbbbb" == "aaaaaaaaaaaaaaaaaaaa == bbbbbbbbbbbbbbbbbbbb"
 # Reconstruction should be based on stringification: #914
 not ok {test-number} - truthy(false) for: Hey, its truthy!
 # Regex string matcher
@@ -4874,5 +4878,5 @@ ok {test-number} - q3 == 23. for: 23.0 == 23.0
 ok {test-number} -
 # xmlentitycheck
 ok {test-number} -
-1..2445
+1..2447
 

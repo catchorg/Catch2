@@ -593,6 +593,8 @@
 ##teamcity[testFinished name='RandomGenerator reports itself as infinite - long double' duration="{duration}"]
 ##teamcity[testStarted name='Range type with sentinel']
 ##teamcity[testFinished name='Range type with sentinel' duration="{duration}"]
+##teamcity[testStarted name='Reconstructed expressions are split based on console width']
+##teamcity[testFinished name='Reconstructed expressions are split based on console width' duration="{duration}"]
 ##teamcity[testStarted name='Reconstruction should be based on stringification: #914']
 ##teamcity[testFailed name='Reconstruction should be based on stringification: #914' message='Decomposition.tests.cpp:<line number>|n...............................................................................|n|nDecomposition.tests.cpp:<line number>|nexpression failed|n  CHECK( truthy(false) )|nwith expansion:|n  Hey, its truthy!|n']
 ##teamcity[testFinished name='Reconstruction should be based on stringification: #914' duration="{duration}"]

@@ -150,6 +150,9 @@ at AssertionHandler.tests.cpp:<line number>
     <testCase name="CaseInsensitiveLess is case insensitive" duration="{duration}"/>
     <testCase name="CaseInsensitiveLess is case insensitive/Degenerate cases" duration="{duration}"/>
     <testCase name="CaseInsensitiveLess is case insensitive/Plain comparisons" duration="{duration}"/>
+    <testCase name="Reconstructed expressions are split based on console width" duration="{duration}"/>
+    <testCase name="Reconstructed expressions are split based on console width/Short enough expressions stay on a single line" duration="{duration}"/>
+    <testCase name="Reconstructed expressions are split based on console width/Longer expressions are split" duration="{duration}"/>
   </file>
   <file path="tests/<exe-name>/IntrospectiveTests/FloatingPoint.tests.cpp">
     <testCase name="convertToBits" duration="{duration}"/>

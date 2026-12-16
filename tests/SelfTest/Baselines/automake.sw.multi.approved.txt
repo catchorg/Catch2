@@ -235,6 +235,7 @@
 :test-result: PASS RandomGenerator reports itself as infinite - int
 :test-result: PASS RandomGenerator reports itself as infinite - long double
 :test-result: PASS Range type with sentinel
+:test-result: PASS Reconstructed expressions are split based on console width
 :test-result: FAIL Reconstruction should be based on stringification: #914
 :test-result: FAIL Regex string matcher
 :test-result: PASS Registering reporter with '::' in name fails
