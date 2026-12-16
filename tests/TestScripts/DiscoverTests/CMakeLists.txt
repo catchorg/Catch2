@@ -19,6 +19,10 @@ catch_discover_tests(
   TEST_SUFFIX " suffix "
   ADD_TAGS_AS_LABELS
   DISCOVERY_MODE PRE_TEST
+  # Values of properties can be lists
+  PROPERTIES
+    ENVIRONMENT "CATCH_TEST_A=1;CATCH_TEST_B=2"
+    RESOURCE_LOCK "lock-a;lock-b"
   ${extra_args}
 )
 

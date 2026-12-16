@@ -94,7 +94,11 @@ same as the Catch name; see also ``TEST_PREFIX`` and ``TEST_SUFFIX``.
 
   ``PROPERTIES name1 value1...``
     Specifies additional properties to be set on all tests discovered by this
-    invocation of ``catch_discover_tests``.
+    invocation of ``catch_discover_tests``.  Like with ``set_tests_properties``,
+    a value can be a list, e.g. ``ENVIRONMENT "A=1;B=2"`` or
+    ``LABELS "label1;label2"``.  Note that this means that the whole list
+    of properties must be passed as separate arguments, not as a single
+    semicolon-separated string.
 
   ``TEST_LIST var``
     Make the list of tests available in the variable ``var``, rather than the
@@ -175,6 +179,17 @@ function(catch_discover_tests TARGET)
     "TEST_SPEC;EXTRA_ARGS;PROPERTIES;DL_PATHS;DL_FRAMEWORK_PATHS"
     ${ARGN}
   )
+  # The call above flattens list arguments, so semicolons inside a single
+  # property value would be lost. Parse the arguments once more, directly from
+  # ARGV, to get PROPERTIES with the semicolons inside values kept (escaped).
+  cmake_parse_arguments(
+    PARSE_ARGV 1
+    "_RAW"
+    "SKIP_IS_FAILURE;ADD_TAGS_AS_LABELS"
+    "TEST_PREFIX;TEST_SUFFIX;WORKING_DIRECTORY;TEST_LIST;REPORTER;OUTPUT_DIR;OUTPUT_PREFIX;OUTPUT_SUFFIX;DISCOVERY_MODE"
+    "TEST_SPEC;EXTRA_ARGS;PROPERTIES;DL_PATHS;DL_FRAMEWORK_PATHS"
+  )
+  set(_PROPERTIES "${_RAW_PROPERTIES}")
 
   if(${CMAKE_VERSION} VERSION_LESS "3.19")
     message(FATAL_ERROR "This script requires JSON support from CMake version 3.19 or greater.")
@@ -216,8 +231,15 @@ function(catch_discover_tests TARGET)
     PROPERTY CROSSCOMPILING_EMULATOR
   )
   if(NOT _SKIP_IS_FAILURE)
-    set(_PROPERTIES ${_PROPERTIES} SKIP_RETURN_CODE 4)
+    list(APPEND _PROPERTIES SKIP_RETURN_CODE 4)
   endif()
+
+  # Each property name/value is passed as a separate bracket argument, so that
+  # semicolons inside of a value are not treated as list separators.
+  set(_properties_args "")
+  foreach(_property IN LISTS _PROPERTIES)
+    string(APPEND _properties_args " [==[${_property}]==]")
+  endforeach()
 
   if(_DISCOVERY_MODE STREQUAL "POST_BUILD")
     add_custom_command(
@@ -276,7 +298,7 @@ function(catch_discover_tests TARGET)
       "      TEST_WORKING_DIR"       " [==[" "${_WORKING_DIRECTORY}"      "]==]"   "\n"
       "      TEST_SPEC"              " [==[" "${_TEST_SPEC}"              "]==]"   "\n"
       "      TEST_EXTRA_ARGS"        " [==[" "${_EXTRA_ARGS}"             "]==]"   "\n"
-      "      TEST_PROPERTIES"        " [==[" "${_PROPERTIES}"             "]==]"   "\n"
+      "      TEST_PROPERTIES"        "${_properties_args}"                          "\n"
       "      TEST_PREFIX"            " [==['" "${_TEST_PREFIX}"            "']==]"   "\n"
       "      TEST_SUFFIX"            " [==['" "${_TEST_SUFFIX}"            "']==]"   "\n"
       "      TEST_LIST"              " [==[" "${_TEST_LIST}"              "]==]"   "\n"
