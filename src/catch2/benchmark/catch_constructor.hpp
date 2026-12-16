@@ -59,10 +59,17 @@ namespace Catch {
 #    pragma GCC diagnostic push
 #    pragma GCC diagnostic ignored "-Wstrict-aliasing"
 #endif
-                T& stored_object() { return *reinterpret_cast<T*>( data ); }
+                // The casts go through `void*`, because `data` is aligned
+                // for `T` (see below), but some compilers do not take that
+                // into account and warn with -Wcast-align on targets that
+                // are strict about alignment (e.g. RISC-V).
+                T& stored_object() {
+                    return *static_cast<T*>( static_cast<void*>( data ) );
+                }
 
                 T const& stored_object() const {
-                    return *reinterpret_cast<T const*>( data );
+                    return *static_cast<T const*>(
+                        static_cast<void const*>( data ) );
                 }
 #if defined( __GNUC__ ) && __GNUC__ <= 6
 #    pragma GCC diagnostic pop
