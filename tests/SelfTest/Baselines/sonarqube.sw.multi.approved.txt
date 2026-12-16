@@ -2392,6 +2392,9 @@ at Skip.tests.cpp:<line number>
     <testCase name="Static arrays are convertible to string/Single item" duration="{duration}"/>
     <testCase name="Static arrays are convertible to string/Multiple" duration="{duration}"/>
     <testCase name="Static arrays are convertible to string/Non-trivial inner items" duration="{duration}"/>
+    <testCase name="Very small floating point values are not stringified as zero" duration="{duration}"/>
+    <testCase name="Very small floating point values are not stringified as zero/Doubles" duration="{duration}"/>
+    <testCase name="Very small floating point values are not stringified as zero/Floats" duration="{duration}"/>
     <testCase name="std::map is convertible string" duration="{duration}"/>
     <testCase name="std::map is convertible string/empty" duration="{duration}"/>
     <testCase name="std::map is convertible string/single item" duration="{duration}"/>

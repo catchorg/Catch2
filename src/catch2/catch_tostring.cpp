@@ -47,6 +47,17 @@ namespace Detail {
                 << std::fixed
                 << value;
             std::string d = rss.str();
+            // A non-zero value so small that the fixed notation rounds
+            // it to zero would be printed as "0.0", which is misleading.
+            // Use scientific notation for these instead.
+            if ( ( value > 0 || value < 0 ) &&
+                 d.find_first_not_of( "-0." ) == std::string::npos ) {
+                ReusableStringStream sci;
+                sci << std::scientific
+                    << std::setprecision( precision > 0 ? precision - 1 : 0 )
+                    << value;
+                return sci.str();
+            }
             std::size_t i = d.find_last_not_of('0');
             if (i != std::string::npos && i != d.size() - 1) {
                 if (d[i] == '.')

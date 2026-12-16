@@ -635,7 +635,7 @@ Nor would this
         smallest_non_zero, WithinULP( -smallest_non_zero, 2 )
       </Original>
       <Expanded>
-        0.0 is within 2 ULPs of -4.9406564584124654e-324 ([-1.4821969375237396e-323, 4.9406564584124654e-324])
+        4.9406564584124654e-324 is within 2 ULPs of -4.9406564584124654e-324 ([-1.4821969375237396e-323, 4.9406564584124654e-324])
       </Expanded>
     </Expression>
     <Expression success="true" type="CHECK_THAT" filename="tests/<exe-name>/UsageTests/Matchers.tests.cpp" >
@@ -643,7 +643,7 @@ Nor would this
         smallest_non_zero, !WithinULP( -smallest_non_zero, 1 )
       </Original>
       <Expanded>
-        0.0 not is within 1 ULPs of -4.9406564584124654e-324 ([-9.8813129168249309e-324, -0.0000000000000000e+00])
+        4.9406564584124654e-324 not is within 1 ULPs of -4.9406564584124654e-324 ([-9.8813129168249309e-324, -0.0000000000000000e+00])
       </Expanded>
     </Expression>
     <OverallResult success="true" skips="0"/>
@@ -654,7 +654,7 @@ Nor would this
         smallest_non_zero, WithinULP( -smallest_non_zero, 2 )
       </Original>
       <Expanded>
-        0.0f is within 2 ULPs of -1.40129846e-45f ([-4.20389539e-45, 1.40129846e-45])
+        1.40129846e-45f is within 2 ULPs of -1.40129846e-45f ([-4.20389539e-45, 1.40129846e-45])
       </Expanded>
     </Expression>
     <Expression success="true" type="CHECK_THAT" filename="tests/<exe-name>/UsageTests/Matchers.tests.cpp" >
@@ -662,7 +662,7 @@ Nor would this
         smallest_non_zero, !WithinULP( -smallest_non_zero, 1 )
       </Original>
       <Expanded>
-        0.0f not is within 1 ULPs of -1.40129846e-45f ([-2.80259693e-45, -0.00000000e+00])
+        1.40129846e-45f not is within 1 ULPs of -1.40129846e-45f ([-2.80259693e-45, -0.00000000e+00])
       </Expanded>
     </Expression>
     <OverallResult success="true" skips="0"/>
@@ -5599,7 +5599,7 @@ Approx( 1.30000000000000004 )
             v1, WithinRel( v2 )
           </Original>
           <Expanded>
-            0.0 and 0.0 are within 2.22045e-12% of each other
+            2.2250738585072014e-308 and 2.2250738585072009e-308 are within 2.22045e-12% of each other
           </Expanded>
         </Expression>
         <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
@@ -5847,7 +5847,7 @@ Approx( 1.30000000000000004 )
             v1, WithinRel( v2 )
           </Original>
           <Expanded>
-            0.0f and 0.0 are within 0.00119209% of each other
+            1.17549435e-38f and 1.1754942106924411e-38 are within 0.00119209% of each other
           </Expanded>
         </Expression>
         <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
@@ -19497,6 +19497,101 @@ Approx( 1.23999999999999999 )
     </Section>
     <OverallResult success="false" skips="0"/>
   </TestCase>
+  <TestCase name="Very small floating point values are not stringified as zero" tags="[floatingPoint][toString]" filename="tests/<exe-name>/UsageTests/ToStringGeneral.tests.cpp" >
+    <Section name="Doubles" filename="tests/<exe-name>/UsageTests/ToStringGeneral.tests.cpp" >
+      <Expression success="true" type="CHECK" filename="tests/<exe-name>/UsageTests/ToStringGeneral.tests.cpp" >
+        <Original>
+          stringify( 1.5e-20 ) == "1.5000000000000001e-20"
+        </Original>
+        <Expanded>
+          "1.5000000000000001e-20"
+==
+"1.5000000000000001e-20"
+        </Expanded>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="tests/<exe-name>/UsageTests/ToStringGeneral.tests.cpp" >
+        <Original>
+          stringify( -1.5e-20 ) == "-1.5000000000000001e-20"
+        </Original>
+        <Expanded>
+          "-1.5000000000000001e-20"
+==
+"-1.5000000000000001e-20"
+        </Expanded>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="tests/<exe-name>/UsageTests/ToStringGeneral.tests.cpp" >
+        <Original>
+          stringify( 4.9406564584124654e-324 ) == "4.9406564584124654e-324"
+        </Original>
+        <Expanded>
+          "4.9406564584124654e-324"
+==
+"4.9406564584124654e-324"
+        </Expanded>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="tests/<exe-name>/UsageTests/ToStringGeneral.tests.cpp" >
+        <Original>
+          stringify( 0.0 ) == "0.0"
+        </Original>
+        <Expanded>
+          "0.0" == "0.0"
+        </Expanded>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="tests/<exe-name>/UsageTests/ToStringGeneral.tests.cpp" >
+        <Original>
+          stringify( -0.0 ) == "-0.0"
+        </Original>
+        <Expanded>
+          "-0.0" == "-0.0"
+        </Expanded>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="tests/<exe-name>/UsageTests/ToStringGeneral.tests.cpp" >
+        <Original>
+          stringify( 1e-10 ) == "0.0000000001"
+        </Original>
+        <Expanded>
+          "0.0000000001" == "0.0000000001"
+        </Expanded>
+      </Expression>
+      <OverallResults successes="6" failures="0" expectedFailures="0" skipped="false"/>
+    </Section>
+    <Section name="Floats" filename="tests/<exe-name>/UsageTests/ToStringGeneral.tests.cpp" >
+      <Expression success="true" type="CHECK" filename="tests/<exe-name>/UsageTests/ToStringGeneral.tests.cpp" >
+        <Original>
+          stringify( 1e-30f ) == "1.00000000e-30f"
+        </Original>
+        <Expanded>
+          "1.00000000e-30f" == "1.00000000e-30f"
+        </Expanded>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="tests/<exe-name>/UsageTests/ToStringGeneral.tests.cpp" >
+        <Original>
+          stringify( -1e-30f ) == "-1.00000000e-30f"
+        </Original>
+        <Expanded>
+          "-1.00000000e-30f" == "-1.00000000e-30f"
+        </Expanded>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="tests/<exe-name>/UsageTests/ToStringGeneral.tests.cpp" >
+        <Original>
+          stringify( 0.0f ) == "0.0f"
+        </Original>
+        <Expanded>
+          "0.0f" == "0.0f"
+        </Expanded>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="tests/<exe-name>/UsageTests/ToStringGeneral.tests.cpp" >
+        <Original>
+          stringify( 0.000001f ) == "0.000001f"
+        </Original>
+        <Expanded>
+          "0.000001f" == "0.000001f"
+        </Expanded>
+      </Expression>
+      <OverallResults successes="4" failures="0" expectedFailures="0" skipped="false"/>
+    </Section>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
   <TestCase name="When checked exceptions are thrown they can be expected or unexpected" tags="[!throws]" filename="tests/<exe-name>/UsageTests/Exception.tests.cpp" >
     <Expression success="true" type="REQUIRE_THROWS_AS" filename="tests/<exe-name>/UsageTests/Exception.tests.cpp" >
       <Original>
@@ -23496,6 +23591,6 @@ Approx( -1.95996398454005449 )
     </Section>
     <OverallResult success="true" skips="0"/>
   </TestCase>
-  <OverallResults successes="2232" failures="158" expectedFailures="43" skips="12"/>
-  <OverallResultsCases successes="336" failures="96" expectedFailures="18" skips="6"/>
+  <OverallResults successes="2242" failures="158" expectedFailures="43" skips="12"/>
+  <OverallResultsCases successes="337" failures="96" expectedFailures="18" skips="6"/>
 </Catch2TestRun>

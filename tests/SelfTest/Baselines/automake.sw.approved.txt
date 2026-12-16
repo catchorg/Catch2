@@ -332,6 +332,7 @@ Message from section two
 :test-result: FAIL Vector Approx matcher -- failing
 :test-result: PASS Vector matchers
 :test-result: FAIL Vector matchers that fail
+:test-result: PASS Very small floating point values are not stringified as zero
 :test-result: PASS When checked exceptions are thrown they can be expected or unexpected
 :test-result: FAIL When unchecked exceptions are thrown directly they are always failures
 :test-result: FAIL When unchecked exceptions are thrown during a CHECK the test should continue
