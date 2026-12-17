@@ -581,6 +581,9 @@ EnumToString.tests.cpp:<line number>: passed: enumInfo.lookup(3) == "{** unexpec
 "{** unexpected enum value **}"
 Skip.tests.cpp:<line number>: skipped: 'This generator is empty'
 Stream.tests.cpp:<line number>: passed: Catch::makeStream( "" )->isConsole() for: true
+TestSpecParser.tests.cpp:<line number>: passed: !(spec.hasFilters()) for: !false
+TestSpecParser.tests.cpp:<line number>: passed: spec.getInvalidSpecs().size() == 1 for: 1 == 1
+TestSpecParser.tests.cpp:<line number>: passed: spec.getInvalidSpecs().front() == "[]" for: "[]" == "[]"
 Matchers.tests.cpp:<line number>: failed: testStringForMatching(), EndsWith( "Substring" ) for: "this string contains 'abc' as a substring" ends with: "Substring"
 Matchers.tests.cpp:<line number>: failed: testStringForMatching(), EndsWith( "this", Catch::CaseSensitive::No ) for: "this string contains 'abc' as a substring" ends with: "this" (case insensitive)
 EnumToString.tests.cpp:<line number>: passed: stringify( LargeEnum::Flag1 ) == "Flag1" for: "Flag1" == "Flag1"
@@ -2982,7 +2985,7 @@ InternalBenchmark.tests.cpp:<line number>: passed: med == 18. for: 18.0 == 18.0
 InternalBenchmark.tests.cpp:<line number>: passed: q3 == 23. for: 23.0 == 23.0
 Misc.tests.cpp:<line number>: passed:
 Misc.tests.cpp:<line number>: passed:
-test cases:  456 |  336 passed |  96 failed | 6 skipped | 18 failed as expected
-assertions: 2433 | 2232 passed | 158 failed | 43 failed as expected
+test cases:  457 |  337 passed |  96 failed | 6 skipped | 18 failed as expected
+assertions: 2436 | 2235 passed | 158 failed | 43 failed as expected
 
 
