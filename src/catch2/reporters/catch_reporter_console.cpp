@@ -456,12 +456,26 @@ void ConsoleReporter::sectionEnded(SectionStats const& _sectionStats) {
     }
     double dur = _sectionStats.durationInSeconds;
     if (shouldShowDuration(*m_config, dur)) {
-        m_stream << getFormattedDuration(dur) << " s: " << _sectionStats.sectionInfo.name << '\n' << std::flush;
+        m_pendingSectionDurations.insert(
+            m_pendingSectionDurations.begin(),
+            getFormattedDuration( dur ) + " s: " +
+                _sectionStats.sectionInfo.name + '\n' );
+        if (m_sectionStack.size() == 1) {
+            flushPendingSectionDurations();
+        }
     }
     if (m_headerPrinted) {
         m_headerPrinted = false;
     }
     StreamingReporterBase::sectionEnded(_sectionStats);
+}
+
+void ConsoleReporter::flushPendingSectionDurations() {
+    for (auto const& duration : m_pendingSectionDurations) {
+        m_stream << duration;
+    }
+    m_stream << std::flush;
+    m_pendingSectionDurations.clear();
 }
 
 void ConsoleReporter::benchmarkPreparing( StringRef name ) {
