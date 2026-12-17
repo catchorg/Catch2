@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-
+set -e
 # Start at the root of the Catch project directory, for example:
 # cd Catch2
 
