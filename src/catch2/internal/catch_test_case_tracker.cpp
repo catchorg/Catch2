@@ -105,6 +105,32 @@ namespace TestCaseTracking {
         m_currentTracker = tracker;
     }
 
+    void TrackerContext::markAsReachedEnd( ITracker& tracker ) {
+        for ( ITracker* openChild = m_currentTracker; openChild != &tracker;
+              openChild = openChild->parent() ) {
+            assert( openChild &&
+                    "Tracker must be the current tracker or its parent" );
+            assert( openChild->isGeneratorTracker() &&
+                    "Nested sections must be closed by now" );
+            openChild->m_reachedEnd = true;
+        }
+        tracker.m_reachedEnd = true;
+    }
+
+    namespace {
+        //! Returns true if both `tracker` and all of its parents have
+        //! already run their code until its end in some cycle.
+        bool hasReachedEndWithParents( ITracker const& tracker ) {
+            // The root tracker has no code of its own and never reaches
+            // its end, so we stop before it.
+            for ( ITracker const* current = &tracker; current->parent();
+                  current = current->parent() ) {
+                if ( !current->hasReachedEnd() ) { return false; }
+            }
+            return true;
+        }
+    } // namespace
+
 
     TrackerBase::TrackerBase( NameAndLocation&& nameAndLocation, TrackerContext& ctx, ITracker* parent ):
         ITracker(CATCH_MOVE(nameAndLocation), parent),
@@ -153,8 +179,17 @@ namespace TestCaseTracking {
     }
     void TrackerBase::fail() {
         m_runState = Failed;
-        if( m_parent )
+        // Failing means that the code after this tracker did not run in this
+        // cycle, and it might contain trackers that we have not seen yet.
+        // If that code never ran in earlier cycles either, the parent has to
+        // run again to find out, even if all its known children are complete.
+        // But if the parent and all of its parents have already run their code
+        // until the end, every tracker after this one is already known, and
+        // whether the parent needs another run depends only on its children,
+        // which is checked when it is closed (#2721).
+        if ( m_parent && !hasReachedEndWithParents( *m_parent ) ) {
             m_parent->markAsNeedingAnotherRun();
+        }
         moveToParent();
         m_ctx.completeCycle();
     }

@@ -946,7 +946,7 @@ loose text artifact
 ##teamcity[testFinished name='nested SECTION tests' duration="{duration}"]
 ##teamcity[testStarted name='nested sections can be skipped dynamically at runtime']
 ##teamcity[testIgnored name='nested sections can be skipped dynamically at runtime' message='-------------------------------------------------------------------------------|nB|nB2|n-------------------------------------------------------------------------------|nSkip.tests.cpp:<line number>|n...............................................................................|n|nSkip.tests.cpp:<line number>|nexplicit skip']
-##teamcity[testStdOut name='nested sections can be skipped dynamically at runtime' out='a!|nb1!|n!|n']
+##teamcity[testStdOut name='nested sections can be skipped dynamically at runtime' out='a!|nb1!|n']
 ##teamcity[testFinished name='nested sections can be skipped dynamically at runtime' duration="{duration}"]
 ##teamcity[testStarted name='non streamable - with conv. op']
 ##teamcity[testFinished name='non streamable - with conv. op' duration="{duration}"]

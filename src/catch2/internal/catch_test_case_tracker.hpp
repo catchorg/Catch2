@@ -84,6 +84,9 @@ namespace TestCaseTracking {
 
         virtual bool isFilteredImpl() const = 0;
 
+        // Sets `m_reachedEnd`, see `TrackerContext::markAsReachedEnd`
+        friend class TrackerContext;
+
     protected:
         enum CycleState {
             NotStarted,
@@ -97,6 +100,14 @@ namespace TestCaseTracking {
         ITracker* m_parent = nullptr;
         Children m_children;
         CycleState m_runState = NotStarted;
+        // Set once the code guarded by this tracker has run all the way to
+        // its end in a cycle in which no section failed. At that point all
+        // children of this tracker are registered, so if a later cycle is
+        // cut short by an exception, running the tracker again cannot find
+        // new children (assuming that which children follow each other does
+        // not depend on the sections entered before them). Must be reset
+        // when children are thrown away, see `GeneratorTracker::close`.
+        bool m_reachedEnd = false;
 
         // Members for path filtering
         std::vector<PathFilter> const* m_filterRef = nullptr;
@@ -139,6 +150,9 @@ namespace TestCaseTracking {
         bool isOpen() const;
         //! Returns true iff tracker has started
         bool hasStarted() const;
+        //! Returns true if the tracker's code has run until its end in some
+        //! cycle, see `TrackerContext::markAsReachedEnd`
+        bool hasReachedEnd() const { return m_reachedEnd; }
 
         void setFilters( std::vector<PathFilter> const* filters, bool newStyleFilters ) {
             m_filterRef = filters;
@@ -218,6 +232,20 @@ namespace TestCaseTracking {
             m_runState = Executing;
         }
         void completeCycle();
+
+        /**
+         * Marks `tracker` as having run its code until the end
+         *
+         * Must not be called if a section failed during the current cycle,
+         * because its exception might have skipped over some of the code
+         * of `tracker`, even if it was caught before leaving `tracker`.
+         *
+         * Trackers opened inside `tracker` that are still open (generators)
+         * are marked as well, because their code ends together with the code
+         * of `tracker`. This means that `tracker` has to be either the current
+         * tracker, or one of its parents.
+         */
+        void markAsReachedEnd( ITracker& tracker );
 
         bool completedCycle() const;
         ITracker& currentTracker() { return *m_currentTracker; }

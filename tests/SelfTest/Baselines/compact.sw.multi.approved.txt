@@ -2225,6 +2225,44 @@ PartTracker.tests.cpp:<line number>: passed: s1.isComplete() == false for: false
 PartTracker.tests.cpp:<line number>: passed: s1.isComplete() for: true
 PartTracker.tests.cpp:<line number>: passed: testCase.isComplete() == false for: false == false
 PartTracker.tests.cpp:<line number>: passed: testCase.isComplete() for: true
+PartTracker.tests.cpp:<line number>: passed: testCase.isOpen() for: true
+PartTracker.tests.cpp:<line number>: passed: s1.isOpen() for: true
+PartTracker.tests.cpp:<line number>: passed: s1.hasReachedEnd() for: true
+PartTracker.tests.cpp:<line number>: passed: s2.isOpen() == false for: false == false
+PartTracker.tests.cpp:<line number>: passed: testCase.hasReachedEnd() for: true
+PartTracker.tests.cpp:<line number>: passed: s2.hasReachedEnd() == false for: false == false
+PartTracker.tests.cpp:<line number>: passed: testCase.isComplete() == false for: false == false
+PartTracker.tests.cpp:<line number>: passed: testCase2.isOpen() for: true
+PartTracker.tests.cpp:<line number>: passed: s1b.isOpen() == false for: false == false
+PartTracker.tests.cpp:<line number>: passed: s2b.isOpen() for: true
+PartTracker.tests.cpp:<line number>: passed: ctx.completedCycle() for: true
+PartTracker.tests.cpp:<line number>: passed: s2b.isComplete() for: true
+PartTracker.tests.cpp:<line number>: passed: s2b.isSuccessfullyCompleted() == false for: false == false
+PartTracker.tests.cpp:<line number>: passed: testCase2.isSuccessfullyCompleted() for: true
+PartTracker.tests.cpp:<line number>: passed: testCase.isOpen() for: true
+PartTracker.tests.cpp:<line number>: passed: s1.isOpen() for: true
+PartTracker.tests.cpp:<line number>: passed: s1_1.isOpen() for: true
+PartTracker.tests.cpp:<line number>: passed: s1_2.isOpen() == false for: false == false
+PartTracker.tests.cpp:<line number>: passed: s1.isComplete() == false for: false == false
+PartTracker.tests.cpp:<line number>: passed: testCase.hasReachedEnd() for: true
+PartTracker.tests.cpp:<line number>: passed: testCase.isComplete() == false for: false == false
+PartTracker.tests.cpp:<line number>: passed: s1b.isOpen() for: true
+PartTracker.tests.cpp:<line number>: passed: s1_1b.isOpen() == false for: false == false
+PartTracker.tests.cpp:<line number>: passed: s1_2b.isOpen() for: true
+PartTracker.tests.cpp:<line number>: passed: s1b.isSuccessfullyCompleted() == testCaseReachedEnd for: true == true
+PartTracker.tests.cpp:<line number>: passed: testCase2.isSuccessfullyCompleted() == testCaseReachedEnd for: true == true
+PartTracker.tests.cpp:<line number>: passed: testCase.isOpen() for: true
+PartTracker.tests.cpp:<line number>: passed: s1.isOpen() for: true
+PartTracker.tests.cpp:<line number>: passed: s1_1.isOpen() for: true
+PartTracker.tests.cpp:<line number>: passed: s1_2.isOpen() == false for: false == false
+PartTracker.tests.cpp:<line number>: passed: s1.isComplete() == false for: false == false
+PartTracker.tests.cpp:<line number>: passed: testCase.hasReachedEnd() == false for: false == false
+PartTracker.tests.cpp:<line number>: passed: testCase.isComplete() == false for: false == false
+PartTracker.tests.cpp:<line number>: passed: s1b.isOpen() for: true
+PartTracker.tests.cpp:<line number>: passed: s1_1b.isOpen() == false for: false == false
+PartTracker.tests.cpp:<line number>: passed: s1_2b.isOpen() for: true
+PartTracker.tests.cpp:<line number>: passed: s1b.isSuccessfullyCompleted() == testCaseReachedEnd for: false == false
+PartTracker.tests.cpp:<line number>: passed: testCase2.isSuccessfullyCompleted() == testCaseReachedEnd for: false == false
 StringManip.tests.cpp:<line number>: passed: trim(std::string(no_whitespace)) == no_whitespace for: "There is no extra whitespace here"
 ==
 "There is no extra whitespace here"
@@ -2983,6 +3021,6 @@ InternalBenchmark.tests.cpp:<line number>: passed: q3 == 23. for: 23.0 == 23.0
 Misc.tests.cpp:<line number>: passed:
 Misc.tests.cpp:<line number>: passed:
 test cases:  456 |  336 passed |  96 failed | 6 skipped | 18 failed as expected
-assertions: 2433 | 2232 passed | 158 failed | 43 failed as expected
+assertions: 2471 | 2270 passed | 158 failed | 43 failed as expected
 
 

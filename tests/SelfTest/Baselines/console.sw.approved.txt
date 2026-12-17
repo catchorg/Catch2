@@ -14752,6 +14752,265 @@ with expansion:
   true
 
 -------------------------------------------------------------------------------
+Tracker
+-------------------------------------------------------------------------------
+PartTracker.tests.cpp:<line number>
+...............................................................................
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( testCase.isOpen() )
+with expansion:
+  true
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( s1.isOpen() )
+with expansion:
+  true
+
+-------------------------------------------------------------------------------
+Tracker
+  reach the end of the test case, then fail the last section
+-------------------------------------------------------------------------------
+PartTracker.tests.cpp:<line number>
+...............................................................................
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( s1.hasReachedEnd() )
+with expansion:
+  true
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( s2.isOpen() == false )
+with expansion:
+  false == false
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( testCase.hasReachedEnd() )
+with expansion:
+  true
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( s2.hasReachedEnd() == false )
+with expansion:
+  false == false
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( testCase.isComplete() == false )
+with expansion:
+  false == false
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( testCase2.isOpen() )
+with expansion:
+  true
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( s1b.isOpen() == false )
+with expansion:
+  false == false
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( s2b.isOpen() )
+with expansion:
+  true
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( ctx.completedCycle() )
+with expansion:
+  true
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( s2b.isComplete() )
+with expansion:
+  true
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( s2b.isSuccessfullyCompleted() == false )
+with expansion:
+  false == false
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( testCase2.isSuccessfullyCompleted() )
+with expansion:
+  true
+
+-------------------------------------------------------------------------------
+Tracker
+-------------------------------------------------------------------------------
+PartTracker.tests.cpp:<line number>
+...............................................................................
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( testCase.isOpen() )
+with expansion:
+  true
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( s1.isOpen() )
+with expansion:
+  true
+
+-------------------------------------------------------------------------------
+Tracker
+  reach the end of a nested section, then fail its last child
+-------------------------------------------------------------------------------
+PartTracker.tests.cpp:<line number>
+...............................................................................
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( s1_1.isOpen() )
+with expansion:
+  true
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( s1_2.isOpen() == false )
+with expansion:
+  false == false
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( s1.isComplete() == false )
+with expansion:
+  false == false
+
+-------------------------------------------------------------------------------
+Tracker
+  reach the end of a nested section, then fail its last child
+  after the test case has reached its end
+-------------------------------------------------------------------------------
+PartTracker.tests.cpp:<line number>
+...............................................................................
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( testCase.hasReachedEnd() )
+with expansion:
+  true
+
+-------------------------------------------------------------------------------
+Tracker
+  reach the end of a nested section, then fail its last child
+-------------------------------------------------------------------------------
+PartTracker.tests.cpp:<line number>
+...............................................................................
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( testCase.isComplete() == false )
+with expansion:
+  false == false
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( s1b.isOpen() )
+with expansion:
+  true
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( s1_1b.isOpen() == false )
+with expansion:
+  false == false
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( s1_2b.isOpen() )
+with expansion:
+  true
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( s1b.isSuccessfullyCompleted() == testCaseReachedEnd )
+with expansion:
+  true == true
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( testCase2.isSuccessfullyCompleted() == testCaseReachedEnd )
+with expansion:
+  true == true
+
+-------------------------------------------------------------------------------
+Tracker
+-------------------------------------------------------------------------------
+PartTracker.tests.cpp:<line number>
+...............................................................................
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( testCase.isOpen() )
+with expansion:
+  true
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( s1.isOpen() )
+with expansion:
+  true
+
+-------------------------------------------------------------------------------
+Tracker
+  reach the end of a nested section, then fail its last child
+-------------------------------------------------------------------------------
+PartTracker.tests.cpp:<line number>
+...............................................................................
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( s1_1.isOpen() )
+with expansion:
+  true
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( s1_2.isOpen() == false )
+with expansion:
+  false == false
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( s1.isComplete() == false )
+with expansion:
+  false == false
+
+-------------------------------------------------------------------------------
+Tracker
+  reach the end of a nested section, then fail its last child
+  while the test case has not reached its end
+-------------------------------------------------------------------------------
+PartTracker.tests.cpp:<line number>
+...............................................................................
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( testCase.hasReachedEnd() == false )
+with expansion:
+  false == false
+
+-------------------------------------------------------------------------------
+Tracker
+  reach the end of a nested section, then fail its last child
+-------------------------------------------------------------------------------
+PartTracker.tests.cpp:<line number>
+...............................................................................
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( testCase.isComplete() == false )
+with expansion:
+  false == false
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( s1b.isOpen() )
+with expansion:
+  true
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( s1_1b.isOpen() == false )
+with expansion:
+  false == false
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( s1_2b.isOpen() )
+with expansion:
+  true
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( s1b.isSuccessfullyCompleted() == testCaseReachedEnd )
+with expansion:
+  false == false
+
+PartTracker.tests.cpp:<line number>: PASSED:
+  REQUIRE( testCase2.isSuccessfullyCompleted() == testCaseReachedEnd )
+with expansion:
+  false == false
+
+-------------------------------------------------------------------------------
 Trim strings
 -------------------------------------------------------------------------------
 StringManip.tests.cpp:<line number>
@@ -18304,7 +18563,6 @@ Skip.tests.cpp:<line number>
 
 Skip.tests.cpp:<line number>: SKIPPED:
 
-!
 -------------------------------------------------------------------------------
 non streamable - with conv. op
 -------------------------------------------------------------------------------
@@ -20261,5 +20519,5 @@ Misc.tests.cpp:<line number>: PASSED:
 
 ===============================================================================
 test cases:  456 |  336 passed |  96 failed | 6 skipped | 18 failed as expected
-assertions: 2433 | 2232 passed | 158 failed | 43 failed as expected
+assertions: 2471 | 2270 passed | 158 failed | 43 failed as expected
 
