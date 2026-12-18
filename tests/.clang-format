@@ -1,0 +1,14 @@
+---
+
+BasedOnStyle: InheritParentConfig
+
+# In tests, we need helper headers to be included first for correctness
+IncludeCategories:
+  - Regex: <helpers/.*\.hpp>
+    Priority: 1
+  - Regex: <catch2/.*\.hpp>
+    Priority: 2
+  - Regex: <.*/.*\.hpp>
+    Priority: 3
+  - Regex: <.*>
+    Priority: 4
