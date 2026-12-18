@@ -163,6 +163,9 @@ namespace Catch {
     template <typename T>
     struct always_false : std::false_type {};
 
+    template <typename LhsT, typename RhsT>
+    class BinaryExpr;
+
     class ITransientExpression {
         //! Type-erased streaming function for the derived expression
         using StreamFn = void ( * )( void const*, std::ostream& );
@@ -187,6 +190,32 @@ namespace Catch {
             expr.m_streamFn( &expr, out );
             return out;
         }
+
+    /*
+     * We hide the chained comparison checks here, in
+     * `ITransientExpression`, to enable the same compile-time optimization
+     * trick we use for the comparison ops in decomposer.
+     */
+#define CATCH_INTERNAL_DEFINE_BINARY_EXPR_OPERATOR( op )               \
+    template <typename LhsT, typename RhsT, typename T>                \
+    friend auto operator op( BinaryExpr<LhsT, RhsT> const&, T )        \
+        ->BinaryExpr<LhsT, RhsT const&> const {                        \
+        static_assert( always_false<T>::value,                         \
+                       "chained comparisons are not supported inside " \
+                       "assertions, wrap the expression inside "       \
+                       "parentheses, or decompose it" );               \
+    }
+
+        CATCH_INTERNAL_DEFINE_BINARY_EXPR_OPERATOR( && )
+        CATCH_INTERNAL_DEFINE_BINARY_EXPR_OPERATOR( || )
+        CATCH_INTERNAL_DEFINE_BINARY_EXPR_OPERATOR( == )
+        CATCH_INTERNAL_DEFINE_BINARY_EXPR_OPERATOR( != )
+        CATCH_INTERNAL_DEFINE_BINARY_EXPR_OPERATOR( > )
+        CATCH_INTERNAL_DEFINE_BINARY_EXPR_OPERATOR( < )
+        CATCH_INTERNAL_DEFINE_BINARY_EXPR_OPERATOR( >= )
+        CATCH_INTERNAL_DEFINE_BINARY_EXPR_OPERATOR( <= )
+
+#undef CATCH_INTERNAL_DEFINE_BINARY_EXPR_OPERATOR
     };
 
     void formatReconstructedExpression( std::ostream &os, std::string const& lhs, StringRef op, std::string const& rhs );
@@ -216,35 +245,6 @@ namespace Catch {
         {}
     };
 
-#define CATCH_INTERNAL_DEFINE_BINARY_EXPR_OPERATOR( op )               \
-    template <typename LhsT, typename RhsT, typename T>                \
-    auto operator op( BinaryExpr<LhsT, RhsT> const&, T )               \
-        ->BinaryExpr<LhsT, RhsT const&> const {                        \
-        static_assert( always_false<T>::value,                         \
-                       "chained comparisons are not supported inside " \
-                       "assertions, wrap the expression inside "       \
-                       "parentheses, or decompose it" );               \
-    }
-
-    /*
-     * The operators are **intentionally** not hidden friends.
-     *
-     * If they were hidden friends, all of them would get stamped out when
-     * a `BinaryExpr` is instantiated with a new type. In practice, only
-     * few operators are used for each different `BinaryExpr<LhsT, RhsT>`,
-     * so this avoids bunch of wasted work.
-     */
-    CATCH_INTERNAL_DEFINE_BINARY_EXPR_OPERATOR( && )
-    CATCH_INTERNAL_DEFINE_BINARY_EXPR_OPERATOR( || )
-    CATCH_INTERNAL_DEFINE_BINARY_EXPR_OPERATOR( == )
-    CATCH_INTERNAL_DEFINE_BINARY_EXPR_OPERATOR( != )
-    CATCH_INTERNAL_DEFINE_BINARY_EXPR_OPERATOR( > )
-    CATCH_INTERNAL_DEFINE_BINARY_EXPR_OPERATOR( < )
-    CATCH_INTERNAL_DEFINE_BINARY_EXPR_OPERATOR( >= )
-    CATCH_INTERNAL_DEFINE_BINARY_EXPR_OPERATOR( <= )
-
-#undef CATCH_INTERNAL_DEFINE_BINARY_EXPR_OPERATOR
-
     template<typename LhsT>
     class UnaryExpr final : public ITransientExpression {
         LhsT m_lhs;
@@ -263,32 +263,27 @@ namespace Catch {
     };
 
 
-    template<typename LhsT>
-    class ExprLhs {
-        LhsT m_lhs;
-    public:
-        explicit constexpr ExprLhs( LhsT lhs ) : m_lhs( lhs ) {}
+    template <typename LhsT>
+    class ExprLhs;
 
-        // We rely on reference collapsing if LhsT is already a reference.
-        // Used in the out-of-class decomposition operators
-        constexpr LhsT& getLhs() { return m_lhs; }
 
-        constexpr auto makeUnaryExpr() const -> UnaryExpr<LhsT> {
-            return UnaryExpr<LhsT>{ m_lhs };
-        }
-    };
-
-/*
- * The comparison operators are **intentionally** not hidden friends.
- *
- * If they were hidden friends, all of them would get stamped out when
- * a `ExprLhs` is instantiated with a new type. In practice, only few
- * operators are used for each different `ExprLhs<T>`, so this avoids
- * a lot of wasted work.
- */
+    /*
+     * This is a non-template base that holds the templated decomposition
+     * operator overloads as hidden friends.
+     *
+     * This enables a compile time optimization where the operators are
+     * not stamped out whenever `ExprLhs` is instantiated with a new type,
+     * but only when they are found by ADL (and thus actually needed).
+     *
+     * This would also work with plain, non-hidden-friend operator overloads,
+     * but then that breaks users who have global comparison operators
+     * for namespaced type. This is actually wrong code, but it seems common
+     * enough that it warrants a workaround, at least for now. See #3221.
+     */
+    struct ExprLhsOps {
 #define CATCH_INTERNAL_DEFINE_EXPRESSION_EQUALITY_OPERATOR( id, op )           \
     template <typename LhsT, typename RhsT>                                    \
-    constexpr auto operator op( ExprLhs<LhsT>&& lhs, RhsT&& rhs )              \
+    friend constexpr auto operator op( ExprLhs<LhsT>&& lhs, RhsT&& rhs )       \
         ->std::enable_if_t<                                                    \
             Detail::conjunction<Detail::is_##id##_comparable<LhsT, RhsT>,      \
                                 Detail::negation<capture_by_value<             \
@@ -300,7 +295,7 @@ namespace Catch {
                  rhs };                                                        \
     }                                                                          \
     template <typename LhsT, typename RhsT>                                    \
-    constexpr auto operator op( ExprLhs<LhsT>&& lhs, RhsT rhs )                \
+    friend constexpr auto operator op( ExprLhs<LhsT>&& lhs, RhsT rhs )         \
         ->std::enable_if_t<                                                    \
             Detail::conjunction<Detail::is_##id##_comparable<LhsT, RhsT>,      \
                                 capture_by_value<RhsT>>::value,                \
@@ -311,7 +306,7 @@ namespace Catch {
                  rhs };                                                        \
     }                                                                          \
     template <typename LhsT, typename RhsT>                                    \
-    constexpr auto operator op( ExprLhs<LhsT>&& lhs, RhsT rhs )                \
+    friend constexpr auto operator op( ExprLhs<LhsT>&& lhs, RhsT rhs )         \
         ->std::enable_if_t<                                                    \
             Detail::conjunction<                                               \
                 Detail::negation<Detail::is_##id##_comparable<LhsT, RhsT>>,    \
@@ -328,7 +323,7 @@ namespace Catch {
                  rhs };                                                        \
     }                                                                          \
     template <typename LhsT, typename RhsT>                                    \
-    constexpr auto operator op( ExprLhs<LhsT>&& lhs, RhsT rhs )                \
+    friend constexpr auto operator op( ExprLhs<LhsT>&& lhs, RhsT rhs )         \
         ->std::enable_if_t<                                                    \
             Detail::conjunction<                                               \
                 Detail::negation<Detail::is_##id##_comparable<LhsT, RhsT>>,    \
@@ -349,7 +344,7 @@ namespace Catch {
 
 #define CATCH_INTERNAL_DEFINE_EXPRESSION_COMPARISON_OPERATOR( id, op )         \
     template <typename LhsT, typename RhsT>                                    \
-    constexpr auto operator op( ExprLhs<LhsT>&& lhs, RhsT&& rhs )              \
+    friend constexpr auto operator op( ExprLhs<LhsT>&& lhs, RhsT&& rhs )       \
         ->std::enable_if_t<                                                    \
             Detail::conjunction<Detail::is_##id##_comparable<LhsT, RhsT>,      \
                                 Detail::negation<capture_by_value<             \
@@ -361,7 +356,7 @@ namespace Catch {
                  rhs };                                                        \
     }                                                                          \
     template <typename LhsT, typename RhsT>                                    \
-    constexpr auto operator op( ExprLhs<LhsT>&& lhs, RhsT rhs )                \
+    friend constexpr auto operator op( ExprLhs<LhsT>&& lhs, RhsT rhs )         \
         ->std::enable_if_t<                                                    \
             Detail::conjunction<Detail::is_##id##_comparable<LhsT, RhsT>,      \
                                 capture_by_value<RhsT>>::value,                \
@@ -372,7 +367,7 @@ namespace Catch {
                  rhs };                                                        \
     }                                                                          \
     template <typename LhsT, typename RhsT>                                    \
-    constexpr auto operator op( ExprLhs<LhsT>&& lhs, RhsT rhs )                \
+    friend constexpr auto operator op( ExprLhs<LhsT>&& lhs, RhsT rhs )         \
         ->std::enable_if_t<                                                    \
             Detail::conjunction<                                               \
                 Detail::negation<Detail::is_##id##_comparable<LhsT, RhsT>>,    \
@@ -386,7 +381,7 @@ namespace Catch {
                  rhs };                                                        \
     }                                                                          \
     template <typename LhsT, typename RhsT>                                    \
-    constexpr auto operator op( ExprLhs<LhsT>&& lhs, RhsT rhs )                \
+    friend constexpr auto operator op( ExprLhs<LhsT>&& lhs, RhsT rhs )         \
         ->std::enable_if_t<                                                    \
             Detail::conjunction<                                               \
                 Detail::negation<Detail::is_##id##_comparable<LhsT, RhsT>>,    \
@@ -404,25 +399,25 @@ namespace Catch {
 
 #undef CATCH_INTERNAL_DEFINE_EXPRESSION_COMPARISON_OPERATOR
 
-#define CATCH_INTERNAL_DEFINE_EXPRESSION_OPERATOR( op )            \
-    template <typename LhsT, typename RhsT>                        \
-    constexpr auto operator op( ExprLhs<LhsT>&& lhs, RhsT&& rhs )  \
-        ->std::enable_if_t<                                        \
-            !capture_by_value<Detail::RemoveCVRef_t<RhsT>>::value, \
-            BinaryExpr<LhsT, RhsT const&>> {                       \
-        return { static_cast<bool>( lhs.getLhs() op rhs ),         \
-                 lhs.getLhs(),                                     \
-                 #op##_sr,                                         \
-                 rhs };                                            \
-    }                                                              \
-    template <typename LhsT, typename RhsT>                        \
-    constexpr auto operator op( ExprLhs<LhsT>&& lhs, RhsT rhs )    \
-        ->std::enable_if_t<capture_by_value<RhsT>::value,          \
-                           BinaryExpr<LhsT, RhsT>> {               \
-        return { static_cast<bool>( lhs.getLhs() op rhs ),         \
-                 lhs.getLhs(),                                     \
-                 #op##_sr,                                         \
-                 rhs };                                            \
+#define CATCH_INTERNAL_DEFINE_EXPRESSION_OPERATOR( op )                  \
+    template <typename LhsT, typename RhsT>                              \
+    friend constexpr auto operator op( ExprLhs<LhsT>&& lhs, RhsT&& rhs ) \
+        ->std::enable_if_t<                                              \
+            !capture_by_value<Detail::RemoveCVRef_t<RhsT>>::value,       \
+            BinaryExpr<LhsT, RhsT const&>> {                             \
+        return { static_cast<bool>( lhs.getLhs() op rhs ),               \
+                 lhs.getLhs(),                                           \
+                 #op##_sr,                                               \
+                 rhs };                                                  \
+    }                                                                    \
+    template <typename LhsT, typename RhsT>                              \
+    friend constexpr auto operator op( ExprLhs<LhsT>&& lhs, RhsT rhs )   \
+        ->std::enable_if_t<capture_by_value<RhsT>::value,                \
+                           BinaryExpr<LhsT, RhsT>> {                     \
+        return { static_cast<bool>( lhs.getLhs() op rhs ),               \
+                 lhs.getLhs(),                                           \
+                 #op##_sr,                                               \
+                 rhs };                                                  \
     }
 
     CATCH_INTERNAL_DEFINE_EXPRESSION_OPERATOR( | )
@@ -431,24 +426,39 @@ namespace Catch {
 
 #undef CATCH_INTERNAL_DEFINE_EXPRESSION_OPERATOR
 
-    template <typename LhsT, typename RhsT>
-    auto operator&&( ExprLhs<LhsT>&&, RhsT&& )
-        -> BinaryExpr<LhsT, RhsT const&> {
-        static_assert(
-            always_false<RhsT>::value,
-            "operator&& is not supported inside assertions, "
-            "wrap the expression inside parentheses, or decompose it" );
-    }
+        template <typename LhsT, typename RhsT>
+        friend auto operator&&( ExprLhs<LhsT>&&, RhsT&& )
+            -> BinaryExpr<LhsT, RhsT const&> {
+            static_assert(
+                always_false<RhsT>::value,
+                "operator&& is not supported inside assertions, "
+                "wrap the expression inside parentheses, or decompose it" );
+        }
 
-    template <typename LhsT, typename RhsT>
-    auto operator||( ExprLhs<LhsT>&&, RhsT&& )
-        -> BinaryExpr<LhsT, RhsT const&> {
-        static_assert(
-            always_false<RhsT>::value,
-            "operator|| is not supported inside assertions, "
-            "wrap the expression inside parentheses, or decompose it" );
-    }
+        template <typename LhsT, typename RhsT>
+        friend auto operator||( ExprLhs<LhsT>&&, RhsT&& )
+            -> BinaryExpr<LhsT, RhsT const&> {
+            static_assert(
+                always_false<RhsT>::value,
+                "operator|| is not supported inside assertions, "
+                "wrap the expression inside parentheses, or decompose it" );
+        }
+    };
 
+    template<typename LhsT>
+    class ExprLhs : public ExprLhsOps {
+        LhsT m_lhs;
+    public:
+        explicit constexpr ExprLhs( LhsT lhs ) : m_lhs( lhs ) {}
+
+        // We rely on reference collapsing if LhsT is already a reference.
+        // Used in the decomposition operators in `ExprLhsOps`
+        constexpr LhsT& getLhs() { return m_lhs; }
+
+        constexpr auto makeUnaryExpr() const -> UnaryExpr<LhsT> {
+            return UnaryExpr<LhsT>{ m_lhs };
+        }
+    };
 
     struct Decomposer {
         template <typename T,

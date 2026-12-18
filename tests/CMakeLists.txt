@@ -133,6 +133,7 @@ set(TEST_HEADERS
   ${SELF_TEST_DIR}/helpers/parse_test_spec.hpp
   ${SELF_TEST_DIR}/helpers/range_test_helpers.hpp
   ${SELF_TEST_DIR}/helpers/type_with_lit_0_comparisons.hpp
+  ${SELF_TEST_DIR}/helpers/type_with_different_ns_comparisons.hpp
 )
 
 # Specify the headers, too, so CLion recognises them as project files
