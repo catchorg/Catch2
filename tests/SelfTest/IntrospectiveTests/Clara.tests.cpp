@@ -66,6 +66,31 @@ TEST_CASE("Clara::Arg does not crash on incomplete input", "[clara][arg][compila
     CHECK( name.empty() );
 }
 
+TEST_CASE("Clara::Detail::convertInto rejects trailing characters",
+          "[clara][convert]") {
+    using Catch::Clara::Detail::convertInto;
+
+    SECTION("valid inputs are accepted") {
+        int i = 0;
+        CHECK(convertInto("42", i));
+        CHECK(i == 42);
+        CHECK(convertInto(" 42 ", i));
+        CHECK(i == 42);
+        double d = 0;
+        CHECK(convertInto("1.5", d));
+        CHECK(d > 1.49);
+        CHECK(d < 1.51);
+    }
+    SECTION("trailing garbage is rejected") {
+        int i = 0;
+        CHECK_FALSE(convertInto("2abc", i));
+        double d = 0;
+        CHECK_FALSE(convertInto("1.5xyz", d));
+        unsigned int u = 0;
+        CHECK_FALSE(convertInto("3.9", u));
+    }
+}
+
 TEST_CASE("Clara::Opt supports accept-many lambdas", "[clara][opt]") {
     using namespace Catch::Clara;
     std::vector<std::string> res;

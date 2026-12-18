@@ -760,6 +760,26 @@ ok {test-number} - name.empty() for: true
 ok {test-number} - name.empty() for: true
 # Clara::Arg supports single-arg parse the way Opt does
 ok {test-number} - name == "foo" for: "foo" == "foo"
+# Clara::Detail::convertInto rejects trailing characters
+ok {test-number} - convertInto("42", i) for: {?}
+# Clara::Detail::convertInto rejects trailing characters
+ok {test-number} - i == 42 for: 42 == 42
+# Clara::Detail::convertInto rejects trailing characters
+ok {test-number} - convertInto(" 42 ", i) for: {?}
+# Clara::Detail::convertInto rejects trailing characters
+ok {test-number} - i == 42 for: 42 == 42
+# Clara::Detail::convertInto rejects trailing characters
+ok {test-number} - convertInto("1.5", d) for: {?}
+# Clara::Detail::convertInto rejects trailing characters
+ok {test-number} - d > 1.49 for: 1.5 > 1.48999999999999999
+# Clara::Detail::convertInto rejects trailing characters
+ok {test-number} - d < 1.51 for: 1.5 < 1.51000000000000001
+# Clara::Detail::convertInto rejects trailing characters
+ok {test-number} - !(convertInto("2abc", i)) for: !{?}
+# Clara::Detail::convertInto rejects trailing characters
+ok {test-number} - !(convertInto("1.5xyz", d)) for: !{?}
+# Clara::Detail::convertInto rejects trailing characters
+ok {test-number} - !(convertInto("3.9", u)) for: !{?}
 # Clara::Opt supports accept-many lambdas
 ok {test-number} - !(parse_result) for: !{?}
 # Clara::Opt supports accept-many lambdas
@@ -2580,6 +2600,10 @@ ok {test-number} - config.abortAfter == 2 for: 2 == 2
 ok {test-number} - !result for: true
 # Process can be configured on command line
 ok {test-number} - result.errorMessage(), ContainsSubstring("convert") && ContainsSubstring("oops") for: "Unable to convert 'oops' to destination type" ( contains: "convert" and contains: "oops" )
+# Process can be configured on command line
+ok {test-number} - !result for: true
+# Process can be configured on command line
+ok {test-number} - result.errorMessage(), ContainsSubstring("convert") && ContainsSubstring("2abc") for: "Unable to convert '2abc' to destination type" ( contains: "convert" and contains: "2abc" )
 # Process can be configured on command line
 ok {test-number} - cli.parse({"test", "--wait-for-keypress", std::get<0>(input)}) for: {?}
 # Process can be configured on command line
@@ -4885,5 +4909,5 @@ ok {test-number} - q3 == 23. for: 23.0 == 23.0
 ok {test-number} -
 # xmlentitycheck
 ok {test-number} -
-1..2445
+1..2457
 
