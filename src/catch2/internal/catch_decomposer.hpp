@@ -126,6 +126,39 @@
 #    endif
 #endif
 
+// Keep ordinary operator lookup open to overloads declared at global scope.
+namespace CatchDecomposerOps {
+#define CATCH_INTERNAL_DEFINE_DECOMPOSER_OP( id, op )                       \
+    template <typename Lhs, typename Rhs>                                   \
+    constexpr bool compare_##id( Lhs& lhs, Rhs& rhs ) {                     \
+        return static_cast<bool>( lhs op rhs );                             \
+    }
+
+#define CATCH_INTERNAL_DEFINE_DECOMPOSER_OP_WITH_ZERO( id, op )             \
+    CATCH_INTERNAL_DEFINE_DECOMPOSER_OP( id, op )                           \
+    template <typename Lhs>                                                 \
+    constexpr bool compare_##id##_0( Lhs& lhs ) {                           \
+        return static_cast<bool>( lhs op 0 );                               \
+    }                                                                       \
+    template <typename Rhs>                                                 \
+    constexpr bool compare_0_##id( Rhs& rhs ) {                             \
+        return static_cast<bool>( 0 op rhs );                               \
+    }
+
+    CATCH_INTERNAL_DEFINE_DECOMPOSER_OP_WITH_ZERO( eq, == )
+    CATCH_INTERNAL_DEFINE_DECOMPOSER_OP_WITH_ZERO( ne, != )
+    CATCH_INTERNAL_DEFINE_DECOMPOSER_OP_WITH_ZERO( lt, < )
+    CATCH_INTERNAL_DEFINE_DECOMPOSER_OP_WITH_ZERO( le, <= )
+    CATCH_INTERNAL_DEFINE_DECOMPOSER_OP_WITH_ZERO( gt, > )
+    CATCH_INTERNAL_DEFINE_DECOMPOSER_OP_WITH_ZERO( ge, >= )
+    CATCH_INTERNAL_DEFINE_DECOMPOSER_OP( bit_or, | )
+    CATCH_INTERNAL_DEFINE_DECOMPOSER_OP( bit_and, & )
+    CATCH_INTERNAL_DEFINE_DECOMPOSER_OP( bit_xor, ^ )
+
+#undef CATCH_INTERNAL_DEFINE_DECOMPOSER_OP_WITH_ZERO
+#undef CATCH_INTERNAL_DEFINE_DECOMPOSER_OP
+} // namespace CatchDecomposerOps
+
 namespace Catch {
 
     namespace Detail {
@@ -294,7 +327,7 @@ namespace Catch {
                                 Detail::negation<capture_by_value<             \
                                     Detail::RemoveCVRef_t<RhsT>>>>::value,     \
             BinaryExpr<LhsT, RhsT const&>> {                                   \
-        return { static_cast<bool>( lhs.getLhs() op rhs ),                     \
+        return { CatchDecomposerOps::compare_##id( lhs.getLhs(), rhs ),        \
                  lhs.getLhs(),                                                 \
                  #op##_sr,                                                     \
                  rhs };                                                        \
@@ -305,7 +338,7 @@ namespace Catch {
             Detail::conjunction<Detail::is_##id##_comparable<LhsT, RhsT>,      \
                                 capture_by_value<RhsT>>::value,                \
             BinaryExpr<LhsT, RhsT>> {                                          \
-        return { static_cast<bool>( lhs.getLhs() op rhs ),                     \
+        return { CatchDecomposerOps::compare_##id( lhs.getLhs(), rhs ),        \
                  lhs.getLhs(),                                                 \
                  #op##_sr,                                                     \
                  rhs };                                                        \
@@ -322,7 +355,7 @@ namespace Catch {
                                     std::is_same<RhsT, long>>>::value,         \
             BinaryExpr<LhsT, RhsT>> {                                          \
         if ( rhs != 0 ) { throw_test_failure_exception(); }                    \
-        return { static_cast<bool>( lhs.getLhs() op 0 ),                       \
+        return { CatchDecomposerOps::compare_##id##_0( lhs.getLhs() ),         \
                  lhs.getLhs(),                                                 \
                  #op##_sr,                                                     \
                  rhs };                                                        \
@@ -339,7 +372,8 @@ namespace Catch {
                                     std::is_same<LhsT, long>>>::value,         \
             BinaryExpr<LhsT, RhsT>> {                                          \
         if ( lhs.getLhs() != 0 ) { throw_test_failure_exception(); }           \
-        return { static_cast<bool>( 0 op rhs ), lhs.getLhs(), #op##_sr, rhs }; \
+        return { CatchDecomposerOps::compare_0_##id( rhs ),                    \
+                 lhs.getLhs(), #op##_sr, rhs };                                \
     }
 
     CATCH_INTERNAL_DEFINE_EXPRESSION_EQUALITY_OPERATOR( eq, == )
@@ -355,7 +389,7 @@ namespace Catch {
                                 Detail::negation<capture_by_value<             \
                                     Detail::RemoveCVRef_t<RhsT>>>>::value,     \
             BinaryExpr<LhsT, RhsT const&>> {                                   \
-        return { static_cast<bool>( lhs.getLhs() op rhs ),                     \
+        return { CatchDecomposerOps::compare_##id( lhs.getLhs(), rhs ),        \
                  lhs.getLhs(),                                                 \
                  #op##_sr,                                                     \
                  rhs };                                                        \
@@ -366,7 +400,7 @@ namespace Catch {
             Detail::conjunction<Detail::is_##id##_comparable<LhsT, RhsT>,      \
                                 capture_by_value<RhsT>>::value,                \
             BinaryExpr<LhsT, RhsT>> {                                          \
-        return { static_cast<bool>( lhs.getLhs() op rhs ),                     \
+        return { CatchDecomposerOps::compare_##id( lhs.getLhs(), rhs ),        \
                  lhs.getLhs(),                                                 \
                  #op##_sr,                                                     \
                  rhs };                                                        \
@@ -380,7 +414,7 @@ namespace Catch {
                 std::is_same<RhsT, int>>::value,                               \
             BinaryExpr<LhsT, RhsT>> {                                          \
         if ( rhs != 0 ) { throw_test_failure_exception(); }                    \
-        return { static_cast<bool>( lhs.getLhs() op 0 ),                       \
+        return { CatchDecomposerOps::compare_##id##_0( lhs.getLhs() ),         \
                  lhs.getLhs(),                                                 \
                  #op##_sr,                                                     \
                  rhs };                                                        \
@@ -394,7 +428,8 @@ namespace Catch {
                 std::is_same<LhsT, int>>::value,                               \
             BinaryExpr<LhsT, RhsT>> {                                          \
         if ( lhs.getLhs() != 0 ) { throw_test_failure_exception(); }           \
-        return { static_cast<bool>( 0 op rhs ), lhs.getLhs(), #op##_sr, rhs }; \
+        return { CatchDecomposerOps::compare_0_##id( rhs ),                    \
+                 lhs.getLhs(), #op##_sr, rhs };                                \
     }
 
     CATCH_INTERNAL_DEFINE_EXPRESSION_COMPARISON_OPERATOR( lt, < )
@@ -404,13 +439,13 @@ namespace Catch {
 
 #undef CATCH_INTERNAL_DEFINE_EXPRESSION_COMPARISON_OPERATOR
 
-#define CATCH_INTERNAL_DEFINE_EXPRESSION_OPERATOR( op )            \
+#define CATCH_INTERNAL_DEFINE_EXPRESSION_OPERATOR( id, op )        \
     template <typename LhsT, typename RhsT>                        \
     constexpr auto operator op( ExprLhs<LhsT>&& lhs, RhsT&& rhs )  \
         ->std::enable_if_t<                                        \
             !capture_by_value<Detail::RemoveCVRef_t<RhsT>>::value, \
             BinaryExpr<LhsT, RhsT const&>> {                       \
-        return { static_cast<bool>( lhs.getLhs() op rhs ),         \
+        return { CatchDecomposerOps::compare_##id( lhs.getLhs(), rhs ),       \
                  lhs.getLhs(),                                     \
                  #op##_sr,                                         \
                  rhs };                                            \
@@ -419,15 +454,15 @@ namespace Catch {
     constexpr auto operator op( ExprLhs<LhsT>&& lhs, RhsT rhs )    \
         ->std::enable_if_t<capture_by_value<RhsT>::value,          \
                            BinaryExpr<LhsT, RhsT>> {               \
-        return { static_cast<bool>( lhs.getLhs() op rhs ),         \
+        return { CatchDecomposerOps::compare_##id( lhs.getLhs(), rhs ),       \
                  lhs.getLhs(),                                     \
                  #op##_sr,                                         \
                  rhs };                                            \
     }
 
-    CATCH_INTERNAL_DEFINE_EXPRESSION_OPERATOR( | )
-    CATCH_INTERNAL_DEFINE_EXPRESSION_OPERATOR( & )
-    CATCH_INTERNAL_DEFINE_EXPRESSION_OPERATOR( ^)
+    CATCH_INTERNAL_DEFINE_EXPRESSION_OPERATOR( bit_or, | )
+    CATCH_INTERNAL_DEFINE_EXPRESSION_OPERATOR( bit_and, & )
+    CATCH_INTERNAL_DEFINE_EXPRESSION_OPERATOR( bit_xor, ^ )
 
 #undef CATCH_INTERNAL_DEFINE_EXPRESSION_OPERATOR
 

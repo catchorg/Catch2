@@ -34,6 +34,26 @@ static std::ostream& operator<<(std::ostream& out, foo::helper_1403 const&) {
 }
 ///////////////////////////////
 
+// These operators must be visible before the decomposer is defined.
+namespace gfi_3221 {
+    struct S { int value; };
+}
+
+#define DEFINE_GLOBAL_OPERATOR( op, result )                                \
+    static constexpr result operator op( gfi_3221::S lhs, gfi_3221::S rhs ) {\
+        return lhs.value op rhs.value;                                      \
+    }
+DEFINE_GLOBAL_OPERATOR( ==, bool )
+DEFINE_GLOBAL_OPERATOR( !=, bool )
+DEFINE_GLOBAL_OPERATOR( <, bool )
+DEFINE_GLOBAL_OPERATOR( <=, bool )
+DEFINE_GLOBAL_OPERATOR( >, bool )
+DEFINE_GLOBAL_OPERATOR( >=, bool )
+DEFINE_GLOBAL_OPERATOR( |, int )
+DEFINE_GLOBAL_OPERATOR( &, int )
+DEFINE_GLOBAL_OPERATOR( ^, int )
+#undef DEFINE_GLOBAL_OPERATOR
+
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators_range.hpp>
 #include <catch2/matchers/catch_matchers_string.hpp>
@@ -133,6 +153,19 @@ TEST_CASE("#872") {
     CAPTURE(dummy);
     B x;
     REQUIRE (x == 4);
+}
+
+TEST_CASE( "#3221 - global operators on namespaced operands", "[compilation][approvals]" ) {
+    gfi_3221::S one{ 1 }, two{ 2 };
+    REQUIRE( one == one );
+    REQUIRE( one != two );
+    REQUIRE( one < two );
+    REQUIRE( one <= one );
+    REQUIRE( two > one );
+    REQUIRE( two >= two );
+    REQUIRE( one | two );
+    REQUIRE_FALSE( one & two );
+    REQUIRE( one ^ two );
 }
 
 TEST_CASE("#1027: Bitfields can be captured") {
