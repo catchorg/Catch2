@@ -9,6 +9,7 @@ cc_library(
         "SelfTest/helpers/parse_test_spec.hpp",
         "SelfTest/helpers/range_test_helpers.hpp",
         "SelfTest/helpers/type_with_lit_0_comparisons.hpp",
+        "SelfTest/helpers/type_with_different_ns_comparisons.hpp",
     ],
     includes = ["SelfTest"],
     deps = [

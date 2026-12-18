@@ -7,6 +7,7 @@
 // SPDX-License-Identifier: BSL-1.0
 
 #include <helpers/type_with_lit_0_comparisons.hpp>
+#include <helpers/type_with_different_ns_comparisons.hpp>
 
 #include <array>
 #include <type_traits>
@@ -37,6 +38,7 @@ static std::ostream& operator<<(std::ostream& out, foo::helper_1403 const&) {
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators_range.hpp>
 #include <catch2/matchers/catch_matchers_string.hpp>
+#include <catch2/matchers/catch_matchers_vector.hpp>
 
 #include <cstring>
 
@@ -540,3 +542,49 @@ TEST_CASE("from_range(iter, iter) supports const_iterators", "[generators][from-
     auto gen = from_range(data.cbegin(), data.cend());
     (void)gen;
 }
+
+// MSVC can handle this code with `/permissive-` (specifically the 'fix
+// hidden friends' part), but there is no reliable way of detecting that
+// the compiler is told to use the correct behaviour.
+#if !defined( _MSC_VER )
+
+TEST_CASE(
+    "#3221: Decomposer can find global comparison operators for evaluation",
+    "[approvals][compilation]" ) {
+    using some_namespace::Value;
+    const Value one{ 1 };
+    const Value two{ 2 };
+
+    REQUIRE( one == one );
+    REQUIRE( one != two );
+    REQUIRE( two < Value{ 4 } );
+    REQUIRE( two > Value{ 0 } );
+    REQUIRE( Value{ 2 } >= two );
+    REQUIRE( Value{ 1 } <= one );
+}
+
+TEST_CASE( "#3221: Vector matchers use global operator== of the element type",
+           "[matchers][vector][approvals]" ) {
+    using some_namespace::Value;
+    using namespace Catch::Matchers;
+    std::vector<Value> const values{ { 1 }, { 2 }, { 3 } };
+
+    SECTION( "Contains (element)" ) {
+        REQUIRE_THAT( values, VectorContains( Value{ 2 } ) );
+        REQUIRE_THAT( values, !VectorContains( Value{ 4 } ) );
+    }
+    SECTION( "Contains (vector)" ) {
+        std::vector<Value> const subset{ { 3 }, { 1 } };
+        std::vector<Value> const notSubset{ { 1 }, { 4 } };
+        REQUIRE_THAT( values, Contains( subset ) );
+        REQUIRE_THAT( values, !Contains( notSubset ) );
+    }
+    SECTION( "Equals" ) {
+        std::vector<Value> const same{ { 1 }, { 2 }, { 3 } };
+        std::vector<Value> const different{ { 1 }, { 2 }, { 4 } };
+        REQUIRE_THAT( values, Equals( same ) );
+        REQUIRE_THAT( values, !Equals( different ) );
+    }
+}
+
+#endif
