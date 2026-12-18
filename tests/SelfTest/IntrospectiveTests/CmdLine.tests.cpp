@@ -198,6 +198,11 @@ TEST_CASE( "Process can be configured on command line", "[config][command-line]"
             CHECK(!result);
             REQUIRE_THAT(result.errorMessage(), ContainsSubstring("convert") && ContainsSubstring("oops"));
         }
+        SECTION("-x rejects trailing garbage") {
+            auto result = cli.parse({"test", "-x", "2abc"});
+            CHECK(!result);
+            REQUIRE_THAT(result.errorMessage(), ContainsSubstring("convert") && ContainsSubstring("2abc"));
+        }
     }
 
     SECTION("wait-for-keypress") {

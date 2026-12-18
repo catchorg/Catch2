@@ -317,7 +317,11 @@ namespace Catch {
             ParserResult convertInto( std::string const& source, T& target ) {
                 std::stringstream ss( source );
                 ss >> target;
-                if ( ss.fail() ) {
+                // The whole input has to be consumed, otherwise inputs
+                // like "2abc" or "3.9" (for an integer target) would be
+                // silently truncated to their valid prefix.
+                char trailing;
+                if ( ss.fail() || ( ss >> trailing ) ) {
                     return ParserResult::runtimeError(
                         "Unable to convert '" + source +
                         "' to destination type" );

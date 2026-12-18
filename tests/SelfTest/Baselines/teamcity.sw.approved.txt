@@ -265,6 +265,8 @@
 ##teamcity[testFinished name='Clara::Arg does not crash on incomplete input' duration="{duration}"]
 ##teamcity[testStarted name='Clara::Arg supports single-arg parse the way Opt does']
 ##teamcity[testFinished name='Clara::Arg supports single-arg parse the way Opt does' duration="{duration}"]
+##teamcity[testStarted name='Clara::Detail::convertInto rejects trailing characters']
+##teamcity[testFinished name='Clara::Detail::convertInto rejects trailing characters' duration="{duration}"]
 ##teamcity[testStarted name='Clara::Opt supports accept-many lambdas']
 ##teamcity[testFinished name='Clara::Opt supports accept-many lambdas' duration="{duration}"]
 ##teamcity[testStarted name='ColourGuard behaviour']

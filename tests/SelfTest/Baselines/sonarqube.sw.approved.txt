@@ -58,6 +58,9 @@ at AssertionHandler.tests.cpp:<line number>
   <file path="tests/<exe-name>/IntrospectiveTests/Clara.tests.cpp">
     <testCase name="Clara::Arg does not crash on incomplete input" duration="{duration}"/>
     <testCase name="Clara::Arg supports single-arg parse the way Opt does" duration="{duration}"/>
+    <testCase name="Clara::Detail::convertInto rejects trailing characters" duration="{duration}"/>
+    <testCase name="Clara::Detail::convertInto rejects trailing characters/valid inputs are accepted" duration="{duration}"/>
+    <testCase name="Clara::Detail::convertInto rejects trailing characters/trailing garbage is rejected" duration="{duration}"/>
     <testCase name="Clara::Opt supports accept-many lambdas" duration="{duration}"/>
     <testCase name="Clara::Opt supports accept-many lambdas/Parsing fails on multiple options without accept_many" duration="{duration}"/>
     <testCase name="Clara::Opt supports accept-many lambdas/Parsing succeeds on multiple options with accept_many" duration="{duration}"/>
@@ -111,6 +114,7 @@ at AssertionHandler.tests.cpp:<line number>
     <testCase name="Process can be configured on command line/abort/-a aborts after first failure" duration="{duration}"/>
     <testCase name="Process can be configured on command line/abort/-x 2 aborts after two failures" duration="{duration}"/>
     <testCase name="Process can be configured on command line/abort/-x must be numeric" duration="{duration}"/>
+    <testCase name="Process can be configured on command line/abort/-x rejects trailing garbage" duration="{duration}"/>
     <testCase name="Process can be configured on command line/wait-for-keypress" duration="{duration}"/>
     <testCase name="Process can be configured on command line/wait-for-keypress/Accepted options" duration="{duration}"/>
     <testCase name="Process can be configured on command line/wait-for-keypress/invalid options are reported" duration="{duration}"/>

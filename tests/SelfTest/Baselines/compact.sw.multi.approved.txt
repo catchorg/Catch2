@@ -404,6 +404,16 @@ Clara.tests.cpp:<line number>: passed: parsed.remainingTokens().count() == 2 for
 Clara.tests.cpp:<line number>: passed: name.empty() for: true
 Clara.tests.cpp:<line number>: passed: name.empty() for: true
 Clara.tests.cpp:<line number>: passed: name == "foo" for: "foo" == "foo"
+Clara.tests.cpp:<line number>: passed: convertInto("42", i) for: {?}
+Clara.tests.cpp:<line number>: passed: i == 42 for: 42 == 42
+Clara.tests.cpp:<line number>: passed: convertInto(" 42 ", i) for: {?}
+Clara.tests.cpp:<line number>: passed: i == 42 for: 42 == 42
+Clara.tests.cpp:<line number>: passed: convertInto("1.5", d) for: {?}
+Clara.tests.cpp:<line number>: passed: d > 1.49 for: 1.5 > 1.48999999999999999
+Clara.tests.cpp:<line number>: passed: d < 1.51 for: 1.5 < 1.51000000000000001
+Clara.tests.cpp:<line number>: passed: !(convertInto("2abc", i)) for: !{?}
+Clara.tests.cpp:<line number>: passed: !(convertInto("1.5xyz", d)) for: !{?}
+Clara.tests.cpp:<line number>: passed: !(convertInto("3.9", u)) for: !{?}
 Clara.tests.cpp:<line number>: passed: !(parse_result) for: !{?}
 Clara.tests.cpp:<line number>: passed: parse_result for: {?}
 Clara.tests.cpp:<line number>: passed: res == std::vector<std::string>{ "aaa", "bbb" } for: { "aaa", "bbb" } == { "aaa", "bbb" }
@@ -1530,6 +1540,8 @@ CmdLine.tests.cpp:<line number>: passed: cli.parse({"test", "-x", "2"}) for: {?}
 CmdLine.tests.cpp:<line number>: passed: config.abortAfter == 2 for: 2 == 2
 CmdLine.tests.cpp:<line number>: passed: !result for: true
 CmdLine.tests.cpp:<line number>: passed: result.errorMessage(), ContainsSubstring("convert") && ContainsSubstring("oops") for: "Unable to convert 'oops' to destination type" ( contains: "convert" and contains: "oops" )
+CmdLine.tests.cpp:<line number>: passed: !result for: true
+CmdLine.tests.cpp:<line number>: passed: result.errorMessage(), ContainsSubstring("convert") && ContainsSubstring("2abc") for: "Unable to convert '2abc' to destination type" ( contains: "convert" and contains: "2abc" )
 CmdLine.tests.cpp:<line number>: passed: cli.parse({"test", "--wait-for-keypress", std::get<0>(input)}) for: {?}
 CmdLine.tests.cpp:<line number>: passed: config.waitForKeypress == std::get<1>(input) for: 0 == 0
 CmdLine.tests.cpp:<line number>: passed: cli.parse({"test", "--wait-for-keypress", std::get<0>(input)}) for: {?}
@@ -2982,7 +2994,7 @@ InternalBenchmark.tests.cpp:<line number>: passed: med == 18. for: 18.0 == 18.0
 InternalBenchmark.tests.cpp:<line number>: passed: q3 == 23. for: 23.0 == 23.0
 Misc.tests.cpp:<line number>: passed:
 Misc.tests.cpp:<line number>: passed:
-test cases:  456 |  336 passed |  96 failed | 6 skipped | 18 failed as expected
-assertions: 2433 | 2232 passed | 158 failed | 43 failed as expected
+test cases:  457 |  337 passed |  96 failed | 6 skipped | 18 failed as expected
+assertions: 2445 | 2244 passed | 158 failed | 43 failed as expected
 
 

@@ -3178,6 +3178,70 @@ with expansion:
   "foo" == "foo"
 
 -------------------------------------------------------------------------------
+Clara::Detail::convertInto rejects trailing characters
+  valid inputs are accepted
+-------------------------------------------------------------------------------
+Clara.tests.cpp:<line number>
+...............................................................................
+
+Clara.tests.cpp:<line number>: PASSED:
+  CHECK( convertInto("42", i) )
+with expansion:
+  {?}
+
+Clara.tests.cpp:<line number>: PASSED:
+  CHECK( i == 42 )
+with expansion:
+  42 == 42
+
+Clara.tests.cpp:<line number>: PASSED:
+  CHECK( convertInto(" 42 ", i) )
+with expansion:
+  {?}
+
+Clara.tests.cpp:<line number>: PASSED:
+  CHECK( i == 42 )
+with expansion:
+  42 == 42
+
+Clara.tests.cpp:<line number>: PASSED:
+  CHECK( convertInto("1.5", d) )
+with expansion:
+  {?}
+
+Clara.tests.cpp:<line number>: PASSED:
+  CHECK( d > 1.49 )
+with expansion:
+  1.5 > 1.48999999999999999
+
+Clara.tests.cpp:<line number>: PASSED:
+  CHECK( d < 1.51 )
+with expansion:
+  1.5 < 1.51000000000000001
+
+-------------------------------------------------------------------------------
+Clara::Detail::convertInto rejects trailing characters
+  trailing garbage is rejected
+-------------------------------------------------------------------------------
+Clara.tests.cpp:<line number>
+...............................................................................
+
+Clara.tests.cpp:<line number>: PASSED:
+  CHECK_FALSE( convertInto("2abc", i) )
+with expansion:
+  !{?}
+
+Clara.tests.cpp:<line number>: PASSED:
+  CHECK_FALSE( convertInto("1.5xyz", d) )
+with expansion:
+  !{?}
+
+Clara.tests.cpp:<line number>: PASSED:
+  CHECK_FALSE( convertInto("3.9", u) )
+with expansion:
+  !{?}
+
+-------------------------------------------------------------------------------
 Clara::Opt supports accept-many lambdas
   Parsing fails on multiple options without accept_many
 -------------------------------------------------------------------------------
@@ -10259,6 +10323,25 @@ CmdLine.tests.cpp:<line number>: PASSED:
 with expansion:
   "Unable to convert 'oops' to destination type" ( contains: "convert" and
   contains: "oops" )
+
+-------------------------------------------------------------------------------
+Process can be configured on command line
+  abort
+  -x rejects trailing garbage
+-------------------------------------------------------------------------------
+CmdLine.tests.cpp:<line number>
+...............................................................................
+
+CmdLine.tests.cpp:<line number>: PASSED:
+  CHECK( !result )
+with expansion:
+  true
+
+CmdLine.tests.cpp:<line number>: PASSED:
+  REQUIRE_THAT( result.errorMessage(), ContainsSubstring("convert") && ContainsSubstring("2abc") )
+with expansion:
+  "Unable to convert '2abc' to destination type" ( contains: "convert" and
+  contains: "2abc" )
 
 -------------------------------------------------------------------------------
 Process can be configured on command line
@@ -20260,6 +20343,6 @@ Misc.tests.cpp:<line number>
 Misc.tests.cpp:<line number>: PASSED:
 
 ===============================================================================
-test cases:  456 |  336 passed |  96 failed | 6 skipped | 18 failed as expected
-assertions: 2433 | 2232 passed | 158 failed | 43 failed as expected
+test cases:  457 |  337 passed |  96 failed | 6 skipped | 18 failed as expected
+assertions: 2445 | 2244 passed | 158 failed | 43 failed as expected
 
