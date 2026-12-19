@@ -16,7 +16,10 @@ def generate_path_suffix() -> str:
 
 
 def run_common(cmd, env = None):
-    cmd_env = env if env is not None else os.environ.copy()
+    if env is None:
+        env = os.environ.copy()
+        # An inherited Bazel guard path would override the CLI option.
+        env.pop('TEST_PREMATURE_EXIT_FILE', None)
     print('Running:', cmd)
 
     try:
@@ -26,7 +29,7 @@ def run_common(cmd, env = None):
             stderr=subprocess.PIPE,
             check=True,
             universal_newlines=True,
-            env=cmd_env
+            env=env
         )
     except subprocess.SubprocessError as ex:
         print('Could not run "{}"'.format(cmd))
@@ -60,10 +63,30 @@ def test_no_crash(bin_path, guard_path):
     ]
     run_common(cmd)
 
+def test_listing(bin_path, guard_path, list_flag):
+    cmd = [
+      bin_path,
+      '--premature-exit-guard-file',
+      guard_path,
+      list_flag
+    ]
+    run_common(cmd)
+
+def test_bazel_listing(bin_path, guard_path):
+    env = os.environ.copy()
+    env["TEST_PREMATURE_EXIT_FILE"] = guard_path
+    env["BAZEL_TEST"] = '1'
+    run_common([bin_path, '--list-tests'], env)
+
 checks = {
   'bazel': (test_bazel_env_vars, True),
   'cli': (test_cli_parameter, True),
   'no-crash': (test_no_crash, False),
+  'bazel-list-tests': (test_bazel_listing, False),
+  'list-tests': (lambda b, g: test_listing(b, g, '--list-tests'), False),
+  'list-tags': (lambda b, g: test_listing(b, g, '--list-tags'), False),
+  'list-reporters': (lambda b, g: test_listing(b, g, '--list-reporters'), False),
+  'list-listeners': (lambda b, g: test_listing(b, g, '--list-listeners'), False),
 }
 
 
