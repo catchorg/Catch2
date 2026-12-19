@@ -403,6 +403,9 @@ namespace Catch {
 
             // Handle list request
             if (list(*reporter, *m_config)) {
+                // Listing finished normally, so the guard file must not
+                // signal a premature exit.
+                tearDownGuardFile( m_config->getExitGuardFilePath() );
                 return 0;
             }
 

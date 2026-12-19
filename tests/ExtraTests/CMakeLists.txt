@@ -558,6 +558,34 @@ set_tests_properties(PrematureExitGuardFileCanBeUsedFromCLI::CheckWithoutCrash
   PROPERTIES
     LABELS "uses-python"
 )
+add_test(
+  NAME BazelEnv::TEST_PREMATURE_EXIT_FILE::Listing
+  COMMAND
+    Python3::Interpreter
+    "${CATCH_DIR}/tests/TestScripts/testBazelExitGuardFile.py"
+    $<TARGET_FILE:QuickExitInTest>
+    "${CMAKE_CURRENT_BINARY_DIR}"
+    "bazel-list-tests"
+)
+set_tests_properties(BazelEnv::TEST_PREMATURE_EXIT_FILE::Listing
+  PROPERTIES
+    LABELS "uses-python"
+)
+foreach(listKind list-tests list-tags list-reporters list-listeners)
+  add_test(
+    NAME PrematureExitGuardFileIsRemovedAfterListing::${listKind}
+    COMMAND
+      Python3::Interpreter
+      "${CATCH_DIR}/tests/TestScripts/testBazelExitGuardFile.py"
+      $<TARGET_FILE:QuickExitInTest>
+      "${CMAKE_CURRENT_BINARY_DIR}"
+      "${listKind}"
+  )
+  set_tests_properties(PrematureExitGuardFileIsRemovedAfterListing::${listKind}
+    PROPERTIES
+      LABELS "uses-python"
+  )
+endforeach()
 
 
 add_executable(AssertionStartingEventGoesBeforeAssertionIsEvaluated
