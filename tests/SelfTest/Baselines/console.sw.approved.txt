@@ -10673,6 +10673,74 @@ with expansion:
   10 == 10
 
 -------------------------------------------------------------------------------
+Product of types and non-type template parameters via alias templates -
+ArrayOfSize1<char>
+-------------------------------------------------------------------------------
+Misc.tests.cpp:<line number>
+...............................................................................
+
+Misc.tests.cpp:<line number>: PASSED:
+  REQUIRE( x.size() > 0 )
+with expansion:
+  1 > 0
+
+Misc.tests.cpp:<line number>: PASSED:
+  REQUIRE( sizeof(x) == x.size() * sizeof(typename TestType::value_type) )
+with expansion:
+  1 == 1
+
+-------------------------------------------------------------------------------
+Product of types and non-type template parameters via alias templates -
+ArrayOfSize1<int>
+-------------------------------------------------------------------------------
+Misc.tests.cpp:<line number>
+...............................................................................
+
+Misc.tests.cpp:<line number>: PASSED:
+  REQUIRE( x.size() > 0 )
+with expansion:
+  1 > 0
+
+Misc.tests.cpp:<line number>: PASSED:
+  REQUIRE( sizeof(x) == x.size() * sizeof(typename TestType::value_type) )
+with expansion:
+  4 == 4
+
+-------------------------------------------------------------------------------
+Product of types and non-type template parameters via alias templates -
+ArrayOfSize2<char>
+-------------------------------------------------------------------------------
+Misc.tests.cpp:<line number>
+...............................................................................
+
+Misc.tests.cpp:<line number>: PASSED:
+  REQUIRE( x.size() > 0 )
+with expansion:
+  2 > 0
+
+Misc.tests.cpp:<line number>: PASSED:
+  REQUIRE( sizeof(x) == x.size() * sizeof(typename TestType::value_type) )
+with expansion:
+  2 == 2
+
+-------------------------------------------------------------------------------
+Product of types and non-type template parameters via alias templates -
+ArrayOfSize2<int>
+-------------------------------------------------------------------------------
+Misc.tests.cpp:<line number>
+...............................................................................
+
+Misc.tests.cpp:<line number>: PASSED:
+  REQUIRE( x.size() > 0 )
+with expansion:
+  2 > 0
+
+Misc.tests.cpp:<line number>: PASSED:
+  REQUIRE( sizeof(x) == x.size() * sizeof(typename TestType::value_type) )
+with expansion:
+  8 == 8
+
+-------------------------------------------------------------------------------
 Product with differing arities - std::tuple<int, double, float>
 -------------------------------------------------------------------------------
 Misc.tests.cpp:<line number>
@@ -20260,6 +20328,6 @@ Misc.tests.cpp:<line number>
 Misc.tests.cpp:<line number>: PASSED:
 
 ===============================================================================
-test cases:  456 |  336 passed |  96 failed | 6 skipped | 18 failed as expected
-assertions: 2433 | 2232 passed | 158 failed | 43 failed as expected
+test cases:  460 |  340 passed |  96 failed | 6 skipped | 18 failed as expected
+assertions: 2441 | 2240 passed | 158 failed | 43 failed as expected
 

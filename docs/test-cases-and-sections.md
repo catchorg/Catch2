@@ -342,6 +342,28 @@ TEMPLATE_PRODUCT_TEST_CASE_SIG("A Template product test case with array signatur
 }
 ```
 
+Note that `TEMPLATE_PRODUCT_TEST_CASE_SIG` still needs every combination
+of template arguments (e.g. `(int, 9)`) listed explicitly. To test the full
+product of a list of types with a list of non-type values, e.g.
+`std::array<T, N>` for every `T` in `char, short, int, long` and every `N`
+in `1, 2, 3`, declare an alias template for each value and pass the alias
+templates to the plain `TEMPLATE_PRODUCT_TEST_CASE`:
+
+```cpp
+#include <array>
+
+template <typename T> using ArrayOf1 = std::array<T, 1>;
+template <typename T> using ArrayOf2 = std::array<T, 2>;
+template <typename T> using ArrayOf3 = std::array<T, 3>;
+
+// Creates 12 test cases, one for each combination of size and type
+TEMPLATE_PRODUCT_TEST_CASE("Product of types and sizes", "[template][product][nttp]",
+                           (ArrayOf1, ArrayOf2, ArrayOf3), (char, short, int, long)) {
+    TestType x{};
+    REQUIRE(sizeof(x) == x.size() * sizeof(typename TestType::value_type));
+}
+```
+
 
 ---
 
