@@ -222,6 +222,16 @@ function(catch_discover_tests_impl)
     "TEST_EXTRA_ARGS;TEST_PROPERTIES;TEST_EXECUTOR;TEST_DL_PATHS;TEST_DL_FRAMEWORK_PATHS;ADD_TAGS_AS_LABELS"
     ${ARGN}
   )
+  # The call above flattens list arguments, so semicolons inside a single
+  # property value would be lost. Parse the arguments once more, directly from
+  # ARGV, to get TEST_PROPERTIES with the semicolons inside values kept.
+  cmake_parse_arguments(
+    PARSE_ARGV 0
+    "_RAW"
+    ""
+    "TEST_EXECUTABLE;TEST_WORKING_DIR;TEST_OUTPUT_DIR;TEST_OUTPUT_PREFIX;TEST_OUTPUT_SUFFIX;TEST_PREFIX;TEST_REPORTER;TEST_SPEC;TEST_SUFFIX;TEST_LIST;CTEST_FILE"
+    "TEST_EXTRA_ARGS;TEST_PROPERTIES;TEST_EXECUTOR;TEST_DL_PATHS;TEST_DL_FRAMEWORK_PATHS;ADD_TAGS_AS_LABELS"
+  )
 
   # We write the list of all discovered tests into a separate file
   make_test_list_file_path("${_CTEST_FILE}" _CTEST_LIST_FILE)
@@ -241,7 +251,7 @@ function(catch_discover_tests_impl)
   string(REGEX REPLACE "^'(.*)'$" "\\1" suffix "${_TEST_SUFFIX}")
   set(spec ${_TEST_SPEC})
   set(extra_args ${_TEST_EXTRA_ARGS})
-  set(properties ${_TEST_PROPERTIES})
+  set(properties "${_RAW_TEST_PROPERTIES}")
   set(reporter ${_TEST_REPORTER})
   set(output_dir ${_TEST_OUTPUT_DIR})
   set(output_prefix ${_TEST_OUTPUT_PREFIX})

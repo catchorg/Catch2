@@ -155,6 +155,21 @@ def check_DL_PATHS(ctest_output):
                 assert len(property['value']) == 2, f"The test provides 2 arguments to DL_PATHS, but instead found {len(property['value'])}"
 
 
+def check_PROPERTIES(ctest_output):
+    # Both `ENVIRONMENT` and `RESOURCE_LOCK` are given list values
+    # in `PROPERTIES`, and each list has to be registered as one property.
+    expected = {
+        'ENVIRONMENT': ['CATCH_TEST_A=1', 'CATCH_TEST_B=2'],
+        'RESOURCE_LOCK': ['lock-a', 'lock-b'],
+    }
+    ctest_response = json.loads(ctest_output)
+    for test in ctest_response['tests']:
+        properties = {p['name']: p['value'] for p in test['properties']}
+        for name, value in expected.items():
+            assert properties.get(name) == value, \
+                f"Test '{test['name']}' has {name}={properties.get(name)}, expected {value}"
+
+
 def add_test_list_extractor(build_path: str) -> str:
     # The actual CTest script file has one of two names:
     #   * `<target>-<short-hash>_tests.cmake` on single-config generators
@@ -302,3 +317,5 @@ if __name__ == '__main__':
     cmake_version = get_cmake_version()
     if cmake_version >= (3, 27):
         check_DL_PATHS(ctest_output)
+
+    check_PROPERTIES(ctest_output)
