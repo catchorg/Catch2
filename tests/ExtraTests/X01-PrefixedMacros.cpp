@@ -15,11 +15,13 @@
 
 
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/catch_template_test_macros.hpp>
 #include <catch2/matchers/catch_matchers_predicate.hpp>
 #include <catch2/matchers/catch_matchers_string.hpp>
 
 #include <type_traits>
 #include <stdexcept>
+#include <tuple>
 
 namespace {
     [[noreturn]]
@@ -78,6 +80,26 @@ CATCH_TEST_CASE("PrefixedMacros") {
     CATCH_STATIC_CHECK( std::is_void<void>::value );
     CATCH_STATIC_CHECK_FALSE( std::is_void<int>::value );
     CATCH_FAIL("");
+}
+
+CATCH_TEMPLATE_SCENARIO( "Prefixed template scenario", "[template]", int, long ) {
+    CATCH_GIVEN( "a value of the template type" ) {
+        TestType value{};
+        CATCH_THEN( "it is value-initialized" ) {
+            CATCH_REQUIRE( value == TestType() );
+        }
+    }
+}
+
+using PrefixedScenarioTypes = std::tuple<int, char>;
+CATCH_TEMPLATE_LIST_SCENARIO( "Prefixed template list scenario",
+                              "[template]",
+                              PrefixedScenarioTypes ) {
+    CATCH_GIVEN( "a type from the list" ) {
+        CATCH_THEN( "it is at least a byte" ) {
+            CATCH_REQUIRE( sizeof( TestType ) > 0u );
+        }
+    }
 }
 
 // Missing:

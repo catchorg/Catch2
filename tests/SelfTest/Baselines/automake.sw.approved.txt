@@ -248,6 +248,18 @@ Nor would this
 :test-result: PASS SUCCEED does not require an argument
 :test-result: PASS Scenario: BDD tests requiring Fixtures to provide commonly-accessed data or methods
 :test-result: PASS Scenario: Do that thing with the thing
+:test-result: PASS Scenario: Template BDD scenario - float
+:test-result: PASS Scenario: Template BDD scenario - int
+:test-result: PASS Scenario: Template BDD scenario with fixture - char
+:test-result: PASS Scenario: Template BDD scenario with fixture - int
+:test-result: PASS Scenario: Template BDD scenario with fixture and signature - float, 3
+:test-result: PASS Scenario: Template BDD scenario with fixture and signature - int, 1
+:test-result: PASS Scenario: Template BDD scenario with signature - float, 2
+:test-result: PASS Scenario: Template BDD scenario with signature - int, 1
+:test-result: PASS Scenario: Template list BDD scenario - TemplateListScenarioTypes - 0
+:test-result: PASS Scenario: Template list BDD scenario - TemplateListScenarioTypes - 1
+:test-result: PASS Scenario: Template product BDD scenario - std::vector<float>
+:test-result: PASS Scenario: Template product BDD scenario - std::vector<int>
 :test-result: PASS Scenario: This is a really long scenario name to see how the list command deals with wrapping
 :test-result: PASS Scenario: Vector resizing affects size and capacity
 :test-result: FAIL Scoped message applies to all assertions in scope

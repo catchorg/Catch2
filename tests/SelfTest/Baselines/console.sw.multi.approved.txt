@@ -11770,6 +11770,190 @@ with expansion:
   true
 
 -------------------------------------------------------------------------------
+Scenario: Template BDD scenario - float
+      Given: An empty vector
+-------------------------------------------------------------------------------
+BDD.tests.cpp:<line number>
+...............................................................................
+
+BDD.tests.cpp:<line number>: PASSED:
+  REQUIRE( v.empty() )
+with expansion:
+  true
+
+-------------------------------------------------------------------------------
+Scenario: Template BDD scenario - float
+      Given: An empty vector
+       When: an element is added
+       Then: the size increases
+-------------------------------------------------------------------------------
+BDD.tests.cpp:<line number>
+...............................................................................
+
+BDD.tests.cpp:<line number>: PASSED:
+  REQUIRE( v.size() == 1u )
+with expansion:
+  1 == 1
+
+-------------------------------------------------------------------------------
+Scenario: Template BDD scenario - int
+      Given: An empty vector
+-------------------------------------------------------------------------------
+BDD.tests.cpp:<line number>
+...............................................................................
+
+BDD.tests.cpp:<line number>: PASSED:
+  REQUIRE( v.empty() )
+with expansion:
+  true
+
+-------------------------------------------------------------------------------
+Scenario: Template BDD scenario - int
+      Given: An empty vector
+       When: an element is added
+       Then: the size increases
+-------------------------------------------------------------------------------
+BDD.tests.cpp:<line number>
+...............................................................................
+
+BDD.tests.cpp:<line number>: PASSED:
+  REQUIRE( v.size() == 1u )
+with expansion:
+  1 == 1
+
+-------------------------------------------------------------------------------
+Scenario: Template BDD scenario with fixture - char
+      Given: A default constructed fixture
+       Then: its member is value-initialized
+-------------------------------------------------------------------------------
+BDD.tests.cpp:<line number>
+...............................................................................
+
+BDD.tests.cpp:<line number>: PASSED:
+  REQUIRE( this->m_a == TestType() )
+with expansion:
+  0 == 0
+
+-------------------------------------------------------------------------------
+Scenario: Template BDD scenario with fixture - int
+      Given: A default constructed fixture
+       Then: its member is value-initialized
+-------------------------------------------------------------------------------
+BDD.tests.cpp:<line number>
+...............................................................................
+
+BDD.tests.cpp:<line number>: PASSED:
+  REQUIRE( this->m_a == TestType() )
+with expansion:
+  0 == 0
+
+-------------------------------------------------------------------------------
+Scenario: Template BDD scenario with fixture and signature - float, 3
+      Given: A fixture with a value parameter
+       Then: the value parameter is accessible
+-------------------------------------------------------------------------------
+BDD.tests.cpp:<line number>
+...............................................................................
+
+BDD.tests.cpp:<line number>: PASSED:
+  REQUIRE( this->size() == V )
+with expansion:
+  3 == 3
+
+-------------------------------------------------------------------------------
+Scenario: Template BDD scenario with fixture and signature - int, 1
+      Given: A fixture with a value parameter
+       Then: the value parameter is accessible
+-------------------------------------------------------------------------------
+BDD.tests.cpp:<line number>
+...............................................................................
+
+BDD.tests.cpp:<line number>: PASSED:
+  REQUIRE( this->size() == V )
+with expansion:
+  1 == 1
+
+-------------------------------------------------------------------------------
+Scenario: Template BDD scenario with signature - float, 2
+      Given: A value parameter
+       Then: it is positive
+-------------------------------------------------------------------------------
+BDD.tests.cpp:<line number>
+...............................................................................
+
+BDD.tests.cpp:<line number>: PASSED:
+  REQUIRE( V > 0 )
+with expansion:
+  2 > 0
+
+-------------------------------------------------------------------------------
+Scenario: Template BDD scenario with signature - int, 1
+      Given: A value parameter
+       Then: it is positive
+-------------------------------------------------------------------------------
+BDD.tests.cpp:<line number>
+...............................................................................
+
+BDD.tests.cpp:<line number>: PASSED:
+  REQUIRE( V > 0 )
+with expansion:
+  1 > 0
+
+-------------------------------------------------------------------------------
+Scenario: Template list BDD scenario - TemplateListScenarioTypes - 0
+      Given: A type from the list
+       Then: it is at least a byte
+-------------------------------------------------------------------------------
+BDD.tests.cpp:<line number>
+...............................................................................
+
+BDD.tests.cpp:<line number>: PASSED:
+  REQUIRE( sizeof( TestType ) > 0u )
+with expansion:
+  4 > 0
+
+-------------------------------------------------------------------------------
+Scenario: Template list BDD scenario - TemplateListScenarioTypes - 1
+      Given: A type from the list
+       Then: it is at least a byte
+-------------------------------------------------------------------------------
+BDD.tests.cpp:<line number>
+...............................................................................
+
+BDD.tests.cpp:<line number>: PASSED:
+  REQUIRE( sizeof( TestType ) > 0u )
+with expansion:
+  1 > 0
+
+-------------------------------------------------------------------------------
+Scenario: Template product BDD scenario - std::vector<float>
+      Given: An empty container
+       When: an element is added
+       Then: the size increases
+-------------------------------------------------------------------------------
+BDD.tests.cpp:<line number>
+...............................................................................
+
+BDD.tests.cpp:<line number>: PASSED:
+  REQUIRE( container.size() == 1u )
+with expansion:
+  1 == 1
+
+-------------------------------------------------------------------------------
+Scenario: Template product BDD scenario - std::vector<int>
+      Given: An empty container
+       When: an element is added
+       Then: the size increases
+-------------------------------------------------------------------------------
+BDD.tests.cpp:<line number>
+...............................................................................
+
+BDD.tests.cpp:<line number>: PASSED:
+  REQUIRE( container.size() == 1u )
+with expansion:
+  1 == 1
+
+-------------------------------------------------------------------------------
 Scenario: This is a really long scenario name to see how the list command deals
           with wrapping
       Given: A section name that is so long that it cannot fit in a single
@@ -20249,6 +20433,6 @@ Misc.tests.cpp:<line number>
 Misc.tests.cpp:<line number>: PASSED:
 
 ===============================================================================
-test cases:  456 |  336 passed |  96 failed | 6 skipped | 18 failed as expected
-assertions: 2433 | 2232 passed | 158 failed | 43 failed as expected
+test cases:  468 |  348 passed |  96 failed | 6 skipped | 18 failed as expected
+assertions: 2447 | 2246 passed | 158 failed | 43 failed as expected
 

@@ -7,6 +7,10 @@
 // SPDX-License-Identifier: BSL-1.0
 
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/catch_template_test_macros.hpp>
+
+#include <tuple>
+#include <vector>
 
 namespace {
 
@@ -21,6 +25,20 @@ namespace {
         int counter() { return d_counter++; }
 
         int d_counter;
+    };
+
+    // a trivial templated fixture to support TEMPLATE_SCENARIO_METHOD tests
+    template <typename T>
+    struct TemplateFixture {
+        T m_a{};
+    };
+
+    // a trivial templated fixture to support TEMPLATE_SCENARIO_METHOD_SIG
+    // tests
+    template <typename T, int V>
+    struct TemplateSigFixture {
+        T m_a{};
+        int size() const { return V; }
     };
 
 }
@@ -101,6 +119,79 @@ SCENARIO_METHOD(Fixture,
             THEN("Subsequently values are higher") {
                 REQUIRE(after > before);
             }
+        }
+    }
+}
+
+TEMPLATE_SCENARIO( "Template BDD scenario",
+                   "[bdd][template]",
+                   int,
+                   float ) {
+    GIVEN( "An empty vector" ) {
+        std::vector<TestType> v;
+        REQUIRE( v.empty() );
+        WHEN( "an element is added" ) {
+            v.push_back( TestType{} );
+            THEN( "the size increases" ) { REQUIRE( v.size() == 1u ); }
+        }
+    }
+}
+
+TEMPLATE_SCENARIO_SIG( "Template BDD scenario with signature",
+                       "[bdd][template]",
+                       ( ( typename T, int V ), T, V ),
+                       ( int, 1 ),
+                       ( float, 2 ) ) {
+    GIVEN( "A value parameter" ) {
+        THEN( "it is positive" ) { REQUIRE( V > 0 ); }
+    }
+}
+
+TEMPLATE_SCENARIO_METHOD( TemplateFixture,
+                          "Template BDD scenario with fixture",
+                          "[bdd][template][fixtures]",
+                          int,
+                          char ) {
+    GIVEN( "A default constructed fixture" ) {
+        THEN( "its member is value-initialized" ) {
+            REQUIRE( this->m_a == TestType() );
+        }
+    }
+}
+
+TEMPLATE_SCENARIO_METHOD_SIG( TemplateSigFixture,
+                              "Template BDD scenario with fixture and signature",
+                              "[bdd][template][fixtures]",
+                              ( ( typename T, int V ), T, V ),
+                              ( int, 1 ),
+                              ( float, 3 ) ) {
+    GIVEN( "A fixture with a value parameter" ) {
+        THEN( "the value parameter is accessible" ) {
+            REQUIRE( this->size() == V );
+        }
+    }
+}
+
+TEMPLATE_PRODUCT_SCENARIO( "Template product BDD scenario",
+                           "[bdd][template][product]",
+                           ( std::vector ),
+                           ( int, float ) ) {
+    GIVEN( "An empty container" ) {
+        TestType container;
+        WHEN( "an element is added" ) {
+            container.push_back( typename TestType::value_type{} );
+            THEN( "the size increases" ) { REQUIRE( container.size() == 1u ); }
+        }
+    }
+}
+
+using TemplateListScenarioTypes = std::tuple<int, char>;
+TEMPLATE_LIST_SCENARIO( "Template list BDD scenario",
+                        "[bdd][template][list]",
+                        TemplateListScenarioTypes ) {
+    GIVEN( "A type from the list" ) {
+        THEN( "it is at least a byte" ) {
+            REQUIRE( sizeof( TestType ) > 0u );
         }
     }
 }

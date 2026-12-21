@@ -120,5 +120,32 @@
 
 #endif // end of user facing macro declarations
 
+// BDD-style templated scenarios. They forward to the user facing macros
+// above, so they work for both proper and MSVC preprocessor, and with
+// CATCH_CONFIG_DISABLE.
+#if defined(CATCH_CONFIG_PREFIX_ALL)
+  #define CATCH_TEMPLATE_SCENARIO( ... ) CATCH_TEMPLATE_TEST_CASE( "Scenario: " __VA_ARGS__ )
+  #define CATCH_TEMPLATE_SCENARIO_SIG( ... ) CATCH_TEMPLATE_TEST_CASE_SIG( "Scenario: " __VA_ARGS__ )
+  #define CATCH_TEMPLATE_SCENARIO_METHOD( className, ... ) CATCH_TEMPLATE_TEST_CASE_METHOD( className, "Scenario: " __VA_ARGS__ )
+  #define CATCH_TEMPLATE_SCENARIO_METHOD_SIG( className, ... ) CATCH_TEMPLATE_TEST_CASE_METHOD_SIG( className, "Scenario: " __VA_ARGS__ )
+  #define CATCH_TEMPLATE_PRODUCT_SCENARIO( ... ) CATCH_TEMPLATE_PRODUCT_TEST_CASE( "Scenario: " __VA_ARGS__ )
+  #define CATCH_TEMPLATE_PRODUCT_SCENARIO_SIG( ... ) CATCH_TEMPLATE_PRODUCT_TEST_CASE_SIG( "Scenario: " __VA_ARGS__ )
+  #define CATCH_TEMPLATE_PRODUCT_SCENARIO_METHOD( className, ... ) CATCH_TEMPLATE_PRODUCT_TEST_CASE_METHOD( className, "Scenario: " __VA_ARGS__ )
+  #define CATCH_TEMPLATE_PRODUCT_SCENARIO_METHOD_SIG( className, ... ) CATCH_TEMPLATE_PRODUCT_TEST_CASE_METHOD_SIG( className, "Scenario: " __VA_ARGS__ )
+  #define CATCH_TEMPLATE_LIST_SCENARIO( ... ) CATCH_TEMPLATE_LIST_TEST_CASE( "Scenario: " __VA_ARGS__ )
+  #define CATCH_TEMPLATE_LIST_SCENARIO_METHOD( className, ... ) CATCH_TEMPLATE_LIST_TEST_CASE_METHOD( className, "Scenario: " __VA_ARGS__ )
+#else
+  #define TEMPLATE_SCENARIO( ... ) TEMPLATE_TEST_CASE( "Scenario: " __VA_ARGS__ )
+  #define TEMPLATE_SCENARIO_SIG( ... ) TEMPLATE_TEST_CASE_SIG( "Scenario: " __VA_ARGS__ )
+  #define TEMPLATE_SCENARIO_METHOD( className, ... ) TEMPLATE_TEST_CASE_METHOD( className, "Scenario: " __VA_ARGS__ )
+  #define TEMPLATE_SCENARIO_METHOD_SIG( className, ... ) TEMPLATE_TEST_CASE_METHOD_SIG( className, "Scenario: " __VA_ARGS__ )
+  #define TEMPLATE_PRODUCT_SCENARIO( ... ) TEMPLATE_PRODUCT_TEST_CASE( "Scenario: " __VA_ARGS__ )
+  #define TEMPLATE_PRODUCT_SCENARIO_SIG( ... ) TEMPLATE_PRODUCT_TEST_CASE_SIG( "Scenario: " __VA_ARGS__ )
+  #define TEMPLATE_PRODUCT_SCENARIO_METHOD( className, ... ) TEMPLATE_PRODUCT_TEST_CASE_METHOD( className, "Scenario: " __VA_ARGS__ )
+  #define TEMPLATE_PRODUCT_SCENARIO_METHOD_SIG( className, ... ) TEMPLATE_PRODUCT_TEST_CASE_METHOD_SIG( className, "Scenario: " __VA_ARGS__ )
+  #define TEMPLATE_LIST_SCENARIO( ... ) TEMPLATE_LIST_TEST_CASE( "Scenario: " __VA_ARGS__ )
+  #define TEMPLATE_LIST_SCENARIO_METHOD( className, ... ) TEMPLATE_LIST_TEST_CASE_METHOD( className, "Scenario: " __VA_ARGS__ )
+#endif
+
 
 #endif // CATCH_TEMPLATE_TEST_MACROS_HPP_INCLUDED

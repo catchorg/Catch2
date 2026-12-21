@@ -1815,6 +1815,20 @@ BDD.tests.cpp:<line number>: passed: before == 0 for: 0 == 0
 BDD.tests.cpp:<line number>: passed: after > before for: 1 > 0
 BDD.tests.cpp:<line number>: passed: itDoesThis() for: true
 BDD.tests.cpp:<line number>: passed: itDoesThat() for: true
+BDD.tests.cpp:<line number>: passed: v.empty() for: true
+BDD.tests.cpp:<line number>: passed: v.size() == 1u for: 1 == 1
+BDD.tests.cpp:<line number>: passed: v.empty() for: true
+BDD.tests.cpp:<line number>: passed: v.size() == 1u for: 1 == 1
+BDD.tests.cpp:<line number>: passed: this->m_a == TestType() for: 0 == 0
+BDD.tests.cpp:<line number>: passed: this->m_a == TestType() for: 0 == 0
+BDD.tests.cpp:<line number>: passed: this->size() == V for: 3 == 3
+BDD.tests.cpp:<line number>: passed: this->size() == V for: 1 == 1
+BDD.tests.cpp:<line number>: passed: V > 0 for: 2 > 0
+BDD.tests.cpp:<line number>: passed: V > 0 for: 1 > 0
+BDD.tests.cpp:<line number>: passed: sizeof( TestType ) > 0u for: 4 > 0
+BDD.tests.cpp:<line number>: passed: sizeof( TestType ) > 0u for: 1 > 0
+BDD.tests.cpp:<line number>: passed: container.size() == 1u for: 1 == 1
+BDD.tests.cpp:<line number>: passed: container.size() == 1u for: 1 == 1
 BDD.tests.cpp:<line number>: passed: with 1 message: 'boo!'
 BDD.tests.cpp:<line number>: passed: v.size() == 0 for: 0 == 0
 BDD.tests.cpp:<line number>: passed: v.size() == 10 for: 10 == 10
@@ -2982,7 +2996,7 @@ InternalBenchmark.tests.cpp:<line number>: passed: med == 18. for: 18.0 == 18.0
 InternalBenchmark.tests.cpp:<line number>: passed: q3 == 23. for: 23.0 == 23.0
 Misc.tests.cpp:<line number>: passed:
 Misc.tests.cpp:<line number>: passed:
-test cases:  456 |  336 passed |  96 failed | 6 skipped | 18 failed as expected
-assertions: 2433 | 2232 passed | 158 failed | 43 failed as expected
+test cases:  468 |  348 passed |  96 failed | 6 skipped | 18 failed as expected
+assertions: 2447 | 2246 passed | 158 failed | 43 failed as expected
 
 
