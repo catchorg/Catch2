@@ -42,6 +42,22 @@ namespace Catch {
 }
 ```
 
+**Important:** every translation unit that stringifies `T` (e.g. by using
+it in an assertion, a matcher, `CAPTURE`, `INFO`, or a generator) must see
+the same `Catch::StringMaker<T>` specialisation before it does so. If one
+translation unit sees your specialisation and another one does not, the
+other one will use Catch2's default `StringMaker<T>` instead, which
+violates the One Definition Rule. This is undefined behaviour and the
+compiler and linker are not required to diagnose it. In practice, the
+linker will pick one of the definitions arbitrarily, so your custom
+conversion may be used in some places and ignored in others.
+
+To avoid this, do not define the specialisation inside a single test
+file. Instead, put it into a header (either next to the type, or into
+a shared test-helper header), and include that header everywhere `T` is
+used with Catch2. The same applies to the `operator <<` overload
+described above.
+
 ## Catch::is_range specialisation
 As a fallback, Catch attempts to detect if the type can be iterated
 (`begin(T)` and `end(T)` are valid) and if it can be, it is stringified
