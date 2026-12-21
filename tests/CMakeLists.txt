@@ -473,6 +473,15 @@ set_tests_properties(CheckConvenienceHeaders
     LABELS "uses-python"
 )
 
+add_test(NAME CheckNoGplLicensedFiles
+  COMMAND
+    Python3::Interpreter ${CATCH_DIR}/tests/TestScripts/testNoGplLicensedFiles.py ${CATCH_DIR}
+)
+set_tests_properties(CheckNoGplLicensedFiles
+  PROPERTIES
+    LABELS "uses-python"
+)
+
 add_test(NAME "Benchmarking::SkipBenchmarkMacros"
   COMMAND
     $<TARGET_FILE:SelfTest> "Skip benchmark macros"
