@@ -720,6 +720,33 @@ set_tests_properties(Warnings::InfiniteGenerators::SectionFilterWarns
 )
 
 
+add_executable(NestedGenerators ${TESTS_DIR}/X41-NestedGenerators.cpp)
+target_link_libraries(NestedGenerators PRIVATE Catch2::Catch2WithMain)
+
+add_test(
+  NAME Generators::Nested::FailsInsteadOfLooping
+  COMMAND $<TARGET_FILE:NestedGenerators> "Nested GENERATE inside table"
+)
+set_tests_properties(Generators::Nested::FailsInsteadOfLooping
+  PROPERTIES
+    # Nesting GENERATE inside another GENERATE's arguments is unsupported,
+    # it must be reported as an error instead of looping forever (#2734)
+    PASS_REGULAR_EXPRESSION "cannot be nested"
+    TIMEOUT 5
+)
+
+add_test(
+  NAME Generators::Nested::OtherTestsStillRun
+  COMMAND $<TARGET_FILE:NestedGenerators>
+)
+set_tests_properties(Generators::Nested::OtherTestsStillRun
+  PROPERTIES
+    # The nested test case fails, but the supported one runs and passes
+    PASS_REGULAR_EXPRESSION "test cases: 2 \\| 1 passed \\| 1 failed"
+    TIMEOUT 5
+)
+
+
 set(EXTRA_TEST_BINARIES
   AllSkipped
   PrefixedMacros
