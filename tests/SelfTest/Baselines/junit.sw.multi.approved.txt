@@ -29,15 +29,6 @@ Nor would this
       </system-err>
     </testcase>
     <testcase classname="<exe-name>.global" name="#1548" time="{duration}" status="run"/>
-    <testcase classname="<exe-name>.global" name="#1818 - THROWS_WITH fails for exceptions without a message" time="{duration}" status="run">
-      <failure message="throwsInt(), &quot;Unknown exception&quot;" type="CHECK_THROWS_WITH">
-FAILED:
-  CHECK_THROWS_WITH( throwsInt(), "Unknown exception" )
-with expansion:
-  no message equals: "Unknown exception"
-at Exception.tests.cpp:<line number>
-      </failure>
-    </testcase>
     <testcase classname="<exe-name>.global" name="#1905 -- test spec parser properly clears internal state between compound tests" time="{duration}" status="run"/>
     <testcase classname="<exe-name>.global" name="#1912 -- test spec parser handles escaping" time="{duration}" status="run"/>
     <testcase classname="<exe-name>.global" name="#1912 -- test spec parser handles escaping/Various parentheses" time="{duration}" status="run"/>
@@ -1169,6 +1160,15 @@ at Matchers.tests.cpp:<line number>
     <testcase classname="<exe-name>.global" name="Stringifying std::chrono::duration helpers" time="{duration}" status="run"/>
     <testcase classname="<exe-name>.global" name="Stringifying std::chrono::duration with weird ratios" time="{duration}" status="run"/>
     <testcase classname="<exe-name>.global" name="Stringifying std::chrono::time_point&lt;system_clock>" time="{duration}" status="run"/>
+    <testcase classname="<exe-name>.global" name="THROWS_WITH fails for exceptions without a message (#1818)" time="{duration}" status="run">
+      <failure message="throwsInt(), &quot;Unknown exception&quot;" type="CHECK_THROWS_WITH">
+FAILED:
+  CHECK_THROWS_WITH( throwsInt(), "Unknown exception" )
+with expansion:
+  no message equals: "Unknown exception"
+at Exception.tests.cpp:<line number>
+      </failure>
+    </testcase>
     <testcase classname="<exe-name>.global" name="Tabs and newlines show in output" time="{duration}" status="run">
       <failure message="s1 == s2" type="CHECK">
 FAILED:

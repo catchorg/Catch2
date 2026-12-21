@@ -164,22 +164,6 @@ with expansion:
   true
 
 -------------------------------------------------------------------------------
-#1818 - THROWS_WITH fails for exceptions without a message
--------------------------------------------------------------------------------
-Exception.tests.cpp:<line number>
-...............................................................................
-
-Exception.tests.cpp:<line number>: FAILED:
-  CHECK_THROWS_WITH( throwsInt(), "Unknown exception" )
-with expansion:
-  no message equals: "Unknown exception"
-
-Exception.tests.cpp:<line number>: FAILED:
-  CHECK_THROWS_WITH( throwsInt(), Catch::Matchers::ContainsSubstring( "Unknown" ) )
-with expansion:
-  no message contains: "Unknown"
-
--------------------------------------------------------------------------------
 #1905 -- test spec parser properly clears internal state between compound tests
 -------------------------------------------------------------------------------
 TestSpec.tests.cpp:<line number>
@@ -12656,6 +12640,22 @@ with expansion:
   {iso8601-timestamp}
   !=
   {iso8601-timestamp}
+
+-------------------------------------------------------------------------------
+THROWS_WITH fails for exceptions without a message (#1818)
+-------------------------------------------------------------------------------
+Exception.tests.cpp:<line number>
+...............................................................................
+
+Exception.tests.cpp:<line number>: FAILED:
+  CHECK_THROWS_WITH( throwsInt(), "Unknown exception" )
+with expansion:
+  no message equals: "Unknown exception"
+
+Exception.tests.cpp:<line number>: FAILED:
+  CHECK_THROWS_WITH( throwsInt(), Catch::Matchers::ContainsSubstring( "Unknown" ) )
+with expansion:
+  no message contains: "Unknown"
 
 -------------------------------------------------------------------------------
 Tabs and newlines show in output

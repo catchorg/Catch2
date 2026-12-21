@@ -40,10 +40,6 @@ Nor would this
 not ok {test-number} - explicitly with 1 message: '1514'
 # #1548
 ok {test-number} - std::is_same<TypeList<int>, TypeList<int>>::value for: true
-# #1818 - THROWS_WITH fails for exceptions without a message
-not ok {test-number} - throwsInt(), "Unknown exception" for: no message equals: "Unknown exception"
-# #1818 - THROWS_WITH fails for exceptions without a message
-not ok {test-number} - throwsInt(), Catch::Matchers::ContainsSubstring( "Unknown" ) for: no message contains: "Unknown"
 # #1905 -- test spec parser properly clears internal state between compound tests
 ok {test-number} - spec.matches(*fakeTestCase("spec . char")) for: true
 # #1905 -- test spec parser properly clears internal state between compound tests
@@ -3043,6 +3039,10 @@ ok {test-number} - half_minute != femto_second for: 1 [30/1]s != 1 fs
 ok {test-number} - pico_second != atto_second for: 1 ps != 1 as
 # Stringifying std::chrono::time_point<system_clock>
 ok {test-number} - now != later for: {iso8601-timestamp} != {iso8601-timestamp}
+# THROWS_WITH fails for exceptions without a message (#1818)
+not ok {test-number} - throwsInt(), "Unknown exception" for: no message equals: "Unknown exception"
+# THROWS_WITH fails for exceptions without a message (#1818)
+not ok {test-number} - throwsInt(), Catch::Matchers::ContainsSubstring( "Unknown" ) for: no message contains: "Unknown"
 # Tabs and newlines show in output
 not ok {test-number} - s1 == s2 for: "if ($b == 10) { 		$a	= 20; }" == "if ($b == 10) { 	$a = 20; } "
 # Tag alias can be registered against tag patterns

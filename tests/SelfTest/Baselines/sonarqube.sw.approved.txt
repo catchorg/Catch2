@@ -1104,22 +1104,6 @@ at Decomposition.tests.cpp:<line number>
     <testCase name="toString(enum)" duration="{duration}"/>
   </file>
   <file path="tests/<exe-name>/UsageTests/Exception.tests.cpp">
-    <testCase name="#1818 - THROWS_WITH fails for exceptions without a message" duration="{duration}">
-      <failure message="CHECK_THROWS_WITH(throwsInt(), &quot;Unknown exception&quot;)">
-FAILED:
-	CHECK_THROWS_WITH( throwsInt(), "Unknown exception" )
-with expansion:
-	no message equals: "Unknown exception"
-at Exception.tests.cpp:<line number>
-      </failure>
-      <failure message="CHECK_THROWS_WITH(throwsInt(), Catch::Matchers::ContainsSubstring( &quot;Unknown&quot; ))">
-FAILED:
-	CHECK_THROWS_WITH( throwsInt(), Catch::Matchers::ContainsSubstring( "Unknown" ) )
-with expansion:
-	no message contains: "Unknown"
-at Exception.tests.cpp:<line number>
-      </failure>
-    </testCase>
     <testCase name="#748 - captures with unexpected exceptions" duration="{duration}"/>
     <testCase name="#748 - captures with unexpected exceptions/outside assertions" duration="{duration}">
       <skipped message="({Unknown expression after the reported line})">
@@ -1209,6 +1193,22 @@ FAILED:
 custom exception
 at Exception.tests.cpp:<line number>
       </error>
+    </testCase>
+    <testCase name="THROWS_WITH fails for exceptions without a message (#1818)" duration="{duration}">
+      <failure message="CHECK_THROWS_WITH(throwsInt(), &quot;Unknown exception&quot;)">
+FAILED:
+	CHECK_THROWS_WITH( throwsInt(), "Unknown exception" )
+with expansion:
+	no message equals: "Unknown exception"
+at Exception.tests.cpp:<line number>
+      </failure>
+      <failure message="CHECK_THROWS_WITH(throwsInt(), Catch::Matchers::ContainsSubstring( &quot;Unknown&quot; ))">
+FAILED:
+	CHECK_THROWS_WITH( throwsInt(), Catch::Matchers::ContainsSubstring( "Unknown" ) )
+with expansion:
+	no message contains: "Unknown"
+at Exception.tests.cpp:<line number>
+      </failure>
     </testCase>
     <testCase name="Thrown string literals are translated" duration="{duration}">
       <error message="TEST_CASE()">

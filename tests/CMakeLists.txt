@@ -225,13 +225,13 @@ set_tests_properties(List::Tests::Json::High PROPERTIES
 
 # THROWS_WITH must fail when the exception has no message (#1818)
 add_test(NAME Regression::ThrowsWithNoMessage::Expansion
-  COMMAND $<TARGET_FILE:SelfTest> "#1818 - THROWS_WITH fails for exceptions without a message"
+  COMMAND $<TARGET_FILE:SelfTest> "THROWS_WITH fails for exceptions without a message (#1818)"
 )
 set_tests_properties(Regression::ThrowsWithNoMessage::Expansion PROPERTIES
   PASS_REGULAR_EXPRESSION "no message equals: \"Unknown exception\""
 )
 add_test(NAME Regression::ThrowsWithNoMessage::Counts
-  COMMAND $<TARGET_FILE:SelfTest> "#1818 - THROWS_WITH fails for exceptions without a message"
+  COMMAND $<TARGET_FILE:SelfTest> "THROWS_WITH fails for exceptions without a message (#1818)"
 )
 set_tests_properties(Regression::ThrowsWithNoMessage::Counts PROPERTIES
   PASS_REGULAR_EXPRESSION "assertions: 2 \\| 2 failed"

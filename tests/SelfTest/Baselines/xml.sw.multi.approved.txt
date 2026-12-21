@@ -162,25 +162,6 @@ Nor would this
     </Expression>
     <OverallResult success="true" skips="0"/>
   </TestCase>
-  <TestCase name="#1818 - THROWS_WITH fails for exceptions without a message" tags="[!throws][.][failing]" filename="tests/<exe-name>/UsageTests/Exception.tests.cpp" >
-    <Expression success="false" type="CHECK_THROWS_WITH" filename="tests/<exe-name>/UsageTests/Exception.tests.cpp" >
-      <Original>
-        throwsInt(), "Unknown exception"
-      </Original>
-      <Expanded>
-        no message equals: "Unknown exception"
-      </Expanded>
-    </Expression>
-    <Expression success="false" type="CHECK_THROWS_WITH" filename="tests/<exe-name>/UsageTests/Exception.tests.cpp" >
-      <Original>
-        throwsInt(), Catch::Matchers::ContainsSubstring( "Unknown" )
-      </Original>
-      <Expanded>
-        no message contains: "Unknown"
-      </Expanded>
-    </Expression>
-    <OverallResult success="false" skips="0"/>
-  </TestCase>
   <TestCase name="#1905 -- test spec parser properly clears internal state between compound tests" tags="[command-line][test-spec]" filename="tests/<exe-name>/IntrospectiveTests/TestSpec.tests.cpp" >
     <Expression success="true" type="REQUIRE" filename="tests/<exe-name>/IntrospectiveTests/TestSpec.tests.cpp" >
       <Original>
@@ -14805,6 +14786,25 @@ Message from section two
       </Expanded>
     </Expression>
     <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="THROWS_WITH fails for exceptions without a message (#1818)" tags="[!throws][.][failing]" filename="tests/<exe-name>/UsageTests/Exception.tests.cpp" >
+    <Expression success="false" type="CHECK_THROWS_WITH" filename="tests/<exe-name>/UsageTests/Exception.tests.cpp" >
+      <Original>
+        throwsInt(), "Unknown exception"
+      </Original>
+      <Expanded>
+        no message equals: "Unknown exception"
+      </Expanded>
+    </Expression>
+    <Expression success="false" type="CHECK_THROWS_WITH" filename="tests/<exe-name>/UsageTests/Exception.tests.cpp" >
+      <Original>
+        throwsInt(), Catch::Matchers::ContainsSubstring( "Unknown" )
+      </Original>
+      <Expanded>
+        no message contains: "Unknown"
+      </Expanded>
+    </Expression>
+    <OverallResult success="false" skips="0"/>
   </TestCase>
   <TestCase name="Tabs and newlines show in output" tags="[.][failing][whitespace]" filename="tests/<exe-name>/UsageTests/Misc.tests.cpp" >
     <Expression success="false" type="CHECK" filename="tests/<exe-name>/UsageTests/Misc.tests.cpp" >

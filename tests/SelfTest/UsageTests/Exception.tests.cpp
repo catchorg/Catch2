@@ -192,7 +192,7 @@ TEST_CASE( "Exception messages of translated exceptions can be tested for", "[!t
     REQUIRE_THROWS_WITH( throwCustom(), Catch::Matchers::ContainsSubstring( "custom" ) );
 }
 
-TEST_CASE( "#1818 - THROWS_WITH fails for exceptions without a message", "[.][failing][!throws]" ) {
+TEST_CASE( "THROWS_WITH fails for exceptions without a message (#1818)", "[.][failing][!throws]" ) {
     // There is no translator for `int`, so the exception has no message.
     // These must fail, even though the matcher would accept the
     // "Unknown exception" placeholder text.

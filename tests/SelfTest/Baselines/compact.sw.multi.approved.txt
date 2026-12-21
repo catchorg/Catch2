@@ -20,8 +20,6 @@ This info message starts with a linebreak' with 1 message: '
 This warning message starts with a linebreak'
 Tricky.tests.cpp:<line number>: failed: explicitly with 1 message: '1514'
 Compilation.tests.cpp:<line number>: passed: std::is_same<TypeList<int>, TypeList<int>>::value for: true
-Exception.tests.cpp:<line number>: failed: throwsInt(), "Unknown exception" for: no message equals: "Unknown exception"
-Exception.tests.cpp:<line number>: failed: throwsInt(), Catch::Matchers::ContainsSubstring( "Unknown" ) for: no message contains: "Unknown"
 TestSpec.tests.cpp:<line number>: passed: spec.matches(*fakeTestCase("spec . char")) for: true
 TestSpec.tests.cpp:<line number>: passed: spec.matches(*fakeTestCase("spec , char")) for: true
 TestSpec.tests.cpp:<line number>: passed: !(spec.matches(*fakeTestCase(R"(spec \, char)"))) for: !false
@@ -1941,6 +1939,8 @@ ToStringChrono.tests.cpp:<line number>: passed: pico_second != atto_second for: 
 ToStringChrono.tests.cpp:<line number>: passed: now != later for: {iso8601-timestamp}
 !=
 {iso8601-timestamp}
+Exception.tests.cpp:<line number>: failed: throwsInt(), "Unknown exception" for: no message equals: "Unknown exception"
+Exception.tests.cpp:<line number>: failed: throwsInt(), Catch::Matchers::ContainsSubstring( "Unknown" ) for: no message contains: "Unknown"
 Misc.tests.cpp:<line number>: failed: s1 == s2 for: "if ($b == 10) {
 		$a	= 20;
 }"

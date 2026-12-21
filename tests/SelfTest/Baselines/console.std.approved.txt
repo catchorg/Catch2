@@ -28,22 +28,6 @@ explicitly with message:
   1514
 
 -------------------------------------------------------------------------------
-#1818 - THROWS_WITH fails for exceptions without a message
--------------------------------------------------------------------------------
-Exception.tests.cpp:<line number>
-...............................................................................
-
-Exception.tests.cpp:<line number>: FAILED:
-  CHECK_THROWS_WITH( throwsInt(), "Unknown exception" )
-with expansion:
-  no message equals: "Unknown exception"
-
-Exception.tests.cpp:<line number>: FAILED:
-  CHECK_THROWS_WITH( throwsInt(), Catch::Matchers::ContainsSubstring( "Unknown" ) )
-with expansion:
-  no message contains: "Unknown"
-
--------------------------------------------------------------------------------
 #2615 - Throwing in constructor generator fails test case but does not abort
 -------------------------------------------------------------------------------
 Generators.tests.cpp:<line number>
@@ -1142,6 +1126,22 @@ Matchers.tests.cpp:<line number>: FAILED:
 with expansion:
   "this string contains 'abc' as a substring" starts with: "string" (case
   insensitive)
+
+-------------------------------------------------------------------------------
+THROWS_WITH fails for exceptions without a message (#1818)
+-------------------------------------------------------------------------------
+Exception.tests.cpp:<line number>
+...............................................................................
+
+Exception.tests.cpp:<line number>: FAILED:
+  CHECK_THROWS_WITH( throwsInt(), "Unknown exception" )
+with expansion:
+  no message equals: "Unknown exception"
+
+Exception.tests.cpp:<line number>: FAILED:
+  CHECK_THROWS_WITH( throwsInt(), Catch::Matchers::ContainsSubstring( "Unknown" ) )
+with expansion:
+  no message contains: "Unknown"
 
 -------------------------------------------------------------------------------
 Tabs and newlines show in output
