@@ -15959,6 +15959,40 @@ with expansion:
 
 -------------------------------------------------------------------------------
 Usage of RangeEquals range matcher
+  Floating point ranges compared with floating point matchers
+-------------------------------------------------------------------------------
+MatchersRanges.tests.cpp:<line number>
+...............................................................................
+
+MatchersRanges.tests.cpp:<line number>: PASSED:
+  CHECK_THAT( actual, RangeEquals( close, within_abs ) )
+with expansion:
+  { 1.0, 2.0, 3.0 } elements are { 1.00000000000009992, 2.0, 2.
+  99999999999990008 }
+
+MatchersRanges.tests.cpp:<line number>: PASSED:
+  CHECK_THAT( actual, !RangeEquals( far, within_abs ) )
+with expansion:
+  { 1.0, 2.0, 3.0 } not elements are { 1.0, 2.00000100000000014, 3.0 }
+
+MatchersRanges.tests.cpp:<line number>: PASSED:
+  CHECK_THAT( actual, !RangeEquals( longer, within_abs ) )
+with expansion:
+  { 1.0, 2.0, 3.0 } not elements are { 1.0, 2.0, 3.0, 4.0 }
+
+MatchersRanges.tests.cpp:<line number>: PASSED:
+  CHECK_THAT( actual, RangeEquals( close, within_rel ) )
+with expansion:
+  { 1.0, 2.0, 3.0 } elements are { 1.00000000000009992, 2.0, 2.
+  99999999999990008 }
+
+MatchersRanges.tests.cpp:<line number>: PASSED:
+  CHECK_THAT( actual, !RangeEquals( far, within_rel ) )
+with expansion:
+  { 1.0, 2.0, 3.0 } not elements are { 1.0, 2.00000100000000014, 3.0 }
+
+-------------------------------------------------------------------------------
+Usage of RangeEquals range matcher
   Ranges that need ADL begin/end
 -------------------------------------------------------------------------------
 MatchersRanges.tests.cpp:<line number>
@@ -20261,5 +20295,5 @@ Misc.tests.cpp:<line number>: PASSED:
 
 ===============================================================================
 test cases:  456 |  336 passed |  96 failed | 6 skipped | 18 failed as expected
-assertions: 2433 | 2232 passed | 158 failed | 43 failed as expected
+assertions: 2438 | 2237 passed | 158 failed | 43 failed as expected
 

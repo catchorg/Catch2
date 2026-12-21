@@ -146,6 +146,10 @@ These are
  * `Approx` which checks whether the result is "approx-equal" (order matters, but comparison is done via `Approx`) to a specific vector
 > Approx matcher was [introduced](https://github.com/catchorg/Catch2/issues/1499) in Catch2 2.7.2.
 
+To replace the `Approx` vector matcher, use `RangeEquals` with a predicate
+built from a floating point matcher, as described in
+[Comparing ranges of floating point numbers](comparing-floating-point-numbers.md#comparing-ranges-of-floating-point-numbers).
+
 An example usage:
 ```cpp
     std::vector<int> some_vec{ 1, 2, 3 };
@@ -327,6 +331,9 @@ the individual elements using `operator==` by default.
 
 Both `RangeEquals` and `UnorderedRangeEquals` optionally accept a
 predicate which can be used to compare the containers element-wise.
+For example, this can be used to [compare ranges of floating point
+numbers](comparing-floating-point-numbers.md#comparing-ranges-of-floating-point-numbers)
+with the floating point matchers.
 
 To check a container elementwise against a given matcher, use
 `AllMatch`.

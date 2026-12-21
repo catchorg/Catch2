@@ -715,6 +715,29 @@ TEST_CASE( "Usage of RangeEquals range matcher", "[matchers][templated][quantifi
         }
     }
 
+    SECTION( "Floating point ranges compared with floating point matchers" ) {
+        using Catch::Matchers::WithinAbs;
+        using Catch::Matchers::WithinRel;
+
+        const std::vector<double> actual{ 1.0, 2.0, 3.0 };
+        const std::vector<double> close{ 1.0 + 1e-13, 2.0, 3.0 - 1e-13 };
+        const std::vector<double> far{ 1.0, 2.0 + 1e-6, 3.0 };
+        const std::vector<double> longer{ 1.0, 2.0, 3.0, 4.0 };
+
+        auto within_abs = []( double lhs, double rhs ) {
+            return WithinAbs( rhs, 1e-12 ).match( lhs );
+        };
+        auto within_rel = []( double lhs, double rhs ) {
+            return WithinRel( rhs, 1e-10 ).match( lhs );
+        };
+
+        CHECK_THAT( actual, RangeEquals( close, within_abs ) );
+        CHECK_THAT( actual, !RangeEquals( far, within_abs ) );
+        CHECK_THAT( actual, !RangeEquals( longer, within_abs ) );
+        CHECK_THAT( actual, RangeEquals( close, within_rel ) );
+        CHECK_THAT( actual, !RangeEquals( far, within_rel ) );
+    }
+
     SECTION( "Ranges that need ADL begin/end" ) {
         unrelated::needs_ADL_begin<int> const
             needs_adl1{ 1, 2, 3, 4, 5 },

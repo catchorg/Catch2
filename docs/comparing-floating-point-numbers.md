@@ -102,6 +102,35 @@ REQUIRE_THAT( -0.f, WithinULP( 0.f, 0 ) );
 ```
 
 
+### Comparing ranges of floating point numbers
+
+The floating point matchers work on single values. To compare whole
+ranges (e.g. two `std::vector<double>`s) element-wise in a single
+assertion, combine them with the generic
+[`RangeEquals` matcher](matchers.md#generic-range-matchers), by passing
+it a predicate that compares the individual elements:
+
+```cpp
+#include <catch2/matchers/catch_matchers_floating_point.hpp>
+#include <catch2/matchers/catch_matchers_range_equals.hpp>
+
+using Catch::Matchers::RangeEquals;
+using Catch::Matchers::WithinAbs;
+
+std::vector<double> results = compute();
+std::vector<double> expected{ 1.0, 2.0, 3.0 };
+
+REQUIRE_THAT( results,
+              RangeEquals( expected, []( double actual, double target ) {
+                  return WithinAbs( target, 1e-12 ).match( actual );
+              } ) );
+```
+
+The same approach works with `WithinRel` and `WithinULP`, and with
+`UnorderedRangeEquals` if the order of the elements does not matter.
+This replaces the deprecated `Approx` vector matcher.
+
+
 ## `Approx`
 
 ```
