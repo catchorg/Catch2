@@ -9,6 +9,7 @@
 [What is Catch2's API stability policy?](#what-is-catch2s-api-stability-policy)<br>
 [Does Catch2 support running tests in parallel?](#does-catch2-support-running-tests-in-parallel)<br>
 [Can I compile Catch2 into a dynamic library?](#can-i-compile-catch2-into-a-dynamic-library)<br>
+[Why are tests in my static library not run?](#why-are-tests-in-my-static-library-not-run)<br>
 [What repeatability guarantees does Catch2 provide?](#what-repeatability-guarantees-does-catch2-provide)<br>
 [My build cannot find `catch2/catch_user_config.hpp`, how can I fix it?](#my-build-cannot-find-catch2catch_user_confighpp-how-can-i-fix-it)<br>
 
@@ -70,6 +71,32 @@ However, the dynamic library support is provided as-is. Catch2 does not
 provide API export annotations, and so you can only use it as a dynamic
 library on platforms that default to public visibility, or with tooling
 support to force export Catch2's API.
+
+
+## Why are tests in my static library not run?
+
+Test cases register themselves with Catch2 during static initialization
+of the translation unit (TU) they are defined in. When the TU is compiled
+into a static library, the linker only pulls an object file out of the
+library if it resolves a symbol that is referenced from elsewhere. A TU
+that contains only test cases is never referenced, so it is not linked
+into the final binary, and its tests are never registered.
+
+There are several ways to fix this:
+
+1) Compile the test files directly into the test binary. With CMake, you
+   can also use an [object library](https://cmake.org/cmake/help/latest/command/add_library.html#object-libraries),
+   e.g. `add_library(my-tests OBJECT ...)` linked with
+   `target_link_libraries(tests PRIVATE my-tests)`, because all object
+   files from an object library are always linked.
+2) Force the linker to include the whole static library. With CMake 3.24
+   and newer, you can use
+   `target_link_libraries(tests PRIVATE "$<LINK_LIBRARY:WHOLE_ARCHIVE,my-tests>")`.
+   Otherwise, the flags are `-Wl,--whole-archive libmy-tests.a -Wl,--no-whole-archive`
+   for GNU ld and lld, `-Wl,-force_load,libmy-tests.a` for Apple's linker,
+   and `/WHOLEARCHIVE:my-tests.lib` for MSVC.
+3) Reference a symbol from each test TU in the test binary, so that the
+   linker has to pull the TU in.
 
 
 ## What repeatability guarantees does Catch2 provide?
