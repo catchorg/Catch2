@@ -13,6 +13,7 @@
 
 #include <catch2/benchmark/catch_benchmark.hpp>
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/catch_template_test_macros.hpp>
 #include <catch2/matchers/catch_matchers.hpp>
 #include <catch2/matchers/catch_matchers_predicate.hpp>
 
@@ -76,6 +77,37 @@ TEST_CASE_PERSISTENT_FIXTURE( DisabledFixture, "Disabled Persistent Fixture" ) {
     REQUIRE_THAT( 1,
                   Catch::Matchers::Predicate( []( int ) { return false; } ) );
     BENCHMARK( "Disabled benchmark" ) { REQUIRE( 1 == 2 ); };
+}
+
+// These templated scenarios should not be registered either
+TEMPLATE_SCENARIO( "Disabled template scenario", "[template]", int, float ) {
+    GIVEN( "anything" ) {
+        std::cout << "This should not happen\n";
+        THEN( "nothing" ) { REQUIRE( 1 == 2 ); }
+    }
+}
+
+template <typename T>
+struct DisabledTemplateFixture {};
+
+TEMPLATE_SCENARIO_METHOD( DisabledTemplateFixture,
+                          "Disabled template scenario method",
+                          "[template]",
+                          int,
+                          float ) {
+    std::cout << "This should not happen\n";
+    FAIL();
+}
+
+template <typename T>
+struct DisabledContainer {};
+
+TEMPLATE_PRODUCT_SCENARIO( "Disabled template product scenario",
+                           "[template]",
+                           ( DisabledContainer ),
+                           ( int, float ) ) {
+    std::cout << "This should not happen\n";
+    FAIL();
 }
 
 #if defined( __clang__ )

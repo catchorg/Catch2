@@ -101,6 +101,13 @@ set_tests_properties(CATCH_CONFIG_PREFIX_ALL
     " REQUIRE; REQUIRE_FALSE; REQUIRE_THROWS; REQUIRE_THROWS_AS; REQUIRE_THROWS_WITH; REQUIRE_THROWS_MATCHES; REQUIRE_NOTHROW; CHECK; CHECK_FALSE; CHECKED_IF; CHECKED_ELSE; CHECK_NOFAIL; CHECK_THROWS; CHECK_THROWS_AS; CHECK_THROWS_WITH; CHECK_THROWS_MATCHES; CHECK_NOTHROW; REQUIRE_THAT; CHECK_THAT"
 )
 
+# Templated BDD scenarios must get the "Scenario: " name prefix, see #1990
+add_test(NAME CATCH_CONFIG_PREFIX_ALL::TemplateScenarioNames COMMAND PrefixedMacros --list-tests --order decl)
+set_tests_properties(CATCH_CONFIG_PREFIX_ALL::TemplateScenarioNames
+  PROPERTIES
+    PASS_REGULAR_EXPRESSION "Scenario: Prefixed template scenario - int.*Scenario: Prefixed template scenario - long.*Scenario: Prefixed template list scenario - PrefixedScenarioTypes - 0.*Scenario: Prefixed template list scenario - PrefixedScenarioTypes - 1"
+)
+
 add_executable(DisabledMacros ${TESTS_DIR}/X02-DisabledMacros.cpp)
 target_compile_definitions(DisabledMacros PRIVATE CATCH_CONFIG_DISABLE)
 # Macro configuration does not touch the compiled parts, so we can link

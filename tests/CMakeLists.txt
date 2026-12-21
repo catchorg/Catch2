@@ -201,6 +201,12 @@ set_tests_properties(List::Tests::Quiet PROPERTIES
   FAIL_REGULAR_EXPRESSION "[ \t]\"#1905 -- test spec parser properly clears internal state between compound tests\""
 )
 
+# Templated BDD scenarios must get the "Scenario: " name prefix, see #1990
+add_test(NAME List::Tests::TemplateScenarios COMMAND $<TARGET_FILE:SelfTest> --list-tests --verbosity quiet --order decl "[bdd][template]")
+set_tests_properties(List::Tests::TemplateScenarios PROPERTIES
+  PASS_REGULAR_EXPRESSION "Scenario: Template BDD scenario - int.*Scenario: Template BDD scenario - float.*Scenario: Template BDD scenario with signature - int, 1.*Scenario: Template BDD scenario with fixture - char.*Scenario: Template BDD scenario with fixture and signature - float, 3.*Scenario: Template product BDD scenario - std::vector<int>.*Scenario: Template list BDD scenario - TemplateListScenarioTypes - 1"
+)
+
 add_test(NAME List::Tests::ExitCode COMMAND $<TARGET_FILE:SelfTest> --list-tests --verbosity high)
 add_test(NAME List::Tests::XmlOutput COMMAND $<TARGET_FILE:SelfTest> --list-tests --verbosity high -r xml)
 set_tests_properties(List::Tests::XmlOutput PROPERTIES
