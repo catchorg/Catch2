@@ -495,6 +495,24 @@ set_tests_properties(Reporters::ThrowInConstructor
     PASS_REGULAR_EXPRESSION "Error when creating reporter: Exception in constructor"
 )
 
+add_executable(AbortedNestedSectionsInCumulativeReporter ${TESTS_DIR}/X39-AbortedNestedSectionsInCumulativeReporter.cpp)
+target_link_libraries(AbortedNestedSectionsInCumulativeReporter PRIVATE Catch2::Catch2WithMain)
+add_test(
+  NAME Reporters::JUnit::AbortedNestedSectionsKeepTheirNames
+  COMMAND
+    $<TARGET_FILE:AbortedNestedSectionsInCumulativeReporter>
+      --reporter JUnit
+)
+set_tests_properties(Reporters::JUnit::AbortedNestedSectionsKeepTheirNames
+  PROPERTIES
+    # The failing section, and the sibling section that ran before it,
+    # must both be reported with their own path, in nesting order.
+    PASS_REGULAR_EXPRESSION "name=\"aborted nested sections/Outer/Middle/First\".*name=\"aborted nested sections/Outer/Middle/Inner\""
+    # Before the fix for #1650, the section names were reported in
+    # reverse nesting order (e.g. ".../Inner/Middle/Outer").
+    FAIL_REGULAR_EXPRESSION "name=\"aborted nested sections/Inner\";name=\"[^\"]*/Inner/[^\"]*Outer[^\"]*\";name=\"[^\"]*/First/[^\"]*Outer[^\"]*\""
+)
+
 foreach(reporterName   "Automake"
                        "compact"
                        "console"
