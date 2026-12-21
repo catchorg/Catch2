@@ -127,6 +127,12 @@ TEST_CASE("Basic use of the Empty range matcher", "[matchers][templated][empty]"
         REQUIRE_THAT(inner_lists_are_empty, !IsEmpty());
         REQUIRE_THAT(inner_lists_are_empty.front(), IsEmpty());
     }
+    SECTION("std::initializer_list") {
+        std::initializer_list<int> empty_list{};
+        std::initializer_list<int> non_empty_list{ 1, 2 };
+        REQUIRE_THAT(empty_list, IsEmpty());
+        REQUIRE_THAT(non_empty_list, !IsEmpty());
+    }
     SECTION("Type with empty") {
         REQUIRE_THAT(has_empty{}, !IsEmpty());
     }

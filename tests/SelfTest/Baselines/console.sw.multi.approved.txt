@@ -2816,6 +2816,23 @@ with expansion:
 
 -------------------------------------------------------------------------------
 Basic use of the Empty range matcher
+  std::initializer_list
+-------------------------------------------------------------------------------
+MatchersRanges.tests.cpp:<line number>
+...............................................................................
+
+MatchersRanges.tests.cpp:<line number>: PASSED:
+  REQUIRE_THAT( empty_list, IsEmpty() )
+with expansion:
+  {  } is empty
+
+MatchersRanges.tests.cpp:<line number>: PASSED:
+  REQUIRE_THAT( non_empty_list, !IsEmpty() )
+with expansion:
+  { 1, 2 } not is empty
+
+-------------------------------------------------------------------------------
+Basic use of the Empty range matcher
   Type with empty
 -------------------------------------------------------------------------------
 MatchersRanges.tests.cpp:<line number>
@@ -20250,5 +20267,5 @@ Misc.tests.cpp:<line number>: PASSED:
 
 ===============================================================================
 test cases:  456 |  336 passed |  96 failed | 6 skipped | 18 failed as expected
-assertions: 2433 | 2232 passed | 158 failed | 43 failed as expected
+assertions: 2435 | 2234 passed | 158 failed | 43 failed as expected
 
