@@ -162,6 +162,25 @@ Nor would this
     </Expression>
     <OverallResult success="true" skips="0"/>
   </TestCase>
+  <TestCase name="#1818 - THROWS_WITH fails for exceptions without a message" tags="[!throws][.][failing]" filename="tests/<exe-name>/UsageTests/Exception.tests.cpp" >
+    <Expression success="false" type="CHECK_THROWS_WITH" filename="tests/<exe-name>/UsageTests/Exception.tests.cpp" >
+      <Original>
+        throwsInt(), "Unknown exception"
+      </Original>
+      <Expanded>
+        no message equals: "Unknown exception"
+      </Expanded>
+    </Expression>
+    <Expression success="false" type="CHECK_THROWS_WITH" filename="tests/<exe-name>/UsageTests/Exception.tests.cpp" >
+      <Original>
+        throwsInt(), Catch::Matchers::ContainsSubstring( "Unknown" )
+      </Original>
+      <Expanded>
+        no message contains: "Unknown"
+      </Expanded>
+    </Expression>
+    <OverallResult success="false" skips="0"/>
+  </TestCase>
   <TestCase name="#1905 -- test spec parser properly clears internal state between compound tests" tags="[command-line][test-spec]" filename="tests/<exe-name>/IntrospectiveTests/TestSpec.tests.cpp" >
     <Expression success="true" type="REQUIRE" filename="tests/<exe-name>/IntrospectiveTests/TestSpec.tests.cpp" >
       <Original>
@@ -5335,6 +5354,25 @@ Approx( 1.30000000000000004 )
       </Expression>
       <OverallResults successes="4" failures="0" expectedFailures="0" skipped="false"/>
     </Section>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="Exception messages of translated exceptions can be tested for" tags="[!throws]" filename="tests/<exe-name>/UsageTests/Exception.tests.cpp" >
+    <Expression success="true" type="REQUIRE_THROWS_WITH" filename="tests/<exe-name>/UsageTests/Exception.tests.cpp" >
+      <Original>
+        throwCustom(), "custom exception - not std"
+      </Original>
+      <Expanded>
+        "custom exception - not std" equals: "custom exception - not std"
+      </Expanded>
+    </Expression>
+    <Expression success="true" type="REQUIRE_THROWS_WITH" filename="tests/<exe-name>/UsageTests/Exception.tests.cpp" >
+      <Original>
+        throwCustom(), Catch::Matchers::ContainsSubstring( "custom" )
+      </Original>
+      <Expanded>
+        "custom exception - not std" contains: "custom"
+      </Expanded>
+    </Expression>
     <OverallResult success="true" skips="0"/>
   </TestCase>
   <TestCase name="Exception thrown inside stringify does not fail the test" tags="[toString]" filename="tests/<exe-name>/IntrospectiveTests/ToString.tests.cpp" >
@@ -23495,6 +23533,6 @@ Approx( -1.95996398454005449 )
     </Section>
     <OverallResult success="true" skips="0"/>
   </TestCase>
-  <OverallResults successes="2232" failures="158" expectedFailures="43" skips="12"/>
-  <OverallResultsCases successes="336" failures="96" expectedFailures="18" skips="6"/>
+  <OverallResults successes="2234" failures="160" expectedFailures="43" skips="12"/>
+  <OverallResultsCases successes="337" failures="97" expectedFailures="18" skips="6"/>
 </Catch2TestRun>

@@ -9,6 +9,7 @@
 :test-result: FAIL #1455 - INFO and WARN can start with a linebreak
 :test-result: FAIL #1514: stderr/stdout is not captured in tests aborted by an exception
 :test-result: PASS #1548
+:test-result: FAIL #1818 - THROWS_WITH fails for exceptions without a message
 :test-result: PASS #1905 -- test spec parser properly clears internal state between compound tests
 :test-result: PASS #1912 -- test spec parser handles escaping
 :test-result: PASS #1913 - GENERATE inside a for loop should not keep recreating the generator
@@ -155,6 +156,7 @@
 :test-result: PASS Exception matchers that succeed
 :test-result: PASS Exception message can be matched
 :test-result: PASS Exception messages can be tested for
+:test-result: PASS Exception messages of translated exceptions can be tested for
 :test-result: PASS Exception thrown inside stringify does not fail the test
 :test-result: PASS Exceptions matchers
 :test-result: FAIL Expected exceptions that don't throw or unexpected exceptions fail the test

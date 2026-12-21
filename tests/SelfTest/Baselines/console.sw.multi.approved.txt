@@ -162,6 +162,22 @@ with expansion:
   true
 
 -------------------------------------------------------------------------------
+#1818 - THROWS_WITH fails for exceptions without a message
+-------------------------------------------------------------------------------
+Exception.tests.cpp:<line number>
+...............................................................................
+
+Exception.tests.cpp:<line number>: FAILED:
+  CHECK_THROWS_WITH( throwsInt(), "Unknown exception" )
+with expansion:
+  no message equals: "Unknown exception"
+
+Exception.tests.cpp:<line number>: FAILED:
+  CHECK_THROWS_WITH( throwsInt(), Catch::Matchers::ContainsSubstring( "Unknown" ) )
+with expansion:
+  no message contains: "Unknown"
+
+-------------------------------------------------------------------------------
 #1905 -- test spec parser properly clears internal state between compound tests
 -------------------------------------------------------------------------------
 TestSpec.tests.cpp:<line number>
@@ -4705,6 +4721,22 @@ Exception.tests.cpp:<line number>: PASSED:
   REQUIRE_THROWS_WITH( thisThrows(), ContainsSubstring( "exCept", Catch::CaseSensitive::No ) )
 with expansion:
   "expected exception" contains: "exCept" (case insensitive)
+
+-------------------------------------------------------------------------------
+Exception messages of translated exceptions can be tested for
+-------------------------------------------------------------------------------
+Exception.tests.cpp:<line number>
+...............................................................................
+
+Exception.tests.cpp:<line number>: PASSED:
+  REQUIRE_THROWS_WITH( throwCustom(), "custom exception - not std" )
+with expansion:
+  "custom exception - not std" equals: "custom exception - not std"
+
+Exception.tests.cpp:<line number>: PASSED:
+  REQUIRE_THROWS_WITH( throwCustom(), Catch::Matchers::ContainsSubstring( "custom" ) )
+with expansion:
+  "custom exception - not std" contains: "custom"
 
 -------------------------------------------------------------------------------
 Exception thrown inside stringify does not fail the test
@@ -20249,6 +20281,6 @@ Misc.tests.cpp:<line number>
 Misc.tests.cpp:<line number>: PASSED:
 
 ===============================================================================
-test cases:  456 |  336 passed |  96 failed | 6 skipped | 18 failed as expected
-assertions: 2433 | 2232 passed | 158 failed | 43 failed as expected
+test cases:  458 |  337 passed |  97 failed | 6 skipped | 18 failed as expected
+assertions: 2437 | 2234 passed | 160 failed | 43 failed as expected
 

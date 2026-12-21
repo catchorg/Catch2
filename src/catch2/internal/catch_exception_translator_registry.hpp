@@ -20,6 +20,7 @@ namespace Catch {
         ~ExceptionTranslatorRegistry() override;
         void registerTranslator( Detail::unique_ptr<IExceptionTranslator>&& translator );
         std::string translateActiveException() const override;
+        Optional<std::string> tryTranslateActiveException() const override;
 
     private:
         ExceptionTranslators m_translators;

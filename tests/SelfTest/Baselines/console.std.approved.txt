@@ -28,6 +28,22 @@ explicitly with message:
   1514
 
 -------------------------------------------------------------------------------
+#1818 - THROWS_WITH fails for exceptions without a message
+-------------------------------------------------------------------------------
+Exception.tests.cpp:<line number>
+...............................................................................
+
+Exception.tests.cpp:<line number>: FAILED:
+  CHECK_THROWS_WITH( throwsInt(), "Unknown exception" )
+with expansion:
+  no message equals: "Unknown exception"
+
+Exception.tests.cpp:<line number>: FAILED:
+  CHECK_THROWS_WITH( throwsInt(), Catch::Matchers::ContainsSubstring( "Unknown" ) )
+with expansion:
+  no message contains: "Unknown"
+
+-------------------------------------------------------------------------------
 #2615 - Throwing in constructor generator fails test case but does not abort
 -------------------------------------------------------------------------------
 Generators.tests.cpp:<line number>
@@ -1743,6 +1759,6 @@ due to unexpected exception with message:
   Why would you throw a std::string?
 
 ===============================================================================
-test cases:  456 |  354 passed |  76 failed | 7 skipped | 19 failed as expected
-assertions: 2411 | 2232 passed | 136 failed | 43 failed as expected
+test cases:  458 |  355 passed |  77 failed | 7 skipped | 19 failed as expected
+assertions: 2415 | 2234 passed | 138 failed | 43 failed as expected
 
