@@ -517,6 +517,29 @@ foreach(reporterName   "Automake"
 endforeach()
 
 
+add_executable(CheckNofailCountsAssertion ${TESTS_DIR}/X39-CheckNofailCountsAssertion.cpp)
+target_link_libraries(CheckNofailCountsAssertion PRIVATE Catch2::Catch2WithMain)
+add_test(
+  NAME CheckNofail::IsCountedInTotals::Console
+  COMMAND $<TARGET_FILE:CheckNofailCountsAssertion>
+)
+set_tests_properties(CheckNofail::IsCountedInTotals::Console
+  PROPERTIES
+    PASS_REGULAR_EXPRESSION "All tests passed \\(3 assertions in 1 test case\\)"
+)
+add_test(
+  NAME CheckNofail::IsCountedInTotals::XML
+  COMMAND $<TARGET_FILE:CheckNofailCountsAssertion> --reporter xml
+)
+set_tests_properties(CheckNofail::IsCountedInTotals::XML
+  PROPERTIES
+    PASS_REGULAR_EXPRESSION "<OverallResults successes=\"3\" failures=\"0\" expectedFailures=\"0\" skips=\"0\"/>"
+)
+add_test(
+  NAME CheckNofail::DoesNotFailTheRun
+  COMMAND $<TARGET_FILE:CheckNofailCountsAssertion>
+)
+
 add_executable(QuickExitInTest ${TESTS_DIR}/X40-QuickExit.cpp)
 target_link_libraries(QuickExitInTest PRIVATE Catch2::Catch2WithMain)
 add_test(
