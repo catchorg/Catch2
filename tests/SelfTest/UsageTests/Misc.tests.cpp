@@ -69,6 +69,11 @@ namespace {
         size_t size() { return S; }
     };
 
+    template <typename T>
+    using ArrayOfSize1 = std::array<T, 1>;
+    template <typename T>
+    using ArrayOfSize2 = std::array<T, 2>;
+
 }
 
 TEST_CASE( "random SECTION tests", "[.][sections][failing]" ) {
@@ -390,6 +395,12 @@ TEMPLATE_PRODUCT_TEST_CASE_SIG("A Template product test case with array signatur
 
 TEMPLATE_PRODUCT_TEST_CASE("Product with differing arities", "[template][product]", std::tuple, (int, (int, double), (int, double, float))) {
     REQUIRE(std::tuple_size<TestType>::value >= 1);
+}
+
+TEMPLATE_PRODUCT_TEST_CASE("Product of types and non-type template parameters via alias templates", "[template][product][nttp]", (ArrayOfSize1, ArrayOfSize2), (char, int)) {
+    TestType x{};
+    REQUIRE(x.size() > 0);
+    REQUIRE(sizeof(x) == x.size() * sizeof(typename TestType::value_type));
 }
 
 using MyTypes = std::tuple<int, char, float>;

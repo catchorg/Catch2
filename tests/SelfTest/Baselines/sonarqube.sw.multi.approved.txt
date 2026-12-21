@@ -2012,6 +2012,10 @@ at Misc.tests.cpp:<line number>
     <testCase name="Factorials are computed" duration="{duration}"/>
     <testCase name="ManuallyRegistered" duration="{duration}"/>
     <testCase name="Nice descriptive name" duration="{duration}"/>
+    <testCase name="Product of types and non-type template parameters via alias templates - ArrayOfSize1&lt;char>" duration="{duration}"/>
+    <testCase name="Product of types and non-type template parameters via alias templates - ArrayOfSize1&lt;int>" duration="{duration}"/>
+    <testCase name="Product of types and non-type template parameters via alias templates - ArrayOfSize2&lt;char>" duration="{duration}"/>
+    <testCase name="Product of types and non-type template parameters via alias templates - ArrayOfSize2&lt;int>" duration="{duration}"/>
     <testCase name="Product with differing arities - std::tuple&lt;int, double, float>" duration="{duration}"/>
     <testCase name="Product with differing arities - std::tuple&lt;int, double>" duration="{duration}"/>
     <testCase name="Product with differing arities - std::tuple&lt;int>" duration="{duration}"/>

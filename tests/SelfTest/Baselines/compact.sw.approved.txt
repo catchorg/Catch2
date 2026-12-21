@@ -1580,6 +1580,14 @@ CmdLine.tests.cpp:<line number>: passed: cli.parse({ "test", "--benchmark-no-ana
 CmdLine.tests.cpp:<line number>: passed: config.benchmarkNoAnalysis for: true
 CmdLine.tests.cpp:<line number>: passed: cli.parse({ "test", "--benchmark-warmup-time=10" }) for: {?}
 CmdLine.tests.cpp:<line number>: passed: config.benchmarkWarmupTime == 10 for: 10 == 10
+Misc.tests.cpp:<line number>: passed: x.size() > 0 for: 1 > 0
+Misc.tests.cpp:<line number>: passed: sizeof(x) == x.size() * sizeof(typename TestType::value_type) for: 1 == 1
+Misc.tests.cpp:<line number>: passed: x.size() > 0 for: 1 > 0
+Misc.tests.cpp:<line number>: passed: sizeof(x) == x.size() * sizeof(typename TestType::value_type) for: 4 == 4
+Misc.tests.cpp:<line number>: passed: x.size() > 0 for: 2 > 0
+Misc.tests.cpp:<line number>: passed: sizeof(x) == x.size() * sizeof(typename TestType::value_type) for: 2 == 2
+Misc.tests.cpp:<line number>: passed: x.size() > 0 for: 2 > 0
+Misc.tests.cpp:<line number>: passed: sizeof(x) == x.size() * sizeof(typename TestType::value_type) for: 8 == 8
 Misc.tests.cpp:<line number>: passed: std::tuple_size<TestType>::value >= 1 for: 3 >= 1
 Misc.tests.cpp:<line number>: passed: std::tuple_size<TestType>::value >= 1 for: 2 >= 1
 Misc.tests.cpp:<line number>: passed: std::tuple_size<TestType>::value >= 1 for: 1 >= 1
@@ -2993,7 +3001,7 @@ InternalBenchmark.tests.cpp:<line number>: passed: med == 18. for: 18.0 == 18.0
 InternalBenchmark.tests.cpp:<line number>: passed: q3 == 23. for: 23.0 == 23.0
 Misc.tests.cpp:<line number>: passed:
 Misc.tests.cpp:<line number>: passed:
-test cases:  456 |  336 passed |  96 failed | 6 skipped | 18 failed as expected
-assertions: 2433 | 2232 passed | 158 failed | 43 failed as expected
+test cases:  460 |  340 passed |  96 failed | 6 skipped | 18 failed as expected
+assertions: 2441 | 2240 passed | 158 failed | 43 failed as expected
 
 

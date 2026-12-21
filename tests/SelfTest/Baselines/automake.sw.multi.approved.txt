@@ -226,6 +226,10 @@
 :test-result: PASS Precision of floating point stringification can be set
 :test-result: PASS Predicate matcher can accept const char*
 :test-result: PASS Process can be configured on command line
+:test-result: PASS Product of types and non-type template parameters via alias templates - ArrayOfSize1<char>
+:test-result: PASS Product of types and non-type template parameters via alias templates - ArrayOfSize1<int>
+:test-result: PASS Product of types and non-type template parameters via alias templates - ArrayOfSize2<char>
+:test-result: PASS Product of types and non-type template parameters via alias templates - ArrayOfSize2<int>
 :test-result: PASS Product with differing arities - std::tuple<int, double, float>
 :test-result: PASS Product with differing arities - std::tuple<int, double>
 :test-result: PASS Product with differing arities - std::tuple<int>

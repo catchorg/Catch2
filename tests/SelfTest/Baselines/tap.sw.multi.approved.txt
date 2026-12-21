@@ -2670,6 +2670,22 @@ ok {test-number} - config.benchmarkNoAnalysis for: true
 ok {test-number} - cli.parse({ "test", "--benchmark-warmup-time=10" }) for: {?}
 # Process can be configured on command line
 ok {test-number} - config.benchmarkWarmupTime == 10 for: 10 == 10
+# Product of types and non-type template parameters via alias templates - ArrayOfSize1<char>
+ok {test-number} - x.size() > 0 for: 1 > 0
+# Product of types and non-type template parameters via alias templates - ArrayOfSize1<char>
+ok {test-number} - sizeof(x) == x.size() * sizeof(typename TestType::value_type) for: 1 == 1
+# Product of types and non-type template parameters via alias templates - ArrayOfSize1<int>
+ok {test-number} - x.size() > 0 for: 1 > 0
+# Product of types and non-type template parameters via alias templates - ArrayOfSize1<int>
+ok {test-number} - sizeof(x) == x.size() * sizeof(typename TestType::value_type) for: 4 == 4
+# Product of types and non-type template parameters via alias templates - ArrayOfSize2<char>
+ok {test-number} - x.size() > 0 for: 2 > 0
+# Product of types and non-type template parameters via alias templates - ArrayOfSize2<char>
+ok {test-number} - sizeof(x) == x.size() * sizeof(typename TestType::value_type) for: 2 == 2
+# Product of types and non-type template parameters via alias templates - ArrayOfSize2<int>
+ok {test-number} - x.size() > 0 for: 2 > 0
+# Product of types and non-type template parameters via alias templates - ArrayOfSize2<int>
+ok {test-number} - sizeof(x) == x.size() * sizeof(typename TestType::value_type) for: 8 == 8
 # Product with differing arities - std::tuple<int, double, float>
 ok {test-number} - std::tuple_size<TestType>::value >= 1 for: 3 >= 1
 # Product with differing arities - std::tuple<int, double>
@@ -4874,5 +4890,5 @@ ok {test-number} - q3 == 23. for: 23.0 == 23.0
 ok {test-number} -
 # xmlentitycheck
 ok {test-number} -
-1..2445
+1..2453
 
