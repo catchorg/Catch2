@@ -44,6 +44,19 @@ SCENARIO("Do that thing with the thing", "[Tags]") {
     }
 }
 
+// Regression test for #579
+SCENARIO( "Nested THEN/AND_THEN inside a loop", "[bdd][regression]" ) {
+    int whenEntries = 0;
+    for ( int i = 0; i < 10; ++i ) {
+        WHEN( "Foo" ) {
+            ++whenEntries;
+            THEN( "Bar" ) { REQUIRE( true ); }
+            AND_THEN( "Baz" ) { REQUIRE( true ); }
+        }
+    }
+    REQUIRE( whenEntries == 1 );
+}
+
 SCENARIO( "Vector resizing affects size and capacity",
           "[vector][bdd][size][capacity]" ) {
     GIVEN( "an empty vector" ) {
