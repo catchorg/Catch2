@@ -174,6 +174,33 @@ set_tests_properties(BazelEnv::Sharding
     LABELS "uses-python"
 )
 
+# CATCH_CONFIG_NO_BAZEL_SUPPORT must disable the BAZEL_TEST env var
+# detection, so that Catch2 behaves the same under `bazel test` as outside
+# of it (e.g. for tests that rely on allocation-free startup).
+add_executable(BazelSupportDisabled ${TESTS_DIR}/X30-BazelReporter.cpp)
+target_link_libraries(BazelSupportDisabled Catch2_buildall_interface)
+target_compile_definitions(BazelSupportDisabled PUBLIC CATCH_CONFIG_NO_BAZEL_SUPPORT)
+
+add_test(NAME BazelEnv::NoBazelSupport::IgnoresTestFilter
+  COMMAND
+    $<TARGET_FILE:BazelSupportDisabled>
+)
+set_tests_properties(BazelEnv::NoBazelSupport::IgnoresTestFilter
+  PROPERTIES
+    ENVIRONMENT "BAZEL_TEST=1;TESTBRIDGE_TEST_ONLY=Passing test case"
+    PASS_REGULAR_EXPRESSION "test cases: 2 \\| 1 passed \\| 1 failed"
+)
+
+add_test(NAME BazelEnv::NoBazelSupport::IgnoresSharding
+  COMMAND
+    $<TARGET_FILE:BazelSupportDisabled>
+)
+set_tests_properties(BazelEnv::NoBazelSupport::IgnoresSharding
+  PROPERTIES
+    ENVIRONMENT "BAZEL_TEST=1;TEST_TOTAL_SHARDS=2;TEST_SHARD_INDEX=0;TEST_SHARD_STATUS_FILE=${CMAKE_CURRENT_BINARY_DIR}/no-bazel-support-shard-status"
+    PASS_REGULAR_EXPRESSION "test cases: 2 \\| 1 passed \\| 1 failed"
+)
+
 # The default handler on Windows leads to the just-in-time debugger firing,
 # which makes this test unsuitable for CI and headless runs, as it opens
 # up an interactive dialog.
