@@ -36,6 +36,7 @@ TEST_CASE("convertIntoString stringification helper", "[toString][approvals]") {
         CHECK(convertIntoString("abcd"_sr, false) == R"("abcd")"s);
         CHECK(convertIntoString("ab\ncd"_sr, false) == "\"ab\ncd\""s);
         CHECK(convertIntoString("ab\r\ncd"_sr, false) == "\"ab\r\ncd\""s);
+        CHECK(convertIntoString("ab\vcd"_sr, false) == "\"ab\vcd\""s);
         CHECK(convertIntoString("ab\"cd"_sr, false) == R"("ab"cd")"s);
     }
     SECTION("Escaping invisibles") {
@@ -44,6 +45,7 @@ TEST_CASE("convertIntoString stringification helper", "[toString][approvals]") {
         CHECK(convertIntoString("ab\r\ncd"_sr, true) == R"("ab\r\ncd")"s);
         CHECK(convertIntoString("ab\tcd"_sr, true) == R"("ab\tcd")"s);
         CHECK(convertIntoString("ab\fcd"_sr, true) == R"("ab\fcd")"s);
+        CHECK(convertIntoString("ab\vcd"_sr, true) == R"("ab\vcd")"s);
         CHECK(convertIntoString("ab\"cd"_sr, true) == R"("ab"cd")"s);
     }
 }
