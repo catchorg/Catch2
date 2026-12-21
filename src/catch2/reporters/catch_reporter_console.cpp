@@ -155,7 +155,9 @@ private:
     void printOriginalExpression() const {
         if (result.hasExpression()) {
             stream << colourImpl->guardColour( Colour::OriginalExpression )
-                   << "  " << result.getExpressionInMacro() << '\n';
+                   << TextFlow::Column( result.getExpressionInMacro() )
+                          .indent( 2 )
+                   << '\n';
         }
     }
     void printReconstructedExpression() const {
@@ -552,12 +554,23 @@ void ConsoleReporter::lazyPrintWithoutClosingBenchmarkTable() {
     }
 }
 void ConsoleReporter::lazyPrintRunInfo() {
-    m_stream << '\n'
-             << lineOfChars( '~' ) << '\n'
-             << m_colour->guardColour( Colour::SecondaryText )
-             << currentTestRunInfo.name << " is a Catch2 v" << libraryVersion()
-             << " host application.\n"
-             << "Run with -? for options\n\n";
+    ReusableStringStream suffix;
+    suffix << "is a Catch2 v" << libraryVersion() << " host application.";
+    std::string const name( currentTestRunInfo.name );
+
+    m_stream << '\n' << lineOfChars( '~' ) << '\n';
+    auto guard =
+        m_colour->guardColour( Colour::SecondaryText ).engage( m_stream );
+    std::string banner = name + ' ' + suffix.str();
+    if ( banner.size() < CATCH_CONFIG_CONSOLE_WIDTH ) {
+        m_stream << banner << '\n';
+    } else {
+        // Keep the executable name and the rest of the sentence apart,
+        // so that a long name does not split the description.
+        m_stream << TextFlow::Column( name ) << '\n'
+                 << TextFlow::Column( suffix.str() ) << '\n';
+    }
+    m_stream << TextFlow::Column( "Run with -? for options" ) << "\n\n";
 
     m_testRunInfoPrinted = true;
 }

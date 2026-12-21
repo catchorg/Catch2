@@ -1,4 +1,4 @@
-Filters: "*" ~[!nonportable] ~[!benchmark] ~[approvals]
+Filters: "*" ~[!nonportable] ~[!benchmark] ~[approvals] ~[console-width]
 Randomness seeded to: 1
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -200,7 +200,8 @@ with expansion:
   true
 
 TestSpec.tests.cpp:<line number>: PASSED:
-  REQUIRE_FALSE( spec.matches(*fakeTestCase("differs but has similar tag", "[a]")) )
+  REQUIRE_FALSE( spec.matches(*fakeTestCase("differs but has similar tag", "[a]
+  ")) )
 with expansion:
   !false
 
@@ -2540,12 +2541,15 @@ Matchers.tests.cpp:<line number>
 ...............................................................................
 
 Matchers.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( "Hello olleH", Predicate<std::string>( []( std::string const& str ) -> bool { return str.front() == str.back(); }, "First and last character should be equal" ) )
+  REQUIRE_THAT( "Hello olleH", Predicate<std::string>( []( std::string const&
+  str ) -> bool { return str.front() == str.back(); }, "First and last
+  character should be equal" ) )
 with expansion:
   "Hello olleH" matches predicate: "First and last character should be equal"
 
 Matchers.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( "This wouldn't pass", !Predicate<std::string>( []( std::string const& str ) -> bool { return str.front() == str.back(); } ) )
+  REQUIRE_THAT( "This wouldn't pass", !Predicate<std::string>( []( std::string
+  const& str ) -> bool { return str.front() == str.back(); } ) )
 with expansion:
   "This wouldn't pass" not matches undescribed predicate
 
@@ -2727,7 +2731,8 @@ MatchersRanges.tests.cpp:<line number>
 ...............................................................................
 
 MatchersRanges.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( a, Contains(4, [](auto&& lhs, size_t sz) { return lhs.size() == sz; }) )
+  REQUIRE_THAT( a, Contains(4, [](auto&& lhs, size_t sz) { return lhs.size() ==
+  sz; }) )
 with expansion:
   { "abc", "abcd", "abcde" } contains element 4
 
@@ -3299,7 +3304,8 @@ with message:
   MatcherB, MatcherC, MatcherD>>:: value
 
 Matchers.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( 1, ( MatcherA() && MatcherB() ) && ( MatcherC() && MatcherD() ) )
+  REQUIRE_THAT( 1, ( MatcherA() && MatcherB() ) && ( MatcherC() && MatcherD() )
+  )
 with expansion:
   1 ( equals: (int) 1 or (string) "1" and equals: (long long) 1 and equals: (T)
   1 and equals: true )
@@ -3339,7 +3345,8 @@ with message:
   MatcherB, MatcherC, MatcherD>>:: value
 
 Matchers.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( 1, ( MatcherA() || MatcherB() ) || ( MatcherC() || MatcherD() ) )
+  REQUIRE_THAT( 1, ( MatcherA() || MatcherB() ) || ( MatcherC() || MatcherD() )
+  )
 with expansion:
   1 ( equals: (int) 1 or (string) "1" or equals: (long long) 1 or equals: (T) 1
   or equals: true )
@@ -3444,43 +3451,51 @@ Matchers.tests.cpp:<line number>
 ...............................................................................
 
 Matchers.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( vec, Predicate<std::vector<int>>( []( auto const& v ) { return std::all_of( v.begin(), v.end(), []( int elem ) { return elem % 2 == 1; } ); }, "All elements are odd" ) && !EqualsRange( a ) )
+  REQUIRE_THAT( vec, Predicate<std::vector<int>>( []( auto const& v ) { return
+  std::all_of( v.begin(), v.end(), []( int elem ) { return elem % 2 == 1; } );
+  }, "All elements are odd" ) && !EqualsRange( a ) )
 with expansion:
   { 1, 3, 5 } ( matches predicate: "All elements are odd" and not Equals: { 5,
   3, 1 } )
 
 Matchers.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( str, StartsWith( "foo" ) && EqualsRange( arr ) && EndsWith( "bar" ) )
+  REQUIRE_THAT( str, StartsWith( "foo" ) && EqualsRange( arr ) && EndsWith(
+  "bar" ) )
 with expansion:
   "foobar" ( starts with: "foo" and Equals: { 'f', 'o', 'o', 'b', 'a', 'r' }
   and ends with: "bar" )
 
 Matchers.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( str, StartsWith( "foo" ) && !EqualsRange( bad_arr ) && EndsWith( "bar" ) )
+  REQUIRE_THAT( str, StartsWith( "foo" ) && !EqualsRange( bad_arr ) && EndsWith
+  ( "bar" ) )
 with expansion:
   "foobar" ( starts with: "foo" and not Equals: { 'o', 'o', 'f', 'b', 'a', 'r'
   } and ends with: "bar" )
 
 Matchers.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( str, EqualsRange( arr ) && StartsWith( "foo" ) && EndsWith( "bar" ) )
+  REQUIRE_THAT( str, EqualsRange( arr ) && StartsWith( "foo" ) && EndsWith(
+  "bar" ) )
 with expansion:
   "foobar" ( Equals: { 'f', 'o', 'o', 'b', 'a', 'r' } and starts with: "foo"
   and ends with: "bar" )
 
 Matchers.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( str, !EqualsRange( bad_arr ) && StartsWith( "foo" ) && EndsWith( "bar" ) )
+  REQUIRE_THAT( str, !EqualsRange( bad_arr ) && StartsWith( "foo" ) && EndsWith
+  ( "bar" ) )
 with expansion:
   "foobar" ( not Equals: { 'o', 'o', 'f', 'b', 'a', 'r' } and starts with:
   "foo" and ends with: "bar" )
 
 Matchers.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( str, EqualsRange( bad_arr ) || ( StartsWith( "foo" ) && EndsWith( "bar" ) ) )
+  REQUIRE_THAT( str, EqualsRange( bad_arr ) || ( StartsWith( "foo" ) &&
+  EndsWith( "bar" ) ) )
 with expansion:
   "foobar" ( Equals: { 'o', 'o', 'f', 'b', 'a', 'r' } or ( starts with: "foo"
   and ends with: "bar" ) )
 
 Matchers.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( str, ( StartsWith( "foo" ) && EndsWith( "bar" ) ) || EqualsRange( bad_arr ) )
+  REQUIRE_THAT( str, ( StartsWith( "foo" ) && EndsWith( "bar" ) ) ||
+  EqualsRange( bad_arr ) )
 with expansion:
   "foobar" ( ( starts with: "foo" and ends with: "bar" ) or Equals: { 'o', 'o',
   'f', 'b', 'a', 'r' } )
@@ -3492,7 +3507,8 @@ Matchers.tests.cpp:<line number>
 ...............................................................................
 
 Matchers.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( container, EqualsRange( a ) || EqualsRange( b ) || EqualsRange( c ) )
+  REQUIRE_THAT( container, EqualsRange( a ) || EqualsRange( b ) || EqualsRange(
+  c ) )
 with expansion:
   { 1, 2, 3 } ( Equals: { 1, 2, 3 } or Equals: { 0, 1, 2 } or Equals: { 4, 5, 6
   } )
@@ -3504,10 +3520,12 @@ Tricky.tests.cpp:<line number>
 ...............................................................................
 
 Tricky.tests.cpp:<line number>: PASSED:
-  REQUIRE_THROWS( std::vector<constructor_throws>{constructor_throws{}, constructor_throws{}} )
+  REQUIRE_THROWS( std::vector<constructor_throws>{constructor_throws{},
+  constructor_throws{}} )
 
 Tricky.tests.cpp:<line number>: PASSED:
-  CHECK_THROWS( std::vector<constructor_throws>{constructor_throws{}, constructor_throws{}} )
+  CHECK_THROWS( std::vector<constructor_throws>{constructor_throws{},
+  constructor_throws{}} )
 
 Tricky.tests.cpp:<line number>: PASSED:
   REQUIRE_NOTHROW( std::vector<int>{1, 2, 3} == std::vector<int>{1, 2, 3} )
@@ -3990,7 +4008,8 @@ Matchers.tests.cpp:<line number>
 ...............................................................................
 
 Matchers.tests.cpp:<line number>: FAILED:
-  CHECK_THAT( testStringForMatching(), ContainsSubstring( "not there", Catch::CaseSensitive::No ) )
+  CHECK_THAT( testStringForMatching(), ContainsSubstring( "not there", Catch::
+  CaseSensitive::No ) )
 with expansion:
   "this string contains 'abc' as a substring" contains: "not there" (case
   insensitive)
@@ -4292,7 +4311,8 @@ with expansion:
   "this string contains 'abc' as a substring" ends with: "Substring"
 
 Matchers.tests.cpp:<line number>: FAILED:
-  CHECK_THAT( testStringForMatching(), EndsWith( "this", Catch::CaseSensitive::No ) )
+  CHECK_THAT( testStringForMatching(), EndsWith( "this", Catch::CaseSensitive::
+  No ) )
 with expansion:
   "this string contains 'abc' as a substring" ends with: "this" (case
   insensitive)
@@ -4510,13 +4530,15 @@ Matchers.tests.cpp:<line number>
 ...............................................................................
 
 Matchers.tests.cpp:<line number>: PASSED:
-  CHECK_THAT( testStringForMatching(), Equals( "this string contains 'abc' as a substring" ) )
+  CHECK_THAT( testStringForMatching(), Equals( "this string contains 'abc' as a
+  substring" ) )
 with expansion:
   "this string contains 'abc' as a substring" equals: "this string contains
   'abc' as a substring"
 
 Matchers.tests.cpp:<line number>: PASSED:
-  CHECK_THAT( testStringForMatching(), Equals( "this string contains 'ABC' as a substring", Catch::CaseSensitive::No ) )
+  CHECK_THAT( testStringForMatching(), Equals( "this string contains 'ABC' as a
+  substring", Catch::CaseSensitive::No ) )
 with expansion:
   "this string contains 'abc' as a substring" equals: "this string contains
   'ABC' as a substring" (case insensitive)
@@ -4528,13 +4550,15 @@ Matchers.tests.cpp:<line number>
 ...............................................................................
 
 Matchers.tests.cpp:<line number>: FAILED:
-  CHECK_THAT( testStringForMatching(), Equals( "this string contains 'ABC' as a substring" ) )
+  CHECK_THAT( testStringForMatching(), Equals( "this string contains 'ABC' as a
+  substring" ) )
 with expansion:
   "this string contains 'abc' as a substring" equals: "this string contains
   'ABC' as a substring"
 
 Matchers.tests.cpp:<line number>: FAILED:
-  CHECK_THAT( testStringForMatching(), Equals( "something else", Catch::CaseSensitive::No ) )
+  CHECK_THAT( testStringForMatching(), Equals( "something else", Catch::
+  CaseSensitive::No ) )
 with expansion:
   "this string contains 'abc' as a substring" equals: "something else" (case
   insensitive)
@@ -4546,19 +4570,22 @@ ToStringGeneral.tests.cpp:<line number>
 ...............................................................................
 
 ToStringGeneral.tests.cpp:<line number>: PASSED:
-  REQUIRE( ::Catch::Detail::stringify(WhatException{}) == "This exception has overridden what() method" )
+  REQUIRE( ::Catch::Detail::stringify(WhatException{}) == "This exception has
+  overridden what() method" )
 with expansion:
   "This exception has overridden what() method"
   ==
   "This exception has overridden what() method"
 
 ToStringGeneral.tests.cpp:<line number>: PASSED:
-  REQUIRE( ::Catch::Detail::stringify(OperatorException{}) == "OperatorException" )
+  REQUIRE( ::Catch::Detail::stringify(OperatorException{}) ==
+  "OperatorException" )
 with expansion:
   "OperatorException" == "OperatorException"
 
 ToStringGeneral.tests.cpp:<line number>: PASSED:
-  REQUIRE( ::Catch::Detail::stringify(StringMakerException{}) == "StringMakerException" )
+  REQUIRE( ::Catch::Detail::stringify(StringMakerException{}) ==
+  "StringMakerException" )
 with expansion:
   "StringMakerException"
   ==
@@ -4572,11 +4599,13 @@ Matchers.tests.cpp:<line number>
 ...............................................................................
 
 Matchers.tests.cpp:<line number>: FAILED:
-  CHECK_THROWS_MATCHES( doesNotThrow(), SpecialException, ExceptionMatcher{ 1 } )
+  CHECK_THROWS_MATCHES( doesNotThrow(), SpecialException, ExceptionMatcher{ 1 }
+  )
 because no exception was thrown where one was expected:
 
 Matchers.tests.cpp:<line number>: FAILED:
-  REQUIRE_THROWS_MATCHES( doesNotThrow(), SpecialException, ExceptionMatcher{ 1 } )
+  REQUIRE_THROWS_MATCHES( doesNotThrow(), SpecialException, ExceptionMatcher{ 1
+  } )
 because no exception was thrown where one was expected:
 
 -------------------------------------------------------------------------------
@@ -4587,12 +4616,14 @@ Matchers.tests.cpp:<line number>
 ...............................................................................
 
 Matchers.tests.cpp:<line number>: FAILED:
-  CHECK_THROWS_MATCHES( throwsAsInt( 1 ), SpecialException, ExceptionMatcher{ 1 } )
+  CHECK_THROWS_MATCHES( throwsAsInt( 1 ), SpecialException, ExceptionMatcher{ 1
+  } )
 due to unexpected exception with message:
   Unknown exception
 
 Matchers.tests.cpp:<line number>: FAILED:
-  REQUIRE_THROWS_MATCHES( throwsAsInt( 1 ), SpecialException, ExceptionMatcher{ 1 } )
+  REQUIRE_THROWS_MATCHES( throwsAsInt( 1 ), SpecialException, ExceptionMatcher{
+  1 } )
 due to unexpected exception with message:
   Unknown exception
 
@@ -4604,12 +4635,14 @@ Matchers.tests.cpp:<line number>
 ...............................................................................
 
 Matchers.tests.cpp:<line number>: FAILED:
-  CHECK_THROWS_MATCHES( throwsSpecialException( 3 ), SpecialException, ExceptionMatcher{ 1 } )
+  CHECK_THROWS_MATCHES( throwsSpecialException( 3 ), SpecialException,
+  ExceptionMatcher{ 1 } )
 with expansion:
   SpecialException::what special exception has value of 1
 
 Matchers.tests.cpp:<line number>: FAILED:
-  REQUIRE_THROWS_MATCHES( throwsSpecialException( 4 ), SpecialException, ExceptionMatcher{ 1 } )
+  REQUIRE_THROWS_MATCHES( throwsSpecialException( 4 ), SpecialException,
+  ExceptionMatcher{ 1 } )
 with expansion:
   SpecialException::what special exception has value of 1
 
@@ -4620,12 +4653,14 @@ Matchers.tests.cpp:<line number>
 ...............................................................................
 
 Matchers.tests.cpp:<line number>: PASSED:
-  CHECK_THROWS_MATCHES( throwsSpecialException( 1 ), SpecialException, ExceptionMatcher{ 1 } )
+  CHECK_THROWS_MATCHES( throwsSpecialException( 1 ), SpecialException,
+  ExceptionMatcher{ 1 } )
 with expansion:
   SpecialException::what special exception has value of 1
 
 Matchers.tests.cpp:<line number>: PASSED:
-  REQUIRE_THROWS_MATCHES( throwsSpecialException( 2 ), SpecialException, ExceptionMatcher{ 2 } )
+  REQUIRE_THROWS_MATCHES( throwsSpecialException( 2 ), SpecialException,
+  ExceptionMatcher{ 2 } )
 with expansion:
   SpecialException::what special exception has value of 2
 
@@ -4636,22 +4671,26 @@ Matchers.tests.cpp:<line number>
 ...............................................................................
 
 Matchers.tests.cpp:<line number>: PASSED:
-  REQUIRE_THROWS_MATCHES( throwsDerivedException(), DerivedException, MessageMatches( StartsWith( "Derived" ) ) )
+  REQUIRE_THROWS_MATCHES( throwsDerivedException(), DerivedException,
+  MessageMatches( StartsWith( "Derived" ) ) )
 with expansion:
   DerivedException::what  matches "starts with: "Derived""
 
 Matchers.tests.cpp:<line number>: PASSED:
-  REQUIRE_THROWS_MATCHES( throwsDerivedException(), DerivedException, MessageMatches( EndsWith( "::what" ) ) )
+  REQUIRE_THROWS_MATCHES( throwsDerivedException(), DerivedException,
+  MessageMatches( EndsWith( "::what" ) ) )
 with expansion:
   DerivedException::what  matches "ends with: "::what""
 
 Matchers.tests.cpp:<line number>: PASSED:
-  REQUIRE_THROWS_MATCHES( throwsDerivedException(), DerivedException, MessageMatches( !StartsWith( "::what" ) ) )
+  REQUIRE_THROWS_MATCHES( throwsDerivedException(), DerivedException,
+  MessageMatches( !StartsWith( "::what" ) ) )
 with expansion:
   DerivedException::what  matches "not starts with: "::what""
 
 Matchers.tests.cpp:<line number>: PASSED:
-  REQUIRE_THROWS_MATCHES( throwsSpecialException( 2 ), SpecialException, MessageMatches( StartsWith( "Special" ) ) )
+  REQUIRE_THROWS_MATCHES( throwsSpecialException( 2 ), SpecialException,
+  MessageMatches( StartsWith( "Special" ) ) )
 with expansion:
   SpecialException::what  matches "starts with: "Special""
 
@@ -4675,7 +4714,8 @@ Exception.tests.cpp:<line number>
 ...............................................................................
 
 Exception.tests.cpp:<line number>: PASSED:
-  REQUIRE_THROWS_WITH( thisThrows(), Equals( "expecteD Exception", Catch::CaseSensitive::No ) )
+  REQUIRE_THROWS_WITH( thisThrows(), Equals( "expecteD Exception", Catch::
+  CaseSensitive::No ) )
 with expansion:
   "expected exception" equals: "expecteD Exception" (case insensitive)
 
@@ -4702,7 +4742,8 @@ with expansion:
   "expected exception" contains: "except"
 
 Exception.tests.cpp:<line number>: PASSED:
-  REQUIRE_THROWS_WITH( thisThrows(), ContainsSubstring( "exCept", Catch::CaseSensitive::No ) )
+  REQUIRE_THROWS_WITH( thisThrows(), ContainsSubstring( "exCept", Catch::
+  CaseSensitive::No ) )
 with expansion:
   "expected exception" contains: "exCept" (case insensitive)
 
@@ -4726,22 +4767,26 @@ Matchers.tests.cpp:<line number>
 ...............................................................................
 
 Matchers.tests.cpp:<line number>: PASSED:
-  REQUIRE_THROWS_MATCHES( throwsDerivedException(), DerivedException, Message( "DerivedException::what" ) )
+  REQUIRE_THROWS_MATCHES( throwsDerivedException(), DerivedException, Message(
+  "DerivedException::what" ) )
 with expansion:
   DerivedException::what exception message matches "DerivedException::what"
 
 Matchers.tests.cpp:<line number>: PASSED:
-  REQUIRE_THROWS_MATCHES( throwsDerivedException(), DerivedException, !Message( "derivedexception::what" ) )
+  REQUIRE_THROWS_MATCHES( throwsDerivedException(), DerivedException, !Message(
+  "derivedexception::what" ) )
 with expansion:
   DerivedException::what not exception message matches "derivedexception::what"
 
 Matchers.tests.cpp:<line number>: PASSED:
-  REQUIRE_THROWS_MATCHES( throwsSpecialException( 2 ), SpecialException, !Message( "DerivedException::what" ) )
+  REQUIRE_THROWS_MATCHES( throwsSpecialException( 2 ), SpecialException,
+  !Message( "DerivedException::what" ) )
 with expansion:
   SpecialException::what not exception message matches "DerivedException::what"
 
 Matchers.tests.cpp:<line number>: PASSED:
-  REQUIRE_THROWS_MATCHES( throwsSpecialException( 2 ), SpecialException, Message( "SpecialException::what" ) )
+  REQUIRE_THROWS_MATCHES( throwsSpecialException( 2 ), SpecialException,
+  Message( "SpecialException::what" ) )
 with expansion:
   SpecialException::what exception message matches "SpecialException::what"
 
@@ -4849,7 +4894,8 @@ GeneratorsImpl.tests.cpp:<line number>
 ...............................................................................
 
 GeneratorsImpl.tests.cpp:<line number>: PASSED:
-  REQUIRE_THROWS_AS( filter( []( int ) { return false; }, value( 3 ) ), Catch::GeneratorException )
+  REQUIRE_THROWS_AS( filter( []( int ) { return false; }, value( 3 ) ), Catch::
+  GeneratorException )
 
 -------------------------------------------------------------------------------
 FixedValuesGenerator can be skipped forward
@@ -5245,7 +5291,8 @@ Matchers.tests.cpp:<line number>: PASSED:
   REQUIRE_NOTHROW( WithinULP( 1.f, 0 ) )
 
 Matchers.tests.cpp:<line number>: PASSED:
-  REQUIRE_THROWS_AS( WithinULP( 1.f, static_cast<uint64_t>( -1 ) ), std::domain_error )
+  REQUIRE_THROWS_AS( WithinULP( 1.f, static_cast<uint64_t>( -1 ) ), std::
+  domain_error )
 
 Matchers.tests.cpp:<line number>: PASSED:
   REQUIRE_NOTHROW( WithinRel( 1.f, 0.f ) )
@@ -5445,7 +5492,8 @@ Generators.tests.cpp:<line number>
 ...............................................................................
 
 Generators.tests.cpp:<line number>: PASSED:
-  REQUIRE_THROWS_AS( filter([] (int) {return false; }, value(1)), Catch::GeneratorException )
+  REQUIRE_THROWS_AS( filter([] (int) {return false; }, value(1)), Catch::
+  GeneratorException )
 
 -------------------------------------------------------------------------------
 Generators -- adapters
@@ -6303,10 +6351,12 @@ GeneratorsImpl.tests.cpp:<line number>
 ...............................................................................
 
 GeneratorsImpl.tests.cpp:<line number>: PASSED:
-  REQUIRE_THROWS_AS( filter([](int) { return false; }, value(1)), Catch::GeneratorException )
+  REQUIRE_THROWS_AS( filter([](int) { return false; }, value(1)), Catch::
+  GeneratorException )
 
 GeneratorsImpl.tests.cpp:<line number>: PASSED:
-  REQUIRE_THROWS_AS( filter([](int) { return false; }, values({ 1, 2, 3 })), Catch::GeneratorException )
+  REQUIRE_THROWS_AS( filter([](int) { return false; }, values({ 1, 2, 3 })),
+  Catch::GeneratorException )
 
 -------------------------------------------------------------------------------
 Generators internals
@@ -7875,7 +7925,11 @@ Json.tests.cpp:<line number>
 ...............................................................................
 
 Json.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( stream.str(), ContainsSubstring( "\"int\": 1," ) && ContainsSubstring( "\"double\": 1.5," ) && ContainsSubstring( "\"true\": true," ) && ContainsSubstring( "\"false\": false," ) && ContainsSubstring( "\"string\": \"this is a string\"," ) && ContainsSubstring( "\"array\": [\n    1,\n    2\n  ]\n}" ) )
+  REQUIRE_THAT( stream.str(), ContainsSubstring( "\"int\": 1," ) &&
+  ContainsSubstring( "\"double\": 1.5," ) && ContainsSubstring( "\"true\":
+  true," ) && ContainsSubstring( "\"false\": false," ) && ContainsSubstring( "\
+  "string\": \"this is a string\"," ) && ContainsSubstring( "\"array\": [\n
+  1,\n    2\n  ]\n}" ) )
 with expansion:
   "{
     "int": 1,
@@ -7903,7 +7957,8 @@ Json.tests.cpp:<line number>
 ...............................................................................
 
 Json.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( stream.str(), ContainsSubstring( "\"empty_object\": {\n  }," ) && ContainsSubstring( "\"fully_object\": {\n    \"key\": 1\n  }" ) )
+  REQUIRE_THAT( stream.str(), ContainsSubstring( "\"empty_object\": {\n  }," )
+  && ContainsSubstring( "\"fully_object\": {\n    \"key\": 1\n  }" ) )
 with expansion:
   "{
     "empty_object": {
@@ -7940,7 +7995,9 @@ Json.tests.cpp:<line number>
 ...............................................................................
 
 Json.tests.cpp:<line number>: PASSED:
-  REQUIRE( stream.str() == "[\n  1,\n  1.5,\n  true,\n  false,\n  \"this is a string\",\n  {\n    \"object\": 42\n  },\n  [\n    \"array\",\n    42.5\n  ]\n]" )
+  REQUIRE( stream.str() == "[\n  1,\n  1.5,\n  true,\n  false,\n  \"this is a
+  string\",\n  {\n    \"object\": 42\n  },\n  [\n    \"array\",\n    42.5\n  ]\
+  n]" )
 with expansion:
   "[
     1,
@@ -8203,7 +8260,10 @@ Json.tests.cpp:<line number>
 ...............................................................................
 
 Json.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( sstream.str(), ContainsSubstring( "\"double\": 1.5," ) && ContainsSubstring( "\"int\": 1234567," ) && ContainsSubstring( "\"bool-1\": true," ) && ContainsSubstring( "\"bool-2\": false," ) && ContainsSubstring( "\"array\": [\n    2.5,\n    1234567\n  ]\n}" ) )
+  REQUIRE_THAT( sstream.str(), ContainsSubstring( "\"double\": 1.5," ) &&
+  ContainsSubstring( "\"int\": 1234567," ) && ContainsSubstring( "\"bool-1\":
+  true," ) && ContainsSubstring( "\"bool-2\": false," ) && ContainsSubstring(
+  "\"array\": [\n    2.5,\n    1234567\n  ]\n}" ) )
 with expansion:
   "{
     "double": 1.5,
@@ -8411,7 +8471,9 @@ Matchers.tests.cpp:<line number>
 ...............................................................................
 
 Matchers.tests.cpp:<line number>: PASSED:
-  CHECK_THAT( testStringForMatching(), ContainsSubstring( "string" ) && ContainsSubstring( "abc" ) && ContainsSubstring( "substring" ) && ContainsSubstring( "contains" ) )
+  CHECK_THAT( testStringForMatching(), ContainsSubstring( "string" ) &&
+  ContainsSubstring( "abc" ) && ContainsSubstring( "substring" ) &&
+  ContainsSubstring( "contains" ) )
 with expansion:
   "this string contains 'abc' as a substring" ( contains: "string" and
   contains: "abc" and contains: "substring" and contains: "contains" )
@@ -8423,13 +8485,15 @@ Matchers.tests.cpp:<line number>
 ...............................................................................
 
 Matchers.tests.cpp:<line number>: PASSED:
-  CHECK_THAT( testStringForMatching(), ContainsSubstring( "string" ) || ContainsSubstring( "different" ) || ContainsSubstring( "random" ) )
+  CHECK_THAT( testStringForMatching(), ContainsSubstring( "string" ) ||
+  ContainsSubstring( "different" ) || ContainsSubstring( "random" ) )
 with expansion:
   "this string contains 'abc' as a substring" ( contains: "string" or contains:
   "different" or contains: "random" )
 
 Matchers.tests.cpp:<line number>: PASSED:
-  CHECK_THAT( testStringForMatching2(), ContainsSubstring( "string" ) || ContainsSubstring( "different" ) || ContainsSubstring( "random" ) )
+  CHECK_THAT( testStringForMatching2(), ContainsSubstring( "string" ) ||
+  ContainsSubstring( "different" ) || ContainsSubstring( "random" ) )
 with expansion:
   "some completely different text that contains one common word" ( contains:
   "string" or contains: "different" or contains: "random" )
@@ -8441,7 +8505,8 @@ Matchers.tests.cpp:<line number>
 ...............................................................................
 
 Matchers.tests.cpp:<line number>: PASSED:
-  CHECK_THAT( testStringForMatching(), ( ContainsSubstring( "string" ) || ContainsSubstring( "different" ) ) && ContainsSubstring( "substring" ) )
+  CHECK_THAT( testStringForMatching(), ( ContainsSubstring( "string" ) ||
+  ContainsSubstring( "different" ) ) && ContainsSubstring( "substring" ) )
 with expansion:
   "this string contains 'abc' as a substring" ( ( contains: "string" or
   contains: "different" ) and contains: "substring" )
@@ -8453,7 +8518,8 @@ Matchers.tests.cpp:<line number>
 ...............................................................................
 
 Matchers.tests.cpp:<line number>: FAILED:
-  CHECK_THAT( testStringForMatching(), ( ContainsSubstring( "string" ) || ContainsSubstring( "different" ) ) && ContainsSubstring( "random" ) )
+  CHECK_THAT( testStringForMatching(), ( ContainsSubstring( "string" ) ||
+  ContainsSubstring( "different" ) ) && ContainsSubstring( "random" ) )
 with expansion:
   "this string contains 'abc' as a substring" ( ( contains: "string" or
   contains: "different" ) and contains: "random" )
@@ -9302,7 +9368,8 @@ with expansion:
   !{?}
 
 Parse.tests.cpp:<line number>: PASSED:
-  REQUIRE_FALSE( parseUInt( "42949672964294967296429496729642949672964294967296" ) )
+  REQUIRE_FALSE( parseUInt(
+  "42949672964294967296429496729642949672964294967296" ) )
 with expansion:
   !{?}
 
@@ -9396,7 +9463,8 @@ with expansion:
   {?}
 
 CmdLine.tests.cpp:<line number>: PASSED:
-  REQUIRE( config.pathFilters[0] == PathFilter( PathFilter::For::Generator, "*" ) )
+  REQUIRE( config.pathFilters[0] == PathFilter( PathFilter::For::Generator, "*"
+  ) )
 with expansion:
   {?} == {?}
 
@@ -9430,12 +9498,14 @@ with expansion:
   true
 
 CmdLine.tests.cpp:<line number>: PASSED:
-  REQUIRE( config.pathFilters[0] == PathFilter( PathFilter::For::Generator, "1" ) )
+  REQUIRE( config.pathFilters[0] == PathFilter( PathFilter::For::Generator, "1"
+  ) )
 with expansion:
   {?} == {?}
 
 CmdLine.tests.cpp:<line number>: PASSED:
-  REQUIRE( config.pathFilters[1] == PathFilter( PathFilter::For::Section, "foobar" ) )
+  REQUIRE( config.pathFilters[1] == PathFilter( PathFilter::For::Section,
+  "foobar" ) )
 with expansion:
   {?} == {?}
 
@@ -9481,22 +9551,26 @@ with expansion:
   {?}
 
 CmdLine.tests.cpp:<line number>: PASSED:
-  REQUIRE( config.pathFilters[0] == PathFilter( PathFilter::For::Section, "foo-bar" ) )
+  REQUIRE( config.pathFilters[0] == PathFilter( PathFilter::For::Section, "foo-
+  bar" ) )
 with expansion:
   {?} == {?}
 
 CmdLine.tests.cpp:<line number>: PASSED:
-  REQUIRE( config.pathFilters[1] == PathFilter( PathFilter::For::Generator, "3" ) )
+  REQUIRE( config.pathFilters[1] == PathFilter( PathFilter::For::Generator, "3"
+  ) )
 with expansion:
   {?} == {?}
 
 CmdLine.tests.cpp:<line number>: PASSED:
-  REQUIRE( config.pathFilters[2] == PathFilter( PathFilter::For::Generator, "123" ) )
+  REQUIRE( config.pathFilters[2] == PathFilter( PathFilter::For::Generator,
+  "123" ) )
 with expansion:
   {?} == {?}
 
 CmdLine.tests.cpp:<line number>: PASSED:
-  REQUIRE( config.pathFilters[3] == PathFilter( PathFilter::For::Section, "baz" ) )
+  REQUIRE( config.pathFilters[3] == PathFilter( PathFilter::For::Section, "baz"
+  ) )
 with expansion:
   {?} == {?}
 
@@ -9513,12 +9587,14 @@ with expansion:
   {?}
 
 CmdLine.tests.cpp:<line number>: PASSED:
-  REQUIRE( config.pathFilters[0] == PathFilter(PathFilter::For::Section, "untrimmed" ) )
+  REQUIRE( config.pathFilters[0] == PathFilter(PathFilter::For::Section,
+  "untrimmed" ) )
 with expansion:
   {?} == {?}
 
 CmdLine.tests.cpp:<line number>: PASSED:
-  REQUIRE( config.pathFilters[1] == PathFilter(PathFilter::For::Generator, "42" ) )
+  REQUIRE( config.pathFilters[1] == PathFilter(PathFilter::For::Generator, "42"
+  ) )
 with expansion:
   {?} == {?}
 
@@ -9552,7 +9628,8 @@ with expansion:
   !{?}
 
 CmdLine.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( result.errorMessage(), ContainsSubstring( "Could not parse '-1' as shard count" ) )
+  REQUIRE_THAT( result.errorMessage(), ContainsSubstring( "Could not parse '-1'
+  as shard count" ) )
 with expansion:
   "Could not parse '-1' as shard count" contains: "Could not parse '-1' as
   shard count"
@@ -9570,7 +9647,8 @@ with expansion:
   !{?}
 
 CmdLine.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( result.errorMessage(), ContainsSubstring( "Shard count must be positive" ) )
+  REQUIRE_THAT( result.errorMessage(), ContainsSubstring( "Shard count must be
+  positive" ) )
 with expansion:
   "Shard count must be positive" contains: "Shard count must be positive"
 
@@ -9604,7 +9682,8 @@ with expansion:
   !{?}
 
 CmdLine.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( result.errorMessage(), ContainsSubstring( "Could not parse '-12' as shard index" ) )
+  REQUIRE_THAT( result.errorMessage(), ContainsSubstring( "Could not parse '-
+  12' as shard index" ) )
 with expansion:
   "Could not parse '-12' as shard index" contains: "Could not parse '-12' as
   shard index"
@@ -9717,12 +9796,14 @@ CmdLine.tests.cpp:<line number>
 ...............................................................................
 
 CmdLine.tests.cpp:<line number>: PASSED:
-  REQUIRE( cli.parse( { "test", "--warn", "NoAssertions", "--warn", "UnmatchedTestSpec", "--warn", "InfiniteGenerators" } ) )
+  REQUIRE( cli.parse( { "test", "--warn", "NoAssertions", "--warn",
+  "UnmatchedTestSpec", "--warn", "InfiniteGenerators" } ) )
 with expansion:
   {?}
 
 CmdLine.tests.cpp:<line number>: PASSED:
-  REQUIRE( config.warnings == ( WarnAbout::NoAssertions | WarnAbout::UnmatchedTestSpec | WarnAbout::InfiniteGenerator ) )
+  REQUIRE( config.warnings == ( WarnAbout::NoAssertions | WarnAbout::
+  UnmatchedTestSpec | WarnAbout::InfiniteGenerator ) )
 with expansion:
   7 == 7
 
@@ -9813,7 +9894,8 @@ Matchers.tests.cpp:<line number>
 ...............................................................................
 
 Matchers.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( "foo", Predicate<const char*>( []( const char* const& ) { return true; } ) )
+  REQUIRE_THAT( "foo", Predicate<const char*>( []( const char* const& ) {
+  return true; } ) )
 with expansion:
   "foo" matches undescribed predicate
 
@@ -9882,7 +9964,8 @@ with expansion:
   1 == 1
 
 CmdLine.tests.cpp:<line number>: PASSED:
-  CHECK( cfg.getReporterSpecs()[0] == Catch::ReporterSpec{ expectedReporter, {}, {}, {}, {} } )
+  CHECK( cfg.getReporterSpecs()[0] == Catch::ReporterSpec{ expectedReporter, {}
+  , {}, {}, {} } )
 with expansion:
   {?} == {?}
 
@@ -9892,7 +9975,9 @@ with expansion:
   1 == 1
 
 CmdLine.tests.cpp:<line number>: PASSED:
-  CHECK( cfg.getProcessedReporterSpecs()[0] == Catch::ProcessedReporterSpec{ expectedReporter, std::string{}, Catch::ColourMode::PlatformDefault, Catch::Verbosity::Normal, {} } )
+  CHECK( cfg.getProcessedReporterSpecs()[0] == Catch::ProcessedReporterSpec{
+  expectedReporter, std::string{}, Catch::ColourMode::PlatformDefault, Catch::
+  Verbosity::Normal, {} } )
 with expansion:
   {?} == {?}
 
@@ -9996,7 +10081,8 @@ with message:
   result.errorMessage() := ""
 
 CmdLine.tests.cpp:<line number>: PASSED:
-  REQUIRE( config.reporterSpecifications == vec_Specs{ { "console", {}, {}, {}, {} } } )
+  REQUIRE( config.reporterSpecifications == vec_Specs{ { "console", {}, {}, {},
+  {} } } )
 with expansion:
   { {?} } == { {?} }
 with message:
@@ -10018,7 +10104,8 @@ with message:
   result.errorMessage() := ""
 
 CmdLine.tests.cpp:<line number>: PASSED:
-  REQUIRE( config.reporterSpecifications == vec_Specs{ { "xml", {}, {}, {}, {} } } )
+  REQUIRE( config.reporterSpecifications == vec_Specs{ { "xml", {}, {}, {}, {}
+  } } )
 with expansion:
   { {?} } == { {?} }
 with message:
@@ -10040,7 +10127,8 @@ with message:
   result.errorMessage() := ""
 
 CmdLine.tests.cpp:<line number>: PASSED:
-  REQUIRE( config.reporterSpecifications == vec_Specs{ { "junit", {}, {}, {}, {} } } )
+  REQUIRE( config.reporterSpecifications == vec_Specs{ { "junit", {}, {}, {},
+  {} } } )
 with expansion:
   { {?} } == { {?} }
 with message:
@@ -10060,7 +10148,8 @@ with expansion:
   true
 
 CmdLine.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( result.errorMessage(), ContainsSubstring("Unrecognized reporter") )
+  REQUIRE_THAT( result.errorMessage(), ContainsSubstring("Unrecognized
+  reporter") )
 with expansion:
   "Unrecognized reporter, 'unsupported'. Check available with --list-reporters"
   contains: "Unrecognized reporter"
@@ -10081,7 +10170,8 @@ with message:
   result.errorMessage() := ""
 
 CmdLine.tests.cpp:<line number>: PASSED:
-  REQUIRE( config.reporterSpecifications == vec_Specs{ { "console", "out.txt"s, {}, {}, {} } } )
+  REQUIRE( config.reporterSpecifications == vec_Specs{ { "console", "out.txt"s,
+  {}, {}, {} } } )
 with expansion:
   { {?} } == { {?} }
 with message:
@@ -10103,7 +10193,8 @@ with message:
   result.errorMessage() := ""
 
 CmdLine.tests.cpp:<line number>: PASSED:
-  REQUIRE( config.reporterSpecifications == vec_Specs{ { "console", "C:\\Temp\\out.txt"s, {}, {}, {} } } )
+  REQUIRE( config.reporterSpecifications == vec_Specs{ { "console", "C:\\Temp\\
+  out.txt"s, {}, {}, {} } } )
 with expansion:
   { {?} } == { {?} }
 with message:
@@ -10119,12 +10210,14 @@ CmdLine.tests.cpp:<line number>
 ...............................................................................
 
 CmdLine.tests.cpp:<line number>: PASSED:
-  CHECK( cli.parse({ "test", "-r", "xml::out=output.xml", "-r", "junit::out=output-junit.xml" }) )
+  CHECK( cli.parse({ "test", "-r", "xml::out=output.xml", "-r", "junit::out=
+  output-junit.xml" }) )
 with expansion:
   {?}
 
 CmdLine.tests.cpp:<line number>: PASSED:
-  REQUIRE( config.reporterSpecifications == vec_Specs{ { "xml", "output.xml"s, {}, {}, {} }, { "junit", "output-junit.xml"s, {}, {}, {} } } )
+  REQUIRE( config.reporterSpecifications == vec_Specs{ { "xml", "output.xml"s,
+  {}, {}, {} }, { "junit", "output-junit.xml"s, {}, {}, {} } } )
 with expansion:
   { {?}, {?} } == { {?}, {?} }
 
@@ -10143,7 +10236,8 @@ with expansion:
   {?}
 
 CmdLine.tests.cpp:<line number>: PASSED:
-  REQUIRE( config.reporterSpecifications == vec_Specs{ { "xml", "output.xml"s, {}, {}, {} }, { "console", {}, {}, {}, {} } } )
+  REQUIRE( config.reporterSpecifications == vec_Specs{ { "xml", "output.xml"s,
+  {}, {}, {} }, { "console", {}, {}, {}, {} } } )
 with expansion:
   { {?}, {?} } == { {?}, {?} }
 
@@ -10162,7 +10256,8 @@ with expansion:
   true
 
 CmdLine.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( result.errorMessage(), ContainsSubstring("Only one reporter may have unspecified output file.") )
+  REQUIRE_THAT( result.errorMessage(), ContainsSubstring("Only one reporter may
+  have unspecified output file.") )
 with expansion:
   "Only one reporter may have unspecified output file." contains: "Only one
   reporter may have unspecified output file."
@@ -10253,7 +10348,8 @@ with expansion:
   true
 
 CmdLine.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( result.errorMessage(), ContainsSubstring("convert") && ContainsSubstring("oops") )
+  REQUIRE_THAT( result.errorMessage(), ContainsSubstring("convert") &&
+  ContainsSubstring("oops") )
 with expansion:
   "Unable to convert 'oops' to destination type" ( contains: "convert" and
   contains: "oops" )
@@ -10344,7 +10440,8 @@ with expansion:
   true
 
 CmdLine.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( result.errorMessage(), ContainsSubstring("never") && ContainsSubstring("both") )
+  REQUIRE_THAT( result.errorMessage(), ContainsSubstring("never") &&
+  ContainsSubstring("both") )
 with expansion:
   "keypress argument must be one of: never, start, exit or both. 'sometimes'
   not recognised" ( contains: "never" and contains: "both" )
@@ -10535,7 +10632,8 @@ with expansion:
   true
 
 CmdLine.tests.cpp:<line number>: PASSED:
-  CHECK_THAT( result.errorMessage(), ContainsSubstring( "colour mode must be one of" ) )
+  CHECK_THAT( result.errorMessage(), ContainsSubstring( "colour mode must be
+  one of" ) )
 with expansion:
   "colour mode must be one of: default, ansi, win32, or none. 'wrong' is not
   recognised" contains: "colour mode must be one of"
@@ -10572,7 +10670,8 @@ with expansion:
   !{?}
 
 CmdLine.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( result.errorMessage(), ContainsSubstring("Benchmark samples must be greater than 0") )
+  REQUIRE_THAT( result.errorMessage(), ContainsSubstring("Benchmark samples
+  must be greater than 0") )
 with expansion:
   "Benchmark samples must be greater than 0" contains: "Benchmark samples must
   be greater than 0"
@@ -10591,7 +10690,8 @@ with expansion:
   !{?}
 
 CmdLine.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( result.errorMessage(), ContainsSubstring("Could not parse 'abc' as benchmark samples") )
+  REQUIRE_THAT( result.errorMessage(), ContainsSubstring("Could not parse 'abc'
+  as benchmark samples") )
 with expansion:
   "Could not parse 'abc' as benchmark samples" contains: "Could not parse 'abc'
   as benchmark samples"
@@ -10737,7 +10837,8 @@ RandomNumberGeneration.tests.cpp:<line number>
 ...............................................................................
 
 RandomNumberGeneration.tests.cpp:<line number>: PASSED:
-  REQUIRE_THROWS( Catch::generateRandomSeed(static_cast<Catch::GenerateFrom>(77)) )
+  REQUIRE_THROWS( Catch::generateRandomSeed(static_cast<Catch::GenerateFrom>
+  (77)) )
 
 -------------------------------------------------------------------------------
 RandomGenerator reports itself as infinite - float
@@ -10746,7 +10847,8 @@ GeneratorsImpl.tests.cpp:<line number>
 ...............................................................................
 
 GeneratorsImpl.tests.cpp:<line number>: PASSED:
-  REQUIRE_FALSE( Catch::Generators::random( TestType{ 0 }, TestType{ 100 } ).isFinite() )
+  REQUIRE_FALSE( Catch::Generators::random( TestType{ 0 }, TestType{ 100 } ).
+  isFinite() )
 with expansion:
   !false
 
@@ -10757,7 +10859,8 @@ GeneratorsImpl.tests.cpp:<line number>
 ...............................................................................
 
 GeneratorsImpl.tests.cpp:<line number>: PASSED:
-  REQUIRE_FALSE( Catch::Generators::random( TestType{ 0 }, TestType{ 100 } ).isFinite() )
+  REQUIRE_FALSE( Catch::Generators::random( TestType{ 0 }, TestType{ 100 } ).
+  isFinite() )
 with expansion:
   !false
 
@@ -10768,7 +10871,8 @@ GeneratorsImpl.tests.cpp:<line number>
 ...............................................................................
 
 GeneratorsImpl.tests.cpp:<line number>: PASSED:
-  REQUIRE_FALSE( Catch::Generators::random( TestType{ 0 }, TestType{ 100 } ).isFinite() )
+  REQUIRE_FALSE( Catch::Generators::random( TestType{ 0 }, TestType{ 100 } ).
+  isFinite() )
 with expansion:
   !false
 
@@ -10801,19 +10905,22 @@ Matchers.tests.cpp:<line number>
 ...............................................................................
 
 Matchers.tests.cpp:<line number>: FAILED:
-  CHECK_THAT( testStringForMatching(), Matches( "this STRING contains 'abc' as a substring" ) )
+  CHECK_THAT( testStringForMatching(), Matches( "this STRING contains 'abc' as
+  a substring" ) )
 with expansion:
   "this string contains 'abc' as a substring" matches "this STRING contains
   'abc' as a substring" case sensitively
 
 Matchers.tests.cpp:<line number>: FAILED:
-  CHECK_THAT( testStringForMatching(), Matches( "contains 'abc' as a substring" ) )
+  CHECK_THAT( testStringForMatching(), Matches( "contains 'abc' as a substring"
+  ) )
 with expansion:
   "this string contains 'abc' as a substring" matches "contains 'abc' as a
   substring" case sensitively
 
 Matchers.tests.cpp:<line number>: FAILED:
-  CHECK_THAT( testStringForMatching(), Matches( "this string contains 'abc' as a" ) )
+  CHECK_THAT( testStringForMatching(), Matches( "this string contains 'abc' as
+  a" ) )
 with expansion:
   "this string contains 'abc' as a substring" matches "this string contains
   'abc' as a" case sensitively
@@ -10825,7 +10932,9 @@ Reporters.tests.cpp:<line number>
 ...............................................................................
 
 Reporters.tests.cpp:<line number>: PASSED:
-  REQUIRE_THROWS_WITH( registry.registerReporter( "with::doublecolons", Catch::Detail::make_unique<TestReporterFactory>() ), "'::' is not allowed in reporter name: 'with::doublecolons'" )
+  REQUIRE_THROWS_WITH( registry.registerReporter( "with::doublecolons", Catch::
+  Detail::make_unique<TestReporterFactory>() ), "'::' is not allowed in
+  reporter name: 'with::doublecolons'" )
 with expansion:
   "'::' is not allowed in reporter name: 'with::doublecolons'" equals: "'::' is
   not allowed in reporter name: 'with::doublecolons'"
@@ -10926,7 +11035,8 @@ Reporters.tests.cpp:<line number>
 ...............................................................................
 
 Reporters.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( listingString, ContainsSubstring( "fake test name"s ) && ContainsSubstring( "fakeTestTag"s ) )
+  REQUIRE_THAT( listingString, ContainsSubstring( "fake test name"s ) &&
+  ContainsSubstring( "fakeTestTag"s ) )
 with expansion:
   "All available test cases:
     fake test name
@@ -11013,7 +11123,8 @@ Reporters.tests.cpp:<line number>
 ...............................................................................
 
 Reporters.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( listingString, ContainsSubstring( "fake test name"s ) && ContainsSubstring( "fakeTestTag"s ) )
+  REQUIRE_THAT( listingString, ContainsSubstring( "fake test name"s ) &&
+  ContainsSubstring( "fakeTestTag"s ) )
 with expansion:
   "All available test cases:
     fake test name
@@ -11100,7 +11211,8 @@ Reporters.tests.cpp:<line number>
 ...............................................................................
 
 Reporters.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( listingString, ContainsSubstring( "fake test name"s ) && ContainsSubstring( "fakeTestTag"s ) )
+  REQUIRE_THAT( listingString, ContainsSubstring( "fake test name"s ) &&
+  ContainsSubstring( "fakeTestTag"s ) )
 with expansion:
   "All available test cases:
     fake test name
@@ -11208,7 +11320,8 @@ Reporters.tests.cpp:<line number>
 ...............................................................................
 
 Reporters.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( listingString, ContainsSubstring( "fake test name"s ) && ContainsSubstring( "fakeTestTag"s ) )
+  REQUIRE_THAT( listingString, ContainsSubstring( "fake test name"s ) &&
+  ContainsSubstring( "fakeTestTag"s ) )
 with expansion:
   "{
     "version": 2,
@@ -11307,7 +11420,8 @@ Reporters.tests.cpp:<line number>
 ...............................................................................
 
 Reporters.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( listingString, ContainsSubstring( "fake test name"s ) && ContainsSubstring( "fakeTestTag"s ) )
+  REQUIRE_THAT( listingString, ContainsSubstring( "fake test name"s ) &&
+  ContainsSubstring( "fakeTestTag"s ) )
 with expansion:
   "<?xml version="1.0" encoding="UTF-8"?>
   All available test cases:
@@ -11397,7 +11511,8 @@ Reporters.tests.cpp:<line number>
 ...............................................................................
 
 Reporters.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( listingString, ContainsSubstring( "fake test name"s ) && ContainsSubstring( "fakeTestTag"s ) )
+  REQUIRE_THAT( listingString, ContainsSubstring( "fake test name"s ) &&
+  ContainsSubstring( "fakeTestTag"s ) )
 with expansion:
   "<?xml version="1.0" encoding="UTF-8"?>
   All available test cases:
@@ -11485,7 +11600,8 @@ Reporters.tests.cpp:<line number>
 ...............................................................................
 
 Reporters.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( listingString, ContainsSubstring( "fake test name"s ) && ContainsSubstring( "fakeTestTag"s ) )
+  REQUIRE_THAT( listingString, ContainsSubstring( "fake test name"s ) &&
+  ContainsSubstring( "fakeTestTag"s ) )
 with expansion:
   "All available test cases:
     fake test name
@@ -11572,7 +11688,8 @@ Reporters.tests.cpp:<line number>
 ...............................................................................
 
 Reporters.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( listingString, ContainsSubstring( "fake test name"s ) && ContainsSubstring( "fakeTestTag"s ) )
+  REQUIRE_THAT( listingString, ContainsSubstring( "fake test name"s ) &&
+  ContainsSubstring( "fakeTestTag"s ) )
 with expansion:
   "All available test cases:
     fake test name
@@ -11666,7 +11783,8 @@ Reporters.tests.cpp:<line number>
 ...............................................................................
 
 Reporters.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( listingString, ContainsSubstring( "fake test name"s ) && ContainsSubstring( "fakeTestTag"s ) )
+  REQUIRE_THAT( listingString, ContainsSubstring( "fake test name"s ) &&
+  ContainsSubstring( "fakeTestTag"s ) )
 with expansion:
   "<?xml version="1.0" encoding="UTF-8"?>
   <MatchingTests>
@@ -12022,7 +12140,8 @@ with expansion:
   "this string contains 'abc' as a substring" starts with: "This String"
 
 Matchers.tests.cpp:<line number>: FAILED:
-  CHECK_THAT( testStringForMatching(), StartsWith( "string", Catch::CaseSensitive::No ) )
+  CHECK_THAT( testStringForMatching(), StartsWith( "string", Catch::
+  CaseSensitive::No ) )
 with expansion:
   "this string contains 'abc' as a substring" starts with: "string" (case
   insensitive)
@@ -12059,7 +12178,8 @@ ToStringGeneral.tests.cpp:<line number>
 ...............................................................................
 
 ToStringGeneral.tests.cpp:<line number>: PASSED:
-  REQUIRE( Catch::Detail::stringify(arr) == R"({ { "1:1", "1:2", "1:3" }, { "2:1", "2:2" } })" )
+  REQUIRE( Catch::Detail::stringify(arr) == R"({ { "1:1", "1:2", "1:3" }, { "2:
+  1", "2:2" } })" )
 with expansion:
   "{ { "1:1", "1:2", "1:3" }, { "2:1", "2:2" } }"
   ==
@@ -12077,7 +12197,8 @@ with expansion:
   "this string contains 'abc' as a substring" contains: "string"
 
 Matchers.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( testStringForMatching(), ContainsSubstring( "string", Catch::CaseSensitive::No ) )
+  REQUIRE_THAT( testStringForMatching(), ContainsSubstring( "string", Catch::
+  CaseSensitive::No ) )
 with expansion:
   "this string contains 'abc' as a substring" contains: "string" (case
   insensitive)
@@ -12088,7 +12209,8 @@ with expansion:
   "this string contains 'abc' as a substring" contains: "abc"
 
 Matchers.tests.cpp:<line number>: PASSED:
-  CHECK_THAT( testStringForMatching(), ContainsSubstring( "aBC", Catch::CaseSensitive::No ) )
+  CHECK_THAT( testStringForMatching(), ContainsSubstring( "aBC", Catch::
+  CaseSensitive::No ) )
 with expansion:
   "this string contains 'abc' as a substring" contains: "aBC" (case
   insensitive)
@@ -12099,7 +12221,8 @@ with expansion:
   "this string contains 'abc' as a substring" starts with: "this"
 
 Matchers.tests.cpp:<line number>: PASSED:
-  CHECK_THAT( testStringForMatching(), StartsWith( "THIS", Catch::CaseSensitive::No ) )
+  CHECK_THAT( testStringForMatching(), StartsWith( "THIS", Catch::
+  CaseSensitive::No ) )
 with expansion:
   "this string contains 'abc' as a substring" starts with: "THIS" (case
   insensitive)
@@ -12110,7 +12233,8 @@ with expansion:
   "this string contains 'abc' as a substring" ends with: "substring"
 
 Matchers.tests.cpp:<line number>: PASSED:
-  CHECK_THAT( testStringForMatching(), EndsWith( " SuBsTrInG", Catch::CaseSensitive::No ) )
+  CHECK_THAT( testStringForMatching(), EndsWith( " SuBsTrInG", Catch::
+  CaseSensitive::No ) )
 with expansion:
   "this string contains 'abc' as a substring" ends with: " SuBsTrInG" (case
   insensitive)
@@ -12679,16 +12803,20 @@ Tag.tests.cpp:<line number>
 ...............................................................................
 
 Tag.tests.cpp:<line number>: PASSED:
-  CHECK_THROWS( registry.add( "[no ampersat]", "", Catch::SourceLineInfo( "file", 3 ) ) )
+  CHECK_THROWS( registry.add( "[no ampersat]", "", Catch::SourceLineInfo(
+  "file", 3 ) ) )
 
 Tag.tests.cpp:<line number>: PASSED:
-  CHECK_THROWS( registry.add( "[the @ is not at the start]", "", Catch::SourceLineInfo( "file", 3 ) ) )
+  CHECK_THROWS( registry.add( "[the @ is not at the start]", "", Catch::
+  SourceLineInfo( "file", 3 ) ) )
 
 Tag.tests.cpp:<line number>: PASSED:
-  CHECK_THROWS( registry.add( "@no square bracket at start]", "", Catch::SourceLineInfo( "file", 3 ) ) )
+  CHECK_THROWS( registry.add( "@no square bracket at start]", "", Catch::
+  SourceLineInfo( "file", 3 ) ) )
 
 Tag.tests.cpp:<line number>: PASSED:
-  CHECK_THROWS( registry.add( "[@no square bracket at end", "", Catch::SourceLineInfo( "file", 3 ) ) )
+  CHECK_THROWS( registry.add( "[@no square bracket at end", "", Catch::
+  SourceLineInfo( "file", 3 ) ) )
 
 -------------------------------------------------------------------------------
 Tags with spaces and non-alphanumerical characters are accepted
@@ -12702,7 +12830,8 @@ with expansion:
   2 == 2
 
 Tag.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( testCase.tags, VectorContains( Tag( "tag with spaces" ) ) && VectorContains( Tag( "I said \"good day\" sir!"_catch_sr ) ) )
+  REQUIRE_THAT( testCase.tags, VectorContains( Tag( "tag with spaces" ) ) &&
+  VectorContains( Tag( "I said \"good day\" sir!"_catch_sr ) ) )
 with expansion:
   { {?}, {?} } ( Contains: {?} and Contains: {?} )
 
@@ -14222,7 +14351,8 @@ Reporters.tests.cpp:<line number>
 ...............................................................................
 
 Reporters.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( listingString, ContainsSubstring( "fake reporter"s ) && ContainsSubstring( "fake description"s ) )
+  REQUIRE_THAT( listingString, ContainsSubstring( "fake reporter"s ) &&
+  ContainsSubstring( "fake description"s ) )
 with expansion:
   "Available reporters:
     fake reporter:  fake description
@@ -14237,7 +14367,8 @@ Reporters.tests.cpp:<line number>
 ...............................................................................
 
 Reporters.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( listingString, ContainsSubstring( "fake test name"s ) && ContainsSubstring( "fakeTestTag"s ) )
+  REQUIRE_THAT( listingString, ContainsSubstring( "fake test name"s ) &&
+  ContainsSubstring( "fakeTestTag"s ) )
 with expansion:
   "All available test cases:
     fake test name
@@ -14254,7 +14385,8 @@ Reporters.tests.cpp:<line number>
 ...............................................................................
 
 Reporters.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( listingString, ContainsSubstring( "fakeListener"s ) && ContainsSubstring( "fake description"s ) )
+  REQUIRE_THAT( listingString, ContainsSubstring( "fakeListener"s ) &&
+  ContainsSubstring( "fake description"s ) )
 with expansion:
   "Registered listeners:
     fakeListener:  fake description
@@ -14800,7 +14932,8 @@ with expansion:
   There is no extra whitespace here
 
 StringManip.tests.cpp:<line number>: PASSED:
-  REQUIRE( trim(StringRef(whitespace_at_both_ends)) == StringRef(no_whitespace) )
+  REQUIRE( trim(StringRef(whitespace_at_both_ends)) == StringRef(no_whitespace)
+  )
 with expansion:
   There is no extra whitespace here
   ==
@@ -15039,7 +15172,8 @@ MatchersRanges.tests.cpp:<line number>
 ...............................................................................
 
 MatchersRanges.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( needs_adl, AllMatch( Predicate<int>( []( int elem ) { return elem < 6; } ) ) )
+  REQUIRE_THAT( needs_adl, AllMatch( Predicate<int>( []( int elem ) { return
+  elem < 6; } ) ) )
 with expansion:
   { 1, 2, 3, 4, 5 } all match matches undescribed predicate
 
@@ -15314,7 +15448,8 @@ MatchersRanges.tests.cpp:<line number>
 ...............................................................................
 
 MatchersRanges.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( needs_adl, AnyMatch( Predicate<int>( []( int elem ) { return elem < 3; } ) ) )
+  REQUIRE_THAT( needs_adl, AnyMatch( Predicate<int>( []( int elem ) { return
+  elem < 3; } ) ) )
 with expansion:
   { 1, 2, 3, 4, 5 } any match matches undescribed predicate
 
@@ -15589,7 +15724,8 @@ MatchersRanges.tests.cpp:<line number>
 ...............................................................................
 
 MatchersRanges.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( needs_adl, NoneMatch( Predicate<int>( []( int elem ) { return elem > 6; } ) ) )
+  REQUIRE_THAT( needs_adl, NoneMatch( Predicate<int>( []( int elem ) { return
+  elem > 6; } ) ) )
 with expansion:
   { 1, 2, 3, 4, 5 } none match matches undescribed predicate
 
@@ -15963,7 +16099,8 @@ with expansion:
   { 1, 2, 3, 4, 5 } elements are { 1, 2, 3, 4, 5 }
 
 MatchersRanges.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( needs_adl1, RangeEquals( needs_adl3, []( int l, int r ) { return l + 1 == r; } ) )
+  REQUIRE_THAT( needs_adl1, RangeEquals( needs_adl3, []( int l, int r ) {
+  return l + 1 == r; } ) )
 with expansion:
   { 1, 2, 3, 4, 5 } elements are { 2, 3, 4, 5, 6 }
 
@@ -15980,7 +16117,8 @@ with expansion:
   { 1, 2, 3 } elements are { 1, 2, 3 }
 
 MatchersRanges.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( array_a, RangeEquals( { 2, 4, 6 }, []( int l, int r ) { return l * 2 == r; } ) )
+  REQUIRE_THAT( array_a, RangeEquals( { 2, 4, 6 }, []( int l, int r ) { return
+  l * 2 == r; } ) )
 with expansion:
   { 1, 2, 3 } elements are { 2, 4, 6 }
 
@@ -16184,7 +16322,8 @@ with expansion:
   { 1, 10, 20 } unordered elements are { 10, 20, 1 }
 
 MatchersRanges.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( array_a, UnorderedRangeEquals( { 11, 21, 2 }, []( int l, int r ) { return std::abs( l - r ) <= 1; } ) )
+  REQUIRE_THAT( array_a, UnorderedRangeEquals( { 11, 21, 2 }, []( int l, int r
+  ) { return std::abs( l - r ) <= 1; } ) )
 with expansion:
   { 1, 10, 20 } unordered elements are { 11, 21, 2 }
 
@@ -16458,7 +16597,8 @@ with expansion:
   { 1, 2, 3 } Contains: { 1, 2 }
 
 Matchers.tests.cpp:<line number>: PASSED:
-  CHECK_THAT( v5, ( Contains<int, std::allocator<int>, CustomAllocator<int>>( v2 ) ) )
+  CHECK_THAT( v5, ( Contains<int, std::allocator<int>, CustomAllocator<int>>(
+  v2 ) ) )
 with expansion:
   { 1, 2, 3 } Contains: { 1, 2 }
 
@@ -16478,7 +16618,8 @@ with expansion:
   {  } Contains: {  }
 
 Matchers.tests.cpp:<line number>: PASSED:
-  CHECK_THAT( v5, ( Contains<int, std::allocator<int>, CustomAllocator<int>>( v2 ) ) )
+  CHECK_THAT( v5, ( Contains<int, std::allocator<int>, CustomAllocator<int>>(
+  v2 ) ) )
 with expansion:
   { 1, 2, 3 } Contains: { 1, 2, 3 }
 
@@ -16527,7 +16668,8 @@ with expansion:
   { 1, 2, 3 } Equals: { 1, 2, 3 }
 
 Matchers.tests.cpp:<line number>: PASSED:
-  CHECK_THAT( v5, ( Equals<int, std::allocator<int>, CustomAllocator<int>>( v2 ) ) )
+  CHECK_THAT( v5, ( Equals<int, std::allocator<int>, CustomAllocator<int>>( v2
+  ) ) )
 with expansion:
   { 1, 2, 3 } Equals: { 1, 2, 3 }
 
@@ -16569,7 +16711,8 @@ with expansion:
   { 2, 3, 1 } UnorderedEquals: { 1, 2, 3 }
 
 Matchers.tests.cpp:<line number>: PASSED:
-  CHECK_THAT( v5, ( UnorderedEquals<int, std::allocator<int>, CustomAllocator<int>>( permuted ) ) )
+  CHECK_THAT( v5, ( UnorderedEquals<int, std::allocator<int>, CustomAllocator
+  <int>>( permuted ) ) )
 with expansion:
   { 1, 2, 3 } UnorderedEquals: { 2, 3, 1 }
 
@@ -16860,7 +17003,8 @@ with expansion:
   "don't "quote" me on that"
 
 Xml.tests.cpp:<line number>: PASSED:
-  REQUIRE( encode( stringWithQuotes, Catch::XmlEncode::ForAttributes ) == "don't &quot;quote&quot; me on that" )
+  REQUIRE( encode( stringWithQuotes, Catch::XmlEncode::ForAttributes ) ==
+  "don't &quot;quote&quot; me on that" )
 with expansion:
   "don't &quot;quote&quot; me on that"
   ==
@@ -16897,7 +17041,8 @@ Xml.tests.cpp:<line number>
 ...............................................................................
 
 Xml.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( stream.str(), ContainsSubstring(R"(attr1="true")") && ContainsSubstring(R"(attr2="false")") )
+  REQUIRE_THAT( stream.str(), ContainsSubstring(R"(attr1="true")") &&
+  ContainsSubstring(R"(attr2="false")") )
 with expansion:
   "<?xml version="1.0" encoding="UTF-8"?>
   <Element1 attr1="true" attr2="false"/>
@@ -17633,7 +17778,8 @@ Tag.tests.cpp:<line number>
 ...............................................................................
 
 Tag.tests.cpp:<line number>: PASSED:
-  REQUIRE_THROWS( Catch::TestCaseInfo("", { "test with an empty tag", "[]" }, dummySourceLineInfo) )
+  REQUIRE_THROWS( Catch::TestCaseInfo("", { "test with an empty tag", "[]" },
+  dummySourceLineInfo) )
 
 -------------------------------------------------------------------------------
 erfc_inv
@@ -18408,7 +18554,8 @@ ToStringPair.tests.cpp:<line number>
 ...............................................................................
 
 ToStringPair.tests.cpp:<line number>: PASSED:
-  REQUIRE( ::Catch::Detail::stringify( pair ) == "{ { 42, \"Arthur\" }, { \"Ford\", 24 } }" )
+  REQUIRE( ::Catch::Detail::stringify( pair ) == "{ { 42, \"Arthur\" }, { \
+  "Ford\", 24 } }" )
 with expansion:
   "{ { 42, "Arthur" }, { "Ford", 24 } }"
   ==
@@ -18434,17 +18581,20 @@ EnumToString.tests.cpp:<line number>
 ...............................................................................
 
 EnumToString.tests.cpp:<line number>: PASSED:
-  CHECK_THAT( parseEnums( "ClassName::EnumName::Value1" ), Equals(std::vector<Catch::StringRef>{"Value1"} ) )
+  CHECK_THAT( parseEnums( "ClassName::EnumName::Value1" ), Equals(std::vector
+  <Catch::StringRef>{"Value1"} ) )
 with expansion:
   { Value1 } Equals: { Value1 }
 
 EnumToString.tests.cpp:<line number>: PASSED:
-  CHECK_THAT( parseEnums( "Value1" ), Equals( std::vector<Catch::StringRef>{"Value1"} ) )
+  CHECK_THAT( parseEnums( "Value1" ), Equals( std::vector<Catch::StringRef>
+  {"Value1"} ) )
 with expansion:
   { Value1 } Equals: { Value1 }
 
 EnumToString.tests.cpp:<line number>: PASSED:
-  CHECK_THAT( parseEnums( "EnumName::Value1" ), Equals(std::vector<Catch::StringRef>{"Value1"} ) )
+  CHECK_THAT( parseEnums( "EnumName::Value1" ), Equals(std::vector<Catch::
+  StringRef>{"Value1"} ) )
 with expansion:
   { Value1 } Equals: { Value1 }
 
@@ -18456,17 +18606,22 @@ EnumToString.tests.cpp:<line number>
 ...............................................................................
 
 EnumToString.tests.cpp:<line number>: PASSED:
-  CHECK_THAT( parseEnums( "ClassName::EnumName::Value1, ClassName::EnumName::Value2" ), Equals( std::vector<Catch::StringRef>{"Value1", "Value2"} ) )
+  CHECK_THAT( parseEnums( "ClassName::EnumName::Value1, ClassName::EnumName::
+  Value2" ), Equals( std::vector<Catch::StringRef>{"Value1", "Value2"} ) )
 with expansion:
   { Value1, Value2 } Equals: { Value1, Value2 }
 
 EnumToString.tests.cpp:<line number>: PASSED:
-  CHECK_THAT( parseEnums( "ClassName::EnumName::Value1, ClassName::EnumName::Value2, ClassName::EnumName::Value3" ), Equals( std::vector<Catch::StringRef>{"Value1", "Value2", "Value3"} ) )
+  CHECK_THAT( parseEnums( "ClassName::EnumName::Value1, ClassName::EnumName::
+  Value2, ClassName::EnumName::Value3" ), Equals( std::vector<Catch::StringRef>
+  {"Value1", "Value2", "Value3"} ) )
 with expansion:
   { Value1, Value2, Value3 } Equals: { Value1, Value2, Value3 }
 
 EnumToString.tests.cpp:<line number>: PASSED:
-  CHECK_THAT( parseEnums( "ClassName::EnumName::Value1,ClassName::EnumName::Value2 , ClassName::EnumName::Value3" ), Equals( std::vector<Catch::StringRef>{"Value1", "Value2", "Value3"} ) )
+  CHECK_THAT( parseEnums( "ClassName::EnumName::Value1,ClassName::EnumName::
+  Value2 , ClassName::EnumName::Value3" ), Equals( std::vector<Catch::
+  StringRef>{"Value1", "Value2", "Value3"} ) )
 with expansion:
   { Value1, Value2, Value3 } Equals: { Value1, Value2, Value3 }
 
@@ -18963,7 +19118,8 @@ Tag.tests.cpp:<line number>
 ...............................................................................
 
 Tag.tests.cpp:<line number>: PASSED:
-  REQUIRE_THAT( testcase.tags, VectorContains( Tag( "magic-tag" ) ) && VectorContains( Tag( "."_catch_sr ) ) )
+  REQUIRE_THAT( testcase.tags, VectorContains( Tag( "magic-tag" ) ) &&
+  VectorContains( Tag( "."_catch_sr ) ) )
 with expansion:
   { {?}, {?} } ( Contains: {?} and Contains: {?} )
 
@@ -18989,12 +19145,14 @@ with expansion:
   {  } Equals: {  }
 
 StringManip.tests.cpp:<line number>: PASSED:
-  CHECK_THAT( splitStringRef("abc", ','), Equals(std::vector<StringRef>{"abc"}) )
+  CHECK_THAT( splitStringRef("abc", ','), Equals(std::vector<StringRef>{"abc"})
+  )
 with expansion:
   { abc } Equals: { abc }
 
 StringManip.tests.cpp:<line number>: PASSED:
-  CHECK_THAT( splitStringRef("abc,def", ','), Equals(std::vector<StringRef>{"abc", "def"}) )
+  CHECK_THAT( splitStringRef("abc,def", ','), Equals(std::vector<StringRef>
+  {"abc", "def"}) )
 with expansion:
   { abc, def } Equals: { abc, def }
 
@@ -19073,7 +19231,8 @@ ToStringGeneral.tests.cpp:<line number>
 ...............................................................................
 
 ToStringGeneral.tests.cpp:<line number>: PASSED:
-  REQUIRE( Catch::Detail::stringify( map ) == "{ { \"abc\", 1 }, { \"def\", 2 }, { \"ghi\", 3 } }" )
+  REQUIRE( Catch::Detail::stringify( map ) == "{ { \"abc\", 1 }, { \"def\", 2 }
+  , { \"ghi\", 3 } }" )
 with expansion:
   "{ { "abc", 1 }, { "def", 2 }, { "ghi", 3 } }"
   ==
@@ -19175,14 +19334,16 @@ ToStringWhich.tests.cpp:<line number>
 ...............................................................................
 
 ToStringWhich.tests.cpp:<line number>: PASSED:
-  REQUIRE( ::Catch::Detail::stringify(streamable_range{}) == "op<<(streamable_range)" )
+  REQUIRE( ::Catch::Detail::stringify(streamable_range{}) == "op<<
+  (streamable_range)" )
 with expansion:
   "op<<(streamable_range)"
   ==
   "op<<(streamable_range)"
 
 ToStringWhich.tests.cpp:<line number>: PASSED:
-  REQUIRE( ::Catch::Detail::stringify(stringmaker_range{}) == "stringmaker(streamable_range)" )
+  REQUIRE( ::Catch::Detail::stringify(stringmaker_range{}) == "stringmaker
+  (streamable_range)" )
 with expansion:
   "stringmaker(streamable_range)"
   ==
@@ -19218,7 +19379,8 @@ ToStringWhich.tests.cpp:<line number>
 ...............................................................................
 
 ToStringWhich.tests.cpp:<line number>: PASSED:
-  REQUIRE( ::Catch::Detail::stringify( item ) == "StringMaker<has_maker_and_operator>" )
+  REQUIRE( ::Catch::Detail::stringify( item ) == "StringMaker
+  <has_maker_and_operator>" )
 with expansion:
   "StringMaker<has_maker_and_operator>"
   ==
@@ -19255,7 +19417,8 @@ ToStringWhich.tests.cpp:<line number>
 ...............................................................................
 
 ToStringWhich.tests.cpp:<line number>: PASSED:
-  REQUIRE( ::Catch::Detail::stringify( item ) == "operator<<( has_template_operator )" )
+  REQUIRE( ::Catch::Detail::stringify( item ) == "operator<<(
+  has_template_operator )" )
 with expansion:
   "operator<<( has_template_operator )"
   ==
@@ -19281,7 +19444,8 @@ ToStringWhich.tests.cpp:<line number>
 ...............................................................................
 
 ToStringWhich.tests.cpp:<line number>: PASSED:
-  REQUIRE( ::Catch::Detail::stringify( v ) == "{ StringMaker<has_maker_and_operator> }" )
+  REQUIRE( ::Catch::Detail::stringify( v ) == "{ StringMaker
+  <has_maker_and_operator> }" )
 with expansion:
   "{ StringMaker<has_maker_and_operator> }"
   ==
@@ -19294,7 +19458,8 @@ ToStringWhich.tests.cpp:<line number>
 ...............................................................................
 
 ToStringWhich.tests.cpp:<line number>: PASSED:
-  REQUIRE( ::Catch::Detail::stringify( v ) == "{ operator<<( has_operator ) }" )
+  REQUIRE( ::Catch::Detail::stringify( v ) == "{ operator<<( has_operator ) }"
+  )
 with expansion:
   "{ operator<<( has_operator ) }"
   ==
@@ -19364,7 +19529,8 @@ Generators.tests.cpp:<line number>
 ...............................................................................
 
 Generators.tests.cpp:<line number>: PASSED:
-  REQUIRE( strlen(std::get<0>(data)) == static_cast<size_t>(std::get<1>(data)) )
+  REQUIRE( strlen(std::get<0>(data)) == static_cast<size_t>(std::get<1>(data))
+  )
 with expansion:
   5 == 5
 
@@ -19375,7 +19541,8 @@ Generators.tests.cpp:<line number>
 ...............................................................................
 
 Generators.tests.cpp:<line number>: PASSED:
-  REQUIRE( strlen(std::get<0>(data)) == static_cast<size_t>(std::get<1>(data)) )
+  REQUIRE( strlen(std::get<0>(data)) == static_cast<size_t>(std::get<1>(data))
+  )
 with expansion:
   6 == 6
 
@@ -19386,7 +19553,8 @@ Generators.tests.cpp:<line number>
 ...............................................................................
 
 Generators.tests.cpp:<line number>: PASSED:
-  REQUIRE( strlen(std::get<0>(data)) == static_cast<size_t>(std::get<1>(data)) )
+  REQUIRE( strlen(std::get<0>(data)) == static_cast<size_t>(std::get<1>(data))
+  )
 with expansion:
   5 == 5
 
@@ -19397,7 +19565,8 @@ Generators.tests.cpp:<line number>
 ...............................................................................
 
 Generators.tests.cpp:<line number>: PASSED:
-  REQUIRE( strlen(std::get<0>(data)) == static_cast<size_t>(std::get<1>(data)) )
+  REQUIRE( strlen(std::get<0>(data)) == static_cast<size_t>(std::get<1>(data))
+  )
 with expansion:
   6 == 6
 
@@ -19701,7 +19870,8 @@ ToStringTuple.tests.cpp:<line number>
 ...............................................................................
 
 ToStringTuple.tests.cpp:<line number>: PASSED:
-  CHECK( "{ \"hello\", \"world\" }" == ::Catch::Detail::stringify(type{"hello","world"}) )
+  CHECK( "{ \"hello\", \"world\" }" == ::Catch::Detail::stringify(type{"hello",
+  "world"}) )
 with expansion:
   "{ "hello", "world" }"
   ==
@@ -19954,7 +20124,8 @@ with expansion:
   "{  }" == "{  }"
 
 ToStringVector.tests.cpp:<line number>: PASSED:
-  REQUIRE( ::Catch::Detail::stringify(v) == "{ { \"hello\" }, { \"world\" } }" )
+  REQUIRE( ::Catch::Detail::stringify(v) == "{ { \"hello\" }, { \"world\" } }"
+  )
 with expansion:
   "{ { "hello" }, { "world" } }"
   ==
@@ -20198,7 +20369,8 @@ InternalBenchmark.tests.cpp:<line number>
 ...............................................................................
 
 InternalBenchmark.tests.cpp:<line number>: PASSED:
-  REQUIRE( (iterations * rate) > Catch::Benchmark::Detail::warmup_time.count() )
+  REQUIRE( (iterations * rate) > Catch::Benchmark::Detail::warmup_time.count()
+  )
 with expansion:
   160000000 (0x<hex digits>) > 100
 

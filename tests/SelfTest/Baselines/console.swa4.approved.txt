@@ -1,4 +1,4 @@
-Filters: "*" ~[!nonportable] ~[!benchmark] ~[approvals]
+Filters: "*" ~[!nonportable] ~[!benchmark] ~[approvals] ~[console-width]
 Randomness seeded to: 1
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -202,7 +202,8 @@ with expansion:
   true
 
 TestSpec.tests.cpp:<line number>: PASSED:
-  REQUIRE_FALSE( spec.matches(*fakeTestCase("differs but has similar tag", "[a]")) )
+  REQUIRE_FALSE( spec.matches(*fakeTestCase("differs but has similar tag", "[a]
+  ")) )
 with expansion:
   !false
 

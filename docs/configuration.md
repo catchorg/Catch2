@@ -56,6 +56,11 @@ compilation either ON or OFF.
 Catch formats output intended for the console to fit within a fixed number of characters. This is especially important as indentation is used extensively and uncontrolled line wraps break this.
 By default a console width of 80 is assumed but this can be controlled by defining the above identifier to be a different value.
 
+The console reporter wraps free-form text (test case and section names,
+assertion expressions, their expansions, messages and the run banner) to
+fit within this width. Source locations (`file(line)`) are never broken
+across lines, so that IDEs and other tools can still parse them.
+
 ## stdout
 
     CATCH_CONFIG_NOSTDOUT
