@@ -463,8 +463,12 @@ namespace Catch {
             Detail::g_lastAssertionPassed = true;
         } else if (!result.succeeded()) {
             Detail::g_lastAssertionPassed = false;
-            if (result.isOk()) {}
-            else if( m_activeTestCase->getTestCaseInfo().okToFail() ) { // Read from a shared state established before the threads could start, this is fine
+            if ( result.isOk() ) {
+                // Suppressed failures (failed `CHECK_NOFAIL`, false
+                // `CHECKED_IF`/`CHECKED_ELSE`) still count as an
+                // assertion, see #2385
+                m_atomicAssertionCount.passed++;
+            } else if( m_activeTestCase->getTestCaseInfo().okToFail() ) { // Read from a shared state established before the threads could start, this is fine
                 m_atomicAssertionCount.failedButOk++;
             } else {
                 m_atomicAssertionCount.failed++;

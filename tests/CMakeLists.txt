@@ -293,6 +293,14 @@ set_tests_properties(List::Listeners::JsonOutput
 add_test(NAME NoAssertions COMMAND $<TARGET_FILE:SelfTest> -w NoAssertions "An empty test with no assertions")
 set_tests_properties(NoAssertions PROPERTIES PASS_REGULAR_EXPRESSION "No assertions in test case")
 
+# A failed CHECK_NOFAIL still counts as an assertion (#2385)
+add_test(NAME NoAssertions::FailedCheckNofailCounts COMMAND $<TARGET_FILE:SelfTest> -w NoAssertions "The NO_FAIL macro reports a failure but does not fail the test")
+set_tests_properties(NoAssertions::FailedCheckNofailCounts PROPERTIES FAIL_REGULAR_EXPRESSION "No assertions in test case")
+
+# False CHECKED_IF/CHECKED_ELSE conditions also count as (passed) assertions (#2385)
+add_test(NAME CheckedIf::SuppressedFailuresAreCounted COMMAND $<TARGET_FILE:SelfTest> "Testing checked-if")
+set_tests_properties(CheckedIf::SuppressedFailuresAreCounted PROPERTIES PASS_REGULAR_EXPRESSION "All tests passed \\(6 assertions in 1 test case\\)")
+
 # We cannot combine a regular expression on output with return code check
 # in one test, so we register two instead of making a checking script because
 # the runtime overhead is small enough.

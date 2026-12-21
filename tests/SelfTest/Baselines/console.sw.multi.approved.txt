@@ -14195,9 +14195,6 @@ Message.tests.cpp:<line number>
 Message.tests.cpp:<line number>: FAILED - but was ok:
   CHECK_NOFAIL( 1 == 2 )
 
-
-No assertions in test case 'The NO_FAIL macro reports a failure but does not fail the test'
-
 -------------------------------------------------------------------------------
 The default listing implementation write to provided stream
   Listing tags
@@ -20249,6 +20246,6 @@ Misc.tests.cpp:<line number>
 Misc.tests.cpp:<line number>: PASSED:
 
 ===============================================================================
-test cases:  456 |  336 passed |  96 failed | 6 skipped | 18 failed as expected
-assertions: 2433 | 2232 passed | 158 failed | 43 failed as expected
+test cases:  456 |  337 passed |  95 failed | 6 skipped | 18 failed as expected
+assertions: 2439 | 2239 passed | 157 failed | 43 failed as expected
 
