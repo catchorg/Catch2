@@ -312,7 +312,8 @@ namespace Catch {
                 ( "qualified path filter" )
             | Opt( setVerbosity, "quiet|normal|high" )
                 ["-v"]["--verbosity"]
-                ( "set output verbosity" )
+                ( "set output verbosity (built-in reporters only use it "
+                  "when listing tests, tags, reporters or listeners)" )
             | Opt( config.listTests )
                 ["--list-tests"]
                 ( "list all/matching test cases" )
