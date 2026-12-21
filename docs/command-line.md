@@ -632,6 +632,13 @@ Not all reporters support all verbosity levels, e.g. because the reporter's
 format cannot meaningfully change. In that case, the verbosity level is
 ignored.
 
+Note that the built-in reporters currently use the verbosity level only
+to decide how much detail to output when listing tests, tags, reporters
+or listeners (see [the table above](#listing-available-tests-tags-or-reporters)).
+It does not change the output of a normal test run. This means that
+_quiet_ means "less detail in listings", it does not suppress the normal
+output, and _high_ does not add more output to a test run.
+
 Verbosity defaults to _normal_.
 
 
