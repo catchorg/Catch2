@@ -68,6 +68,10 @@ namespace {
         throw CustomException("custom exception - not std");
     }
 
+    [[noreturn]] void throwsInt() {
+        throw 5;
+    }
+
 }
 
 TEST_CASE( "When checked exceptions are thrown they can be expected or unexpected", "[!throws]" ) {
@@ -181,6 +185,19 @@ TEST_CASE( "Exception messages can be tested for", "[!throws]" ) {
 TEST_CASE( "Mismatching exception messages failing the test", "[.][failing][!throws]" ) {
     REQUIRE_THROWS_WITH( thisThrows(), "expected exception" );
     REQUIRE_THROWS_WITH( thisThrows(), "should fail" );
+}
+
+TEST_CASE( "Exception messages of translated exceptions can be tested for", "[!throws]" ) {
+    REQUIRE_THROWS_WITH( throwCustom(), "custom exception - not std" );
+    REQUIRE_THROWS_WITH( throwCustom(), Catch::Matchers::ContainsSubstring( "custom" ) );
+}
+
+TEST_CASE( "#1818 - THROWS_WITH fails for exceptions without a message", "[.][failing][!throws]" ) {
+    // There is no translator for `int`, so the exception has no message.
+    // These must fail, even though the matcher would accept the
+    // "Unknown exception" placeholder text.
+    CHECK_THROWS_WITH( throwsInt(), "Unknown exception" );
+    CHECK_THROWS_WITH( throwsInt(), Catch::Matchers::ContainsSubstring( "Unknown" ) );
 }
 
 TEST_CASE( "#748 - captures with unexpected exceptions", "[.][failing][!throws][!shouldfail]" ) {
