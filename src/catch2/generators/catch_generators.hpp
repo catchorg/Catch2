@@ -219,6 +219,20 @@ namespace Generators {
                                                SourceLineInfo lineInfo,
                                                GeneratorBasePtr&& generator );
 
+    namespace Detail {
+        //! Marks that a generator expression is being evaluated.
+        //! Fails the current test if another `GENERATE` is evaluated
+        //! while the guard is alive, as nested generators are unsupported.
+        class GeneratorExpressionGuard {
+            bool m_previous;
+        public:
+            GeneratorExpressionGuard( SourceLineInfo const& lineInfo );
+            ~GeneratorExpressionGuard();
+            GeneratorExpressionGuard( GeneratorExpressionGuard const& ) = delete;
+            GeneratorExpressionGuard& operator=( GeneratorExpressionGuard const& ) = delete;
+        };
+    } // namespace Detail
+
     template<typename L>
     auto generate( StringRef generatorName, SourceLineInfo const& lineInfo, L const& generatorExpression ) -> typename decltype(generatorExpression())::type {
         using UnderlyingType = typename decltype(generatorExpression())::type;
@@ -227,6 +241,7 @@ namespace Generators {
         // Creation of tracker is delayed after generator creation, so
         // that constructing generator can fail without breaking everything.
         if (!tracker) {
+            Detail::GeneratorExpressionGuard guard( lineInfo );
             tracker = createGeneratorTracker(
                 generatorName,
                 lineInfo,
