@@ -5,6 +5,7 @@
 [operator << overload for std::ostream](#operator--overload-for-stdostream)<br>
 [Catch::StringMaker specialisation](#catchstringmaker-specialisation)<br>
 [Catch::is_range specialisation](#catchis_range-specialisation)<br>
+[Character types and (u)int8_t](#character-types-and-uint8_t)<br>
 [Exceptions](#exceptions)<br>
 [Enums](#enums)<br>
 [Floating point precision](#floating-point-precision)<br>
@@ -57,6 +58,39 @@ namespace Catch {
 }
 
 ```
+
+
+## Character types and (u)int8_t
+
+Catch stringifies `char`, `signed char` and `unsigned char` as quoted
+characters, e.g. `'a'`. The exceptions are `\r`, `\n`, `\t` and `\f`,
+which are printed as escape sequences (e.g. `'\n'`), and other control
+characters below `' '`, which are printed as their numeric value.
+
+Because `std::uint8_t` and `std::int8_t` are usually typedefs for
+`unsigned char` and `signed char`, Catch cannot tell them apart from
+character types, so they are stringified as characters too. This can be
+confusing when the value is used as a number:
+
+```cpp
+std::uint8_t var = 50;
+CHECK_THAT( var, WithinAbs( 5.5, 0.5 ) );
+// with expansion:
+//   '2' is within 0.5 of 5.5
+```
+
+If you want such values printed as numbers, promote them to `int` in
+the assertion, e.g. with unary `+` or `static_cast<int>`:
+
+```cpp
+CHECK_THAT( +var, WithinAbs( 5.5, 0.5 ) );
+// with expansion:
+//   50 is within 0.5 of 5.5
+```
+
+Note that you cannot change this by specializing
+`Catch::StringMaker<unsigned char>` (or `<signed char>`) yourself,
+because Catch already provides these specializations.
 
 
 ## Exceptions
