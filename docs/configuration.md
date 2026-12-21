@@ -300,6 +300,15 @@ Some parts of Catch2, e.g. `SECTION`s, can be hard for static analysis
 tools to reason about. Catch2 can change its internals to help static
 analysis tools reason about the tests.
 
+> `REQUIRE` support introduced in Catch2 X.Y.Z
+
+When enabled, `REQUIRE` and `REQUIRE_FALSE` (and their `CATCH_` prefixed
+variants) are changed so that analyzers can see that the test does not
+continue past a failed requirement. This avoids false positives from
+checks like clang-tidy's `bugprone-unchecked-optional-access` for code
+such as `REQUIRE( opt ); CHECK( *opt == 42 );`. Note that in this mode the
+asserted expression is evaluated twice.
+
 Catch2 automatically detects some static analysis tools (initial
 implementation checks for clang-tidy and Coverity), but you can override
 its detection (in either direction) via
