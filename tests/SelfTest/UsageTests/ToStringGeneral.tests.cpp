@@ -9,8 +9,18 @@
 #define CATCH_CONFIG_ENABLE_PAIR_STRINGMAKER
 #include <catch2/catch_test_macros.hpp>
 
+#include <catch2/matchers/catch_matchers_contains.hpp>
+#include <catch2/matchers/catch_matchers_range_equals.hpp>
+
 #include <map>
 #include <set>
+#include <vector>
+
+#if defined( CATCH_CPP20_OR_GREATER ) && defined( __has_include )
+#    if __has_include( <ranges>)
+#        include <ranges>
+#    endif
+#endif
 
 TEST_CASE( "Character pretty printing" ){
     SECTION("Specifically escaped"){
@@ -198,3 +208,48 @@ TEST_CASE("Exception as a value (e.g. in REQUIRE_THROWS_MATCHES) can be stringif
     REQUIRE(::Catch::Detail::stringify(OperatorException{}) == "OperatorException");
     REQUIRE(::Catch::Detail::stringify(StringMakerException{}) == "StringMakerException");
 }
+
+namespace {
+    // A range that can only be iterated through a non-const reference,
+    // like `std::ranges::filter_view` and some other views.
+    class NonConstIterableRange {
+        std::vector<int> m_data;
+
+    public:
+        NonConstIterableRange( std::vector<int> data ):
+            m_data( CATCH_MOVE( data ) ) {}
+        std::vector<int>::iterator begin() { return m_data.begin(); }
+        std::vector<int>::iterator end() { return m_data.end(); }
+    };
+} // namespace
+
+// The tests are tagged [approvals], because they are not part of the
+// approval baselines.
+TEST_CASE( "Ranges that are not const-iterable can be stringified",
+           "[toString][approvals][regression]" ) {
+    NonConstIterableRange empty_range( {} );
+    NonConstIterableRange range( { 1, 2, 3 } );
+    REQUIRE( ::Catch::is_range<NonConstIterableRange>::value );
+    REQUIRE( ::Catch::Detail::stringify( empty_range ) == "{  }" );
+    REQUIRE( ::Catch::Detail::stringify( range ) == "{ 1, 2, 3 }" );
+}
+
+#if defined( __cpp_lib_ranges )
+// Reproducer for #2646
+TEST_CASE( "std::ranges::filter_view can be stringified",
+           "[toString][approvals][regression]" ) {
+    std::vector<int> data{ 1, 2, 3, 4 };
+    auto is_even = []( int i ) { return i % 2 == 0; };
+    auto none = []( int ) { return false; };
+
+    auto evens = data | std::views::filter( is_even );
+    auto nothing = data | std::views::filter( none );
+
+    REQUIRE( ::Catch::is_range<decltype( evens )>::value );
+    REQUIRE( ::Catch::Detail::stringify( evens ) == "{ 2, 4 }" );
+    REQUIRE( ::Catch::Detail::stringify( nothing ) == "{  }" );
+
+    CHECK_THAT( evens, Catch::Matchers::RangeEquals( std::vector<int>{ 2, 4 } ) );
+    CHECK_THAT( evens, Catch::Matchers::Contains( 4 ) );
+}
+#endif
