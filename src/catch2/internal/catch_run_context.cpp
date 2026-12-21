@@ -364,8 +364,11 @@ namespace Catch {
 
         auto const& testInfo = testCase.getTestCaseInfo();
         m_reporter->testCaseStarting(testInfo);
-        testCase.prepareTestCase();
+        // Persistent fixtures are constructed in `prepareTestCase`, and
+        // their constructors may use assertions, so the test case must be
+        // marked as active first.
         m_activeTestCase = &testCase;
+        testCase.prepareTestCase();
 
 
         ITracker& rootTracker = m_trackerContext.startRun();
@@ -494,6 +497,14 @@ namespace Catch {
     }
 
     void RunContext::notifyAssertionStarted( AssertionInfo const& info ) {
+        if ( !m_activeTestCase ) {
+            CATCH_ERROR( "Assertion macro '"
+                         << info.macroName << "' at " << info.lineInfo
+                         << " was used while no test case is running.\n"
+                            "Assertions can only be used inside a test case "
+                            "(or code called from one), not e.g. from event "
+                            "listeners' testRunStarting/testRunEnded." );
+        }
         if (m_reportAssertionStarting) {
             Detail::LockGuard lock( m_assertionMutex );
             auto _ = scopedDeactivate( *m_outputRedirect );

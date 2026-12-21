@@ -13,6 +13,11 @@ Most test frameworks have a large collection of assertion macros to capture all 
 
 Catch is different. Because it decomposes natural C-style conditional expressions most of these forms are reduced to one or two that you will use all the time. That said there is a rich set of auxiliary macros as well. We'll describe all of these here.
 
+Assertion macros can only be used while a test case is running, that is,
+inside a `TEST_CASE` or in code called from one. Using them elsewhere,
+e.g. from an event listener's `testRunStarting` or `testRunEnded`,
+is reported as an error.
+
 Most of these macros come in two forms:
 
 ## Natural Expressions

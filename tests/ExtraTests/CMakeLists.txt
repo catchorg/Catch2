@@ -495,6 +495,43 @@ set_tests_properties(Reporters::ThrowInConstructor
     PASS_REGULAR_EXPRESSION "Error when creating reporter: Exception in constructor"
 )
 
+add_executable(AssertionOutsideOfTestCase ${TESTS_DIR}/X39-AssertionOutsideOfTestCase.cpp)
+target_link_libraries(AssertionOutsideOfTestCase PRIVATE Catch2::Catch2WithMain)
+add_executable(FailingAssertionOutsideOfTestCase ${TESTS_DIR}/X39-AssertionOutsideOfTestCase.cpp)
+target_link_libraries(FailingAssertionOutsideOfTestCase PRIVATE Catch2::Catch2WithMain)
+target_compile_definitions(FailingAssertionOutsideOfTestCase PRIVATE CATCH_X39_FAILING_ASSERTION)
+
+add_test(
+  NAME Misuse::AssertionOutsideOfTestCase::JUnit
+  COMMAND $<TARGET_FILE:AssertionOutsideOfTestCase> --reporter JUnit
+)
+add_test(
+  NAME Misuse::AssertionOutsideOfTestCase::ConsoleSuccess
+  COMMAND $<TARGET_FILE:AssertionOutsideOfTestCase> -s
+)
+add_test(
+  NAME Misuse::AssertionOutsideOfTestCase::Console
+  COMMAND $<TARGET_FILE:AssertionOutsideOfTestCase>
+)
+add_test(
+  NAME Misuse::FailingAssertionOutsideOfTestCase::Console
+  COMMAND $<TARGET_FILE:FailingAssertionOutsideOfTestCase>
+)
+add_test(
+  NAME Misuse::FailingAssertionOutsideOfTestCase::JUnit
+  COMMAND $<TARGET_FILE:FailingAssertionOutsideOfTestCase> --reporter JUnit
+)
+set_tests_properties(
+    Misuse::AssertionOutsideOfTestCase::JUnit
+    Misuse::AssertionOutsideOfTestCase::ConsoleSuccess
+    Misuse::AssertionOutsideOfTestCase::Console
+    Misuse::FailingAssertionOutsideOfTestCase::Console
+    Misuse::FailingAssertionOutsideOfTestCase::JUnit
+  PROPERTIES
+    PASS_REGULAR_EXPRESSION "was used while no test case is running"
+    LABELS "uses-signals"
+)
+
 foreach(reporterName   "Automake"
                        "compact"
                        "console"
