@@ -58,6 +58,11 @@ are able to create a DBConnection using the same method
 (DRY principle) and that any ID's created are unique such that the 
 order that tests are executed does not matter. 
 
+If an exception escapes the test case body, Catch2 translates it into
+a message (via `what()` or a [registered translator](tostring.md#exceptions))
+and reports it _before_ the fixture is destroyed, so the exception can
+safely refer to the fixture's state.
+
 ### 2. `METHOD_AS_TEST_CASE`
 
 `METHOD_AS_TEST_CASE` lets you register a member function of a class 

@@ -8,6 +8,7 @@
 #ifndef CATCH_TEST_REGISTRY_HPP_INCLUDED
 #define CATCH_TEST_REGISTRY_HPP_INCLUDED
 
+#include <catch2/internal/catch_compiler_capabilities.hpp>
 #include <catch2/internal/catch_config_static_analysis_support.hpp>
 #include <catch2/internal/catch_source_line_info.hpp>
 #include <catch2/internal/catch_noncopyable.hpp>
@@ -28,6 +29,20 @@
 
 namespace Catch {
 
+namespace Detail {
+    /**
+     * Reports the in-flight exception escaping a fixture-based test case
+     * body, and then rethrows it.
+     *
+     * This lets us translate the exception into a message while the
+     * fixture is still alive, as the exception can refer to its state.
+     * Test failure/skip exceptions are rethrown untouched.
+     *
+     * Must be called from within a catch block.
+     */
+    [[noreturn]] void handleExceptionEscapingFixtureTest();
+} // namespace Detail
+
 template<typename C>
 class TestInvokerAsMethod final : public ITestInvoker {
     void (C::*m_testAsMethod)();
@@ -37,7 +52,11 @@ public:
 
     void invoke() const override {
         C obj;
-        (obj.*m_testAsMethod)();
+        CATCH_TRY {
+            (obj.*m_testAsMethod)();
+        } CATCH_CATCH_ALL {
+            Detail::handleExceptionEscapingFixtureTest();
+        }
     }
 };
 

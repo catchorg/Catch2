@@ -67,6 +67,7 @@ namespace Catch {
                     AssertionReaction& reaction ) override;
         void handleIncomplete
                 (   AssertionInfo const& info ) override;
+        void handleUnexpectedTestBodyException() override;
         void handleNonExpr
                 (   AssertionInfo const &info,
                     ResultWas::OfType resultType,

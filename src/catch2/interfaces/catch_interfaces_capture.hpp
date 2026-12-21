@@ -81,6 +81,14 @@ namespace Catch {
                     AssertionReaction& reaction ) = 0;
         virtual void handleIncomplete
                 (   AssertionInfo const& info ) = 0;
+        /**
+         * Reports the currently in-flight exception as an unexpected
+         * exception escaping the test case body, unless it was already
+         * reported.
+         *
+         * Must be called from within a catch block.
+         */
+        virtual void handleUnexpectedTestBodyException() = 0;
         virtual void handleNonExpr
                 (   AssertionInfo const &info,
                     ResultWas::OfType resultType,
