@@ -7,6 +7,7 @@
 [BDD-style test cases](#bdd-style-test-cases)<br>
 [Type parametrised test cases](#type-parametrised-test-cases)<br>
 [Signature based parametrised test cases](#signature-based-parametrised-test-cases)<br>
+[BDD-style type parametrised test cases](#bdd-style-type-parametrised-test-cases)<br>
 
 While Catch fully supports the traditional, xUnit, style of class-based fixtures containing test case methods this is not the preferred style.
 
@@ -339,6 +340,45 @@ struct Bar {
 TEMPLATE_PRODUCT_TEST_CASE_SIG("A Template product test case with array signature", "[template][product][nttp]", ((typename T, size_t S), T, S), (std::array, Bar), ((int, 9), (float, 42))) {
     TestType x;
     REQUIRE(x.size() > 0);
+}
+```
+
+
+## BDD-style type parametrised test cases
+
+> [Introduced](https://github.com/catchorg/Catch2/issues/1990) in Catch2 X.Y.Z.
+
+All of the [type parametrised](#type-parametrised-test-cases) and
+[signature based](#signature-based-parametrised-test-cases) test case
+macros have a [BDD-style](#bdd-style-test-cases) counterpart, also defined
+in `catch2/catch_template_test_macros.hpp`:
+
+* **TEMPLATE_SCENARIO(** ... **)**
+* **TEMPLATE_SCENARIO_SIG(** ... **)**
+* **TEMPLATE_SCENARIO_METHOD(** _className_, ... **)**
+* **TEMPLATE_SCENARIO_METHOD_SIG(** _className_, ... **)**
+* **TEMPLATE_PRODUCT_SCENARIO(** ... **)**
+* **TEMPLATE_PRODUCT_SCENARIO_SIG(** ... **)**
+* **TEMPLATE_PRODUCT_SCENARIO_METHOD(** _className_, ... **)**
+* **TEMPLATE_PRODUCT_SCENARIO_METHOD_SIG(** _className_, ... **)**
+* **TEMPLATE_LIST_SCENARIO(** ... **)**
+* **TEMPLATE_LIST_SCENARIO_METHOD(** _className_, ... **)**
+
+They take the same arguments and behave the same as the matching
+`TEMPLATE_*_TEST_CASE*` macro, except that the test name is prefixed
+with "Scenario: ", just like `SCENARIO` does for `TEST_CASE`.
+
+```cpp
+TEMPLATE_SCENARIO("vectors can be sized and resized", "[vector][template]", int, std::string) {
+    GIVEN("An empty vector") {
+        std::vector<TestType> v;
+        WHEN("an element is added") {
+            v.push_back(TestType());
+            THEN("the size grows") {
+                REQUIRE(v.size() == 1);
+            }
+        }
+    }
 }
 ```
 

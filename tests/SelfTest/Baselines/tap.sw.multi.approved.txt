@@ -2828,6 +2828,34 @@ ok {test-number} - after > before for: 1 > 0
 ok {test-number} - itDoesThis() for: true
 # Scenario: Do that thing with the thing
 ok {test-number} - itDoesThat() for: true
+# Scenario: Template BDD scenario - float
+ok {test-number} - v.empty() for: true
+# Scenario: Template BDD scenario - float
+ok {test-number} - v.size() == 1u for: 1 == 1
+# Scenario: Template BDD scenario - int
+ok {test-number} - v.empty() for: true
+# Scenario: Template BDD scenario - int
+ok {test-number} - v.size() == 1u for: 1 == 1
+# Scenario: Template BDD scenario with fixture - char
+ok {test-number} - this->m_a == TestType() for: 0 == 0
+# Scenario: Template BDD scenario with fixture - int
+ok {test-number} - this->m_a == TestType() for: 0 == 0
+# Scenario: Template BDD scenario with fixture and signature - float, 3
+ok {test-number} - this->size() == V for: 3 == 3
+# Scenario: Template BDD scenario with fixture and signature - int, 1
+ok {test-number} - this->size() == V for: 1 == 1
+# Scenario: Template BDD scenario with signature - float, 2
+ok {test-number} - V > 0 for: 2 > 0
+# Scenario: Template BDD scenario with signature - int, 1
+ok {test-number} - V > 0 for: 1 > 0
+# Scenario: Template list BDD scenario - TemplateListScenarioTypes - 0
+ok {test-number} - sizeof( TestType ) > 0u for: 4 > 0
+# Scenario: Template list BDD scenario - TemplateListScenarioTypes - 1
+ok {test-number} - sizeof( TestType ) > 0u for: 1 > 0
+# Scenario: Template product BDD scenario - std::vector<float>
+ok {test-number} - container.size() == 1u for: 1 == 1
+# Scenario: Template product BDD scenario - std::vector<int>
+ok {test-number} - container.size() == 1u for: 1 == 1
 # Scenario: This is a really long scenario name to see how the list command deals with wrapping
 ok {test-number} - with 1 message: 'boo!'
 # Scenario: Vector resizing affects size and capacity
@@ -4874,5 +4902,5 @@ ok {test-number} - q3 == 23. for: 23.0 == 23.0
 ok {test-number} -
 # xmlentitycheck
 ok {test-number} -
-1..2445
+1..2459
 

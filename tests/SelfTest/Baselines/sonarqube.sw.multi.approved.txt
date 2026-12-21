@@ -502,6 +502,46 @@ at AssertionHandler.tests.cpp:<line number>
     <testCase name="Scenario: Do that thing with the thing/Given: This stuff exists/And given: And some assumption/When: I do this" duration="{duration}"/>
     <testCase name="Scenario: Do that thing with the thing/Given: This stuff exists/And given: And some assumption/When: I do this/Then: it should do this" duration="{duration}"/>
     <testCase name="Scenario: Do that thing with the thing/Given: This stuff exists/And given: And some assumption/When: I do this/Then: it should do this/And: do that" duration="{duration}"/>
+    <testCase name="Scenario: Template BDD scenario - float" duration="{duration}"/>
+    <testCase name="Scenario: Template BDD scenario - float/Given: An empty vector" duration="{duration}"/>
+    <testCase name="Scenario: Template BDD scenario - float/Given: An empty vector/When: an element is added" duration="{duration}"/>
+    <testCase name="Scenario: Template BDD scenario - float/Given: An empty vector/When: an element is added/Then: the size increases" duration="{duration}"/>
+    <testCase name="Scenario: Template BDD scenario - int" duration="{duration}"/>
+    <testCase name="Scenario: Template BDD scenario - int/Given: An empty vector" duration="{duration}"/>
+    <testCase name="Scenario: Template BDD scenario - int/Given: An empty vector/When: an element is added" duration="{duration}"/>
+    <testCase name="Scenario: Template BDD scenario - int/Given: An empty vector/When: an element is added/Then: the size increases" duration="{duration}"/>
+    <testCase name="Scenario: Template BDD scenario with fixture - char" duration="{duration}"/>
+    <testCase name="Scenario: Template BDD scenario with fixture - char/Given: A default constructed fixture" duration="{duration}"/>
+    <testCase name="Scenario: Template BDD scenario with fixture - char/Given: A default constructed fixture/Then: its member is value-initialized" duration="{duration}"/>
+    <testCase name="Scenario: Template BDD scenario with fixture - int" duration="{duration}"/>
+    <testCase name="Scenario: Template BDD scenario with fixture - int/Given: A default constructed fixture" duration="{duration}"/>
+    <testCase name="Scenario: Template BDD scenario with fixture - int/Given: A default constructed fixture/Then: its member is value-initialized" duration="{duration}"/>
+    <testCase name="Scenario: Template BDD scenario with fixture and signature - float, 3" duration="{duration}"/>
+    <testCase name="Scenario: Template BDD scenario with fixture and signature - float, 3/Given: A fixture with a value parameter" duration="{duration}"/>
+    <testCase name="Scenario: Template BDD scenario with fixture and signature - float, 3/Given: A fixture with a value parameter/Then: the value parameter is accessible" duration="{duration}"/>
+    <testCase name="Scenario: Template BDD scenario with fixture and signature - int, 1" duration="{duration}"/>
+    <testCase name="Scenario: Template BDD scenario with fixture and signature - int, 1/Given: A fixture with a value parameter" duration="{duration}"/>
+    <testCase name="Scenario: Template BDD scenario with fixture and signature - int, 1/Given: A fixture with a value parameter/Then: the value parameter is accessible" duration="{duration}"/>
+    <testCase name="Scenario: Template BDD scenario with signature - float, 2" duration="{duration}"/>
+    <testCase name="Scenario: Template BDD scenario with signature - float, 2/Given: A value parameter" duration="{duration}"/>
+    <testCase name="Scenario: Template BDD scenario with signature - float, 2/Given: A value parameter/Then: it is positive" duration="{duration}"/>
+    <testCase name="Scenario: Template BDD scenario with signature - int, 1" duration="{duration}"/>
+    <testCase name="Scenario: Template BDD scenario with signature - int, 1/Given: A value parameter" duration="{duration}"/>
+    <testCase name="Scenario: Template BDD scenario with signature - int, 1/Given: A value parameter/Then: it is positive" duration="{duration}"/>
+    <testCase name="Scenario: Template list BDD scenario - TemplateListScenarioTypes - 0" duration="{duration}"/>
+    <testCase name="Scenario: Template list BDD scenario - TemplateListScenarioTypes - 0/Given: A type from the list" duration="{duration}"/>
+    <testCase name="Scenario: Template list BDD scenario - TemplateListScenarioTypes - 0/Given: A type from the list/Then: it is at least a byte" duration="{duration}"/>
+    <testCase name="Scenario: Template list BDD scenario - TemplateListScenarioTypes - 1" duration="{duration}"/>
+    <testCase name="Scenario: Template list BDD scenario - TemplateListScenarioTypes - 1/Given: A type from the list" duration="{duration}"/>
+    <testCase name="Scenario: Template list BDD scenario - TemplateListScenarioTypes - 1/Given: A type from the list/Then: it is at least a byte" duration="{duration}"/>
+    <testCase name="Scenario: Template product BDD scenario - std::vector&lt;float>" duration="{duration}"/>
+    <testCase name="Scenario: Template product BDD scenario - std::vector&lt;float>/Given: An empty container" duration="{duration}"/>
+    <testCase name="Scenario: Template product BDD scenario - std::vector&lt;float>/Given: An empty container/When: an element is added" duration="{duration}"/>
+    <testCase name="Scenario: Template product BDD scenario - std::vector&lt;float>/Given: An empty container/When: an element is added/Then: the size increases" duration="{duration}"/>
+    <testCase name="Scenario: Template product BDD scenario - std::vector&lt;int>" duration="{duration}"/>
+    <testCase name="Scenario: Template product BDD scenario - std::vector&lt;int>/Given: An empty container" duration="{duration}"/>
+    <testCase name="Scenario: Template product BDD scenario - std::vector&lt;int>/Given: An empty container/When: an element is added" duration="{duration}"/>
+    <testCase name="Scenario: Template product BDD scenario - std::vector&lt;int>/Given: An empty container/When: an element is added/Then: the size increases" duration="{duration}"/>
     <testCase name="Scenario: This is a really long scenario name to see how the list command deals with wrapping" duration="{duration}"/>
     <testCase name="Scenario: This is a really long scenario name to see how the list command deals with wrapping/Given: A section name that is so long that it cannot fit in a single console width" duration="{duration}"/>
     <testCase name="Scenario: This is a really long scenario name to see how the list command deals with wrapping/Given: A section name that is so long that it cannot fit in a single console width/When: The test headers are printed as part of the normal running of the scenario" duration="{duration}"/>

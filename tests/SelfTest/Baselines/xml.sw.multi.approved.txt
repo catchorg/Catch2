@@ -13850,6 +13850,238 @@ All available test cases:
     </Section>
     <OverallResult success="true" skips="0"/>
   </TestCase>
+  <TestCase name="Scenario: Template BDD scenario - float" tags="[bdd][template]" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+    <Section name="Given: An empty vector" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+      <Expression success="true" type="REQUIRE" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+        <Original>
+          v.empty()
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+      </Expression>
+      <Section name="When: an element is added" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+        <Section name="Then: the size increases" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+          <Expression success="true" type="REQUIRE" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+            <Original>
+              v.size() == 1u
+            </Original>
+            <Expanded>
+              1 == 1
+            </Expanded>
+          </Expression>
+          <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+        </Section>
+        <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+      </Section>
+      <OverallResults successes="2" failures="0" expectedFailures="0" skipped="false"/>
+    </Section>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="Scenario: Template BDD scenario - int" tags="[bdd][template]" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+    <Section name="Given: An empty vector" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+      <Expression success="true" type="REQUIRE" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+        <Original>
+          v.empty()
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+      </Expression>
+      <Section name="When: an element is added" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+        <Section name="Then: the size increases" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+          <Expression success="true" type="REQUIRE" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+            <Original>
+              v.size() == 1u
+            </Original>
+            <Expanded>
+              1 == 1
+            </Expanded>
+          </Expression>
+          <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+        </Section>
+        <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+      </Section>
+      <OverallResults successes="2" failures="0" expectedFailures="0" skipped="false"/>
+    </Section>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="Scenario: Template BDD scenario with fixture - char" tags="[bdd][fixtures][template]" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+    <Section name="Given: A default constructed fixture" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+      <Section name="Then: its member is value-initialized" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+        <Expression success="true" type="REQUIRE" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+          <Original>
+            this->m_a == TestType()
+          </Original>
+          <Expanded>
+            0 == 0
+          </Expanded>
+        </Expression>
+        <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+      </Section>
+      <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+    </Section>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="Scenario: Template BDD scenario with fixture - int" tags="[bdd][fixtures][template]" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+    <Section name="Given: A default constructed fixture" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+      <Section name="Then: its member is value-initialized" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+        <Expression success="true" type="REQUIRE" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+          <Original>
+            this->m_a == TestType()
+          </Original>
+          <Expanded>
+            0 == 0
+          </Expanded>
+        </Expression>
+        <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+      </Section>
+      <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+    </Section>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="Scenario: Template BDD scenario with fixture and signature - float, 3" tags="[bdd][fixtures][template]" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+    <Section name="Given: A fixture with a value parameter" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+      <Section name="Then: the value parameter is accessible" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+        <Expression success="true" type="REQUIRE" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+          <Original>
+            this->size() == V
+          </Original>
+          <Expanded>
+            3 == 3
+          </Expanded>
+        </Expression>
+        <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+      </Section>
+      <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+    </Section>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="Scenario: Template BDD scenario with fixture and signature - int, 1" tags="[bdd][fixtures][template]" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+    <Section name="Given: A fixture with a value parameter" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+      <Section name="Then: the value parameter is accessible" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+        <Expression success="true" type="REQUIRE" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+          <Original>
+            this->size() == V
+          </Original>
+          <Expanded>
+            1 == 1
+          </Expanded>
+        </Expression>
+        <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+      </Section>
+      <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+    </Section>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="Scenario: Template BDD scenario with signature - float, 2" tags="[bdd][template]" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+    <Section name="Given: A value parameter" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+      <Section name="Then: it is positive" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+        <Expression success="true" type="REQUIRE" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+          <Original>
+            V > 0
+          </Original>
+          <Expanded>
+            2 > 0
+          </Expanded>
+        </Expression>
+        <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+      </Section>
+      <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+    </Section>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="Scenario: Template BDD scenario with signature - int, 1" tags="[bdd][template]" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+    <Section name="Given: A value parameter" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+      <Section name="Then: it is positive" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+        <Expression success="true" type="REQUIRE" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+          <Original>
+            V > 0
+          </Original>
+          <Expanded>
+            1 > 0
+          </Expanded>
+        </Expression>
+        <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+      </Section>
+      <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+    </Section>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="Scenario: Template list BDD scenario - TemplateListScenarioTypes - 0" tags="[bdd][list][template]" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+    <Section name="Given: A type from the list" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+      <Section name="Then: it is at least a byte" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+        <Expression success="true" type="REQUIRE" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+          <Original>
+            sizeof( TestType ) > 0u
+          </Original>
+          <Expanded>
+            4 > 0
+          </Expanded>
+        </Expression>
+        <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+      </Section>
+      <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+    </Section>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="Scenario: Template list BDD scenario - TemplateListScenarioTypes - 1" tags="[bdd][list][template]" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+    <Section name="Given: A type from the list" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+      <Section name="Then: it is at least a byte" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+        <Expression success="true" type="REQUIRE" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+          <Original>
+            sizeof( TestType ) > 0u
+          </Original>
+          <Expanded>
+            1 > 0
+          </Expanded>
+        </Expression>
+        <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+      </Section>
+      <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+    </Section>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="Scenario: Template product BDD scenario - std::vector&lt;float>" tags="[bdd][product][template]" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+    <Section name="Given: An empty container" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+      <Section name="When: an element is added" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+        <Section name="Then: the size increases" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+          <Expression success="true" type="REQUIRE" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+            <Original>
+              container.size() == 1u
+            </Original>
+            <Expanded>
+              1 == 1
+            </Expanded>
+          </Expression>
+          <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+        </Section>
+        <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+      </Section>
+      <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+    </Section>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="Scenario: Template product BDD scenario - std::vector&lt;int>" tags="[bdd][product][template]" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+    <Section name="Given: An empty container" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+      <Section name="When: an element is added" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+        <Section name="Then: the size increases" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+          <Expression success="true" type="REQUIRE" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
+            <Original>
+              container.size() == 1u
+            </Original>
+            <Expanded>
+              1 == 1
+            </Expanded>
+          </Expression>
+          <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+        </Section>
+        <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+      </Section>
+      <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+    </Section>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
   <TestCase name="Scenario: This is a really long scenario name to see how the list command deals with wrapping" tags="[anotherReallyLongTagNameButThisOneHasNoObviousWrapPointsSoShouldSplitWithinAWordUsingADashCharacter][long][lots][one very long tag name that should cause line wrapping writing out using the list command][tags][verbose][very long tags]" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
     <Section name="Given: A section name that is so long that it cannot fit in a single console width" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
       <Section name="When: The test headers are printed as part of the normal running of the scenario" filename="tests/<exe-name>/UsageTests/BDD.tests.cpp" >
@@ -23495,6 +23727,6 @@ Approx( -1.95996398454005449 )
     </Section>
     <OverallResult success="true" skips="0"/>
   </TestCase>
-  <OverallResults successes="2232" failures="158" expectedFailures="43" skips="12"/>
-  <OverallResultsCases successes="336" failures="96" expectedFailures="18" skips="6"/>
+  <OverallResults successes="2246" failures="158" expectedFailures="43" skips="12"/>
+  <OverallResultsCases successes="348" failures="96" expectedFailures="18" skips="6"/>
 </Catch2TestRun>
