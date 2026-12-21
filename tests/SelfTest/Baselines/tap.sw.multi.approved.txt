@@ -2194,6 +2194,18 @@ ok {test-number} - values > -6 for: 97 > -6
 ok {test-number} - values > -6 for: 98 > -6
 # Nested generators and captured variables
 ok {test-number} - values > -6 for: 99 > -6
+# Nested sections inside a loop are entered at most once per run
+ok {test-number} -
+# Nested sections inside a loop are entered at most once per run
+ok {test-number} - outerEntries == 1 for: 1 == 1
+# Nested sections inside a loop are entered at most once per run
+ok {test-number} - leaves == 1 for: 1 == 1
+# Nested sections inside a loop are entered at most once per run
+ok {test-number} -
+# Nested sections inside a loop are entered at most once per run
+ok {test-number} - outerEntries == 1 for: 1 == 1
+# Nested sections inside a loop are entered at most once per run
+ok {test-number} - leaves == 1 for: 1 == 1
 # Nice descriptive name
 warning {test-number} - 'This one ran'
 # Non-std exceptions can be translated
@@ -2828,6 +2840,14 @@ ok {test-number} - after > before for: 1 > 0
 ok {test-number} - itDoesThis() for: true
 # Scenario: Do that thing with the thing
 ok {test-number} - itDoesThat() for: true
+# Scenario: Nested THEN/AND_THEN inside a loop
+ok {test-number} - true
+# Scenario: Nested THEN/AND_THEN inside a loop
+ok {test-number} - whenEntries == 1 for: 1 == 1
+# Scenario: Nested THEN/AND_THEN inside a loop
+ok {test-number} - true
+# Scenario: Nested THEN/AND_THEN inside a loop
+ok {test-number} - whenEntries == 1 for: 1 == 1
 # Scenario: This is a really long scenario name to see how the list command deals with wrapping
 ok {test-number} - with 1 message: 'boo!'
 # Scenario: Vector resizing affects size and capacity
@@ -4874,5 +4894,5 @@ ok {test-number} - q3 == 23. for: 23.0 == 23.0
 ok {test-number} -
 # xmlentitycheck
 ok {test-number} -
-1..2445
+1..2455
 

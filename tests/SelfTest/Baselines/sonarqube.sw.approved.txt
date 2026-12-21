@@ -503,6 +503,10 @@ at AssertionHandler.tests.cpp:<line number>
     <testCase name="Scenario: Do that thing with the thing/Given: This stuff exists/And given: And some assumption/When: I do this" duration="{duration}"/>
     <testCase name="Scenario: Do that thing with the thing/Given: This stuff exists/And given: And some assumption/When: I do this/Then: it should do this" duration="{duration}"/>
     <testCase name="Scenario: Do that thing with the thing/Given: This stuff exists/And given: And some assumption/When: I do this/Then: it should do this/And: do that" duration="{duration}"/>
+    <testCase name="Scenario: Nested THEN/AND_THEN inside a loop" duration="{duration}"/>
+    <testCase name="Scenario: Nested THEN/AND_THEN inside a loop/When: Foo" duration="{duration}"/>
+    <testCase name="Scenario: Nested THEN/AND_THEN inside a loop/When: Foo/Then: Bar" duration="{duration}"/>
+    <testCase name="Scenario: Nested THEN/AND_THEN inside a loop/When: Foo/And: Baz" duration="{duration}"/>
     <testCase name="Scenario: This is a really long scenario name to see how the list command deals with wrapping" duration="{duration}"/>
     <testCase name="Scenario: This is a really long scenario name to see how the list command deals with wrapping/Given: A section name that is so long that it cannot fit in a single console width" duration="{duration}"/>
     <testCase name="Scenario: This is a really long scenario name to see how the list command deals with wrapping/Given: A section name that is so long that it cannot fit in a single console width/When: The test headers are printed as part of the normal running of the scenario" duration="{duration}"/>
@@ -2012,6 +2016,10 @@ at Misc.tests.cpp:<line number>
     <testCase name="Comparing (and stringifying) volatile pointers works" duration="{duration}"/>
     <testCase name="Factorials are computed" duration="{duration}"/>
     <testCase name="ManuallyRegistered" duration="{duration}"/>
+    <testCase name="Nested sections inside a loop are entered at most once per run" duration="{duration}"/>
+    <testCase name="Nested sections inside a loop are entered at most once per run/outer" duration="{duration}"/>
+    <testCase name="Nested sections inside a loop are entered at most once per run/outer/inner 1" duration="{duration}"/>
+    <testCase name="Nested sections inside a loop are entered at most once per run/outer/inner 2" duration="{duration}"/>
     <testCase name="Nice descriptive name" duration="{duration}"/>
     <testCase name="Product with differing arities - std::tuple&lt;int, double, float>" duration="{duration}"/>
     <testCase name="Product with differing arities - std::tuple&lt;int, double>" duration="{duration}"/>

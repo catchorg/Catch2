@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuites>
-  <testsuite name="<exe-name>" errors="17" failures="141" skipped="12" tests="2445" hostname="tbd" time="{duration}" timestamp="{iso8601-timestamp}">
+  <testsuite name="<exe-name>" errors="17" failures="141" skipped="12" tests="2455" hostname="tbd" time="{duration}" timestamp="{iso8601-timestamp}">
     <properties>
       <property name="random-seed" value="1"/>
       <property name="filters" value="&quot;*&quot; ~[!nonportable] ~[!benchmark] ~[approvals]"/>
@@ -866,6 +866,10 @@ at Exception.tests.cpp:<line number>
     <testcase classname="<exe-name>.global" name="Multireporter updates ReporterPreferences properly/Adding listeners" time="{duration}" status="run"/>
     <testcase classname="<exe-name>.global" name="Multireporter updates ReporterPreferences properly/Adding reporters" time="{duration}" status="run"/>
     <testcase classname="<exe-name>.global" name="Nested generators and captured variables" time="{duration}" status="run"/>
+    <testcase classname="<exe-name>.global" name="Nested sections inside a loop are entered at most once per run" time="{duration}" status="run"/>
+    <testcase classname="<exe-name>.global" name="Nested sections inside a loop are entered at most once per run/outer" time="{duration}" status="run"/>
+    <testcase classname="<exe-name>.global" name="Nested sections inside a loop are entered at most once per run/outer/inner 1" time="{duration}" status="run"/>
+    <testcase classname="<exe-name>.global" name="Nested sections inside a loop are entered at most once per run/outer/inner 2" time="{duration}" status="run"/>
     <testcase classname="<exe-name>.global" name="Nice descriptive name" time="{duration}" status="run"/>
     <testcase classname="<exe-name>.global" name="Non-std exceptions can be translated" time="{duration}" status="run">
       <error type="TEST_CASE">
@@ -1058,6 +1062,10 @@ at Matchers.tests.cpp:<line number>
     <testcase classname="<exe-name>.global" name="Scenario: Do that thing with the thing/Given: This stuff exists/And given: And some assumption/When: I do this" time="{duration}" status="run"/>
     <testcase classname="<exe-name>.global" name="Scenario: Do that thing with the thing/Given: This stuff exists/And given: And some assumption/When: I do this/Then: it should do this" time="{duration}" status="run"/>
     <testcase classname="<exe-name>.global" name="Scenario: Do that thing with the thing/Given: This stuff exists/And given: And some assumption/When: I do this/Then: it should do this/And: do that" time="{duration}" status="run"/>
+    <testcase classname="<exe-name>.global" name="Scenario: Nested THEN/AND_THEN inside a loop" time="{duration}" status="run"/>
+    <testcase classname="<exe-name>.global" name="Scenario: Nested THEN/AND_THEN inside a loop/When: Foo" time="{duration}" status="run"/>
+    <testcase classname="<exe-name>.global" name="Scenario: Nested THEN/AND_THEN inside a loop/When: Foo/Then: Bar" time="{duration}" status="run"/>
+    <testcase classname="<exe-name>.global" name="Scenario: Nested THEN/AND_THEN inside a loop/When: Foo/And: Baz" time="{duration}" status="run"/>
     <testcase classname="<exe-name>.global" name="Scenario: This is a really long scenario name to see how the list command deals with wrapping" time="{duration}" status="run"/>
     <testcase classname="<exe-name>.global" name="Scenario: This is a really long scenario name to see how the list command deals with wrapping/Given: A section name that is so long that it cannot fit in a single console width" time="{duration}" status="run"/>
     <testcase classname="<exe-name>.global" name="Scenario: This is a really long scenario name to see how the list command deals with wrapping/Given: A section name that is so long that it cannot fit in a single console width/When: The test headers are printed as part of the normal running of the scenario" time="{duration}" status="run"/>
