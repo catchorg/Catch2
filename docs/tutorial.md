@@ -159,6 +159,14 @@ are also checked before the section is entered. This behaviour may not be
 ideal for tests where setup is expensive. Each run through a test case will
 execute one, and only one, leaf section.
 
+Catch2 discovers sections as they are reached during a run, and keeps
+re-running the test case until no unfinished sections are left. This
+means that a test case with a single section is normally run only once.
+However, if a section is left via an exception, the test case might be
+run once more, with that section skipped. See
+[limitations](limitations.md#tests-might-be-run-again-if-last-section-fails)
+for details.
+
 Section can also be nested, in which case the parent section can be
 entered multiple times, once for each leaf section. Nested sections are
 most useful when you have multiple tests that share part of the set up.
