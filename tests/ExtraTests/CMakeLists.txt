@@ -559,6 +559,34 @@ set_tests_properties(PrematureExitGuardFileCanBeUsedFromCLI::CheckWithoutCrash
     LABELS "uses-python"
 )
 
+add_executable(ExceptionTranslatedBeforeFixtureDestruction
+  ${TESTS_DIR}/X41-ExceptionTranslatedBeforeFixtureDestruction.cpp
+)
+target_link_libraries(ExceptionTranslatedBeforeFixtureDestruction
+  PRIVATE Catch2::Catch2WithMain
+)
+foreach(test_case_name
+    "std exception from test case method"
+    "custom exception from test case method"
+    "std exception from section in test case method"
+    "std exception from template test case method - int"
+)
+  string(REPLACE " " "_" ctest_suffix "${test_case_name}")
+  add_test(
+    NAME "Fixtures::ExceptionTranslatedBeforeFixtureDestruction::${ctest_suffix}"
+    COMMAND $<TARGET_FILE:ExceptionTranslatedBeforeFixtureDestruction>
+      "${test_case_name}"
+  )
+  set_tests_properties(
+    "Fixtures::ExceptionTranslatedBeforeFixtureDestruction::${ctest_suffix}"
+    PROPERTIES
+      # The exception is still reported exactly once, as an unexpected
+      # exception, but its message must be read while the fixture is alive.
+      PASS_REGULAR_EXPRESSION "due to unexpected exception with message:\n  fixture alive\n.*test cases: 1 \\| 1 failed\nassertions: 1 \\| 1 failed"
+      FAIL_REGULAR_EXPRESSION "fixture destroyed"
+  )
+endforeach()
+
 
 add_executable(AssertionStartingEventGoesBeforeAssertionIsEvaluated
   X20-AssertionStartingEventGoesBeforeAssertionIsEvaluated.cpp
