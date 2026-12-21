@@ -144,6 +144,9 @@ at AssertionHandler.tests.cpp:<line number>
     <testCase name="ColourGuard behaviour/ColourGuard can be engaged explicitly" duration="{duration}"/>
   </file>
   <file path="tests/<exe-name>/IntrospectiveTests/Details.tests.cpp">
+    <testCase name="BinaryExpr exposes its operands and operator" duration="{duration}"/>
+    <testCase name="BinaryExpr exposes its operands and operator/Operands captured by value" duration="{duration}"/>
+    <testCase name="BinaryExpr exposes its operands and operator/Operands captured by reference" duration="{duration}"/>
     <testCase name="CaseInsensitiveEqualsTo is case insensitive" duration="{duration}"/>
     <testCase name="CaseInsensitiveEqualsTo is case insensitive/Degenerate cases" duration="{duration}"/>
     <testCase name="CaseInsensitiveEqualsTo is case insensitive/Plain comparisons" duration="{duration}"/>

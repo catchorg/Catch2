@@ -363,6 +363,21 @@ MatchersRanges.tests.cpp:<line number>: passed: inner_lists_are_empty, !IsEmpty(
 MatchersRanges.tests.cpp:<line number>: passed: inner_lists_are_empty.front(), IsEmpty() for: {  } is empty
 MatchersRanges.tests.cpp:<line number>: passed: has_empty{}, !IsEmpty() for: {?} not is empty
 MatchersRanges.tests.cpp:<line number>: passed: unrelated::ADL_empty{}, IsEmpty() for: {?} is empty
+Details.tests.cpp:<line number>: passed: with 1 message: 'std::is_same<decltype( expr.lhs() ), int const&>::value'
+Details.tests.cpp:<line number>: passed: with 1 message: 'std::is_same<decltype( expr.rhs() ), int const&>::value'
+Details.tests.cpp:<line number>: passed: with 1 message: 'std::is_same<decltype( expr.op() ), Catch::StringRef>::value'
+Details.tests.cpp:<line number>: passed: expr.lhs() == 1 for: 1 == 1
+Details.tests.cpp:<line number>: passed: expr.rhs() == 2 for: 2 == 2
+Details.tests.cpp:<line number>: passed: expr.op() == Catch::StringRef( "==" ) for: == == ==
+Details.tests.cpp:<line number>: passed: !(expr.getResult()) for: !false
+Details.tests.cpp:<line number>: passed: with 1 message: 'std::is_same<decltype( expr.lhs() ), std::vector<int> const&>::value'
+Details.tests.cpp:<line number>: passed: with 1 message: 'std::is_same<decltype( expr.rhs() ), std::vector<int> const&>::value'
+Details.tests.cpp:<line number>: passed: &expr.lhs() == &v1 for: 0x<hex digits> == 0x<hex digits>
+Details.tests.cpp:<line number>: passed: &expr.rhs() == &v2 for: 0x<hex digits> == 0x<hex digits>
+Details.tests.cpp:<line number>: passed: expr.lhs()[1] == 2 for: 2 == 2
+Details.tests.cpp:<line number>: passed: expr.rhs()[2] == 4 for: 4 == 4
+Details.tests.cpp:<line number>: passed: expr.op() == Catch::StringRef( "!=" ) for: != == !=
+Details.tests.cpp:<line number>: passed: expr.getResult() for: true
 Message.tests.cpp:<line number>: passed: with 7 messages: 'a := 1' and 'b := 2' and 'c := 3' and 'a + b := 3' and 'a+b := 3' and 'c > b := true' and 'a == 1 := true'
 Message.tests.cpp:<line number>: passed: with 7 messages: 'custom_index_op<int>{1, 2, 3}[0, 1, 2] := 0' and 'custom_index_op<int>{1, 2, 3}[(0, 1)] := 0' and 'custom_index_op<int>{1, 2, 3}[0] := 0' and '(helper_1436<int, int>{12, -12}) := { 12, -12 }' and '(helper_1436<int, int>(-12, 12)) := { -12, 12 }' and '(1, 2) := 2' and '(2, 3) := 3'
 Message.tests.cpp:<line number>: passed: with 11 messages: '("comma, in string", "escaped, \", ") := "escaped, ", "' and '"single quote in string,'," := "single quote in string,',"' and '"some escapes, \\,\\\\" := "some escapes, \,\\"' and '"some, ), unmatched, } prenheses {[<" := "some, ), unmatched, } prenheses {[<"' and ''"' := '"'' and ''\'' := '''' and '',' := ','' and ''}' := '}'' and '')' := ')'' and ''(' := '('' and ''{' := '{''
@@ -2982,7 +2997,7 @@ InternalBenchmark.tests.cpp:<line number>: passed: med == 18. for: 18.0 == 18.0
 InternalBenchmark.tests.cpp:<line number>: passed: q3 == 23. for: 23.0 == 23.0
 Misc.tests.cpp:<line number>: passed:
 Misc.tests.cpp:<line number>: passed:
-test cases:  456 |  336 passed |  96 failed | 6 skipped | 18 failed as expected
-assertions: 2433 | 2232 passed | 158 failed | 43 failed as expected
+test cases:  457 |  337 passed |  96 failed | 6 skipped | 18 failed as expected
+assertions: 2448 | 2247 passed | 158 failed | 43 failed as expected
 
 
