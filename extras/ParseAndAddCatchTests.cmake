@@ -90,11 +90,6 @@ endfunction()
 
 # Worker function
 function(ParseAndAddCatchTests_ParseFile SourceFile TestTarget)
-  # If SourceFile is an object library, do not scan it (as it is not a file). Exit without giving a warning about a missing file.
-  if(SourceFile MATCHES "\\\$<TARGET_OBJECTS:.+>")
-    ParseAndAddCatchTests_PrintDebugMessage("Detected OBJECT library: ${SourceFile} this will not be scanned for tests.")
-    return()
-  endif()
   # According to CMake docs EXISTS behavior is well-defined only for full paths.
   get_filename_component(SourceFile ${SourceFile} ABSOLUTE)
   if(NOT EXISTS ${SourceFile})
@@ -243,7 +238,21 @@ function(ParseAndAddCatchTests TestTarget)
   ParseAndAddCatchTests_PrintDebugMessage("Started parsing ${TestTarget}")
   get_target_property(SourceFiles ${TestTarget} SOURCES)
   ParseAndAddCatchTests_PrintDebugMessage("Found the following sources: ${SourceFiles}")
+  set(GenexDepth 0)
   foreach(SourceFile ${SourceFiles})
+    # Generator expressions (e.g. $<TARGET_OBJECTS:...> or
+    # $<$<CONFIG:Debug>:foo.cpp>) cannot be evaluated at configure time,
+    # so they are not scanned. A generator expression containing a list is
+    # split over several entries, so track its nesting depth to skip all of them.
+    string(REGEX MATCHALL "\\$<" GenexOpens "${SourceFile}")
+    string(REGEX MATCHALL ">" GenexCloses "${SourceFile}")
+    list(LENGTH GenexOpens NumGenexOpens)
+    list(LENGTH GenexCloses NumGenexCloses)
+    if(GenexDepth GREATER 0 OR NumGenexOpens GREATER 0)
+      math(EXPR GenexDepth "${GenexDepth} + ${NumGenexOpens} - ${NumGenexCloses}")
+      ParseAndAddCatchTests_PrintDebugMessage("Skipping generator expression: ${SourceFile}")
+      continue()
+    endif()
     ParseAndAddCatchTests_ParseFile(${SourceFile} ${TestTarget})
   endforeach()
   ParseAndAddCatchTests_PrintDebugMessage("Finished parsing ${TestTarget}")
