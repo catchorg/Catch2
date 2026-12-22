@@ -3827,6 +3827,16 @@ ok {test-number} - vector_a, RangeEquals( vector_a_plus_1, close_enough ) for: {
 # Usage of RangeEquals range matcher
 ok {test-number} - vector_a, !RangeEquals( vector_b, close_enough ) for: { 1, 2, 3 } not elements are { 3, 3, 4 }
 # Usage of RangeEquals range matcher
+ok {test-number} - actual, RangeEquals( close, within_abs ) for: { 1.0, 2.0, 3.0 } elements are { 1.00000000000009992, 2.0, 2.99999999999990008 }
+# Usage of RangeEquals range matcher
+ok {test-number} - actual, !RangeEquals( far, within_abs ) for: { 1.0, 2.0, 3.0 } not elements are { 1.0, 2.00000100000000014, 3.0 }
+# Usage of RangeEquals range matcher
+ok {test-number} - actual, !RangeEquals( longer, within_abs ) for: { 1.0, 2.0, 3.0 } not elements are { 1.0, 2.0, 3.0, 4.0 }
+# Usage of RangeEquals range matcher
+ok {test-number} - actual, RangeEquals( close, within_rel ) for: { 1.0, 2.0, 3.0 } elements are { 1.00000000000009992, 2.0, 2.99999999999990008 }
+# Usage of RangeEquals range matcher
+ok {test-number} - actual, !RangeEquals( far, within_rel ) for: { 1.0, 2.0, 3.0 } not elements are { 1.0, 2.00000100000000014, 3.0 }
+# Usage of RangeEquals range matcher
 ok {test-number} - needs_adl1, RangeEquals( needs_adl2 ) for: { 1, 2, 3, 4, 5 } elements are { 1, 2, 3, 4, 5 }
 # Usage of RangeEquals range matcher
 ok {test-number} - needs_adl1, RangeEquals( needs_adl3, []( int l, int r ) { return l + 1 == r; } ) for: { 1, 2, 3, 4, 5 } elements are { 2, 3, 4, 5, 6 }
@@ -4874,5 +4884,5 @@ ok {test-number} - q3 == 23. for: 23.0 == 23.0
 ok {test-number} -
 # xmlentitycheck
 ok {test-number} -
-1..2445
+1..2450
 
