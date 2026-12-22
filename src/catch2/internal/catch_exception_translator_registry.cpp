@@ -37,8 +37,15 @@ namespace Catch {
         m_translators.push_back( CATCH_MOVE( translator ) );
     }
 
-#if !defined(CATCH_CONFIG_DISABLE_EXCEPTIONS)
     std::string ExceptionTranslatorRegistry::translateActiveException() const {
+        auto translated = tryTranslateActiveException();
+        if ( translated ) { return *translated; }
+        return "Unknown exception";
+    }
+
+#if !defined(CATCH_CONFIG_DISABLE_EXCEPTIONS)
+    Optional<std::string>
+    ExceptionTranslatorRegistry::tryTranslateActiveException() const {
         // Compiling a mixed mode project with MSVC means that CLR
         // exceptions will be caught in (...) as well. However, these do
         // do not fill-in std::current_exception and thus lead to crash
@@ -48,7 +55,7 @@ namespace Catch {
         // at worst the output should be a little weird, instead of
         // causing a crash.
         if ( std::current_exception() == nullptr ) {
-            return "Non C++ exception. Possibly a CLR exception.";
+            return std::string( "Non C++ exception. Possibly a CLR exception." );
         }
 
         // First we try user-registered translators. If none of them can
@@ -59,27 +66,28 @@ namespace Catch {
         // To avoid having to handle TFE explicitly everywhere, we just
         // rethrow it so that it goes back up the caller.
         catch( TestFailureException& ) {
-            return "{ nested assertion failed }";
+            return std::string( "{ nested assertion failed }" );
         }
         catch( TestSkipException& ) {
-            return "{ nested SKIP() called }";
+            return std::string( "{ nested SKIP() called }" );
         }
         catch( std::exception const& ex ) {
-            return ex.what();
+            return std::string( ex.what() );
         }
         catch( std::string const& msg ) {
             return msg;
         }
         catch( const char* msg ) {
-            return msg;
+            return std::string( msg );
         }
         catch(...) {
-            return "Unknown exception";
+            return {};
         }
     }
 
 #else // ^^ Exceptions are enabled // Exceptions are disabled vv
-    std::string ExceptionTranslatorRegistry::translateActiveException() const {
+    Optional<std::string>
+    ExceptionTranslatorRegistry::tryTranslateActiveException() const {
         CATCH_INTERNAL_ERROR("Attempted to translate active exception under CATCH_CONFIG_DISABLE_EXCEPTIONS!");
     }
 #endif

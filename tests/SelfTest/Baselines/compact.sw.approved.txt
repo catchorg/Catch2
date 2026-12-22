@@ -659,6 +659,8 @@ Exception.tests.cpp:<line number>: passed: thisThrows(), StartsWith( "expected" 
 Exception.tests.cpp:<line number>: passed: thisThrows(), EndsWith( "exception" ) for: "expected exception" ends with: "exception"
 Exception.tests.cpp:<line number>: passed: thisThrows(), ContainsSubstring( "except" ) for: "expected exception" contains: "except"
 Exception.tests.cpp:<line number>: passed: thisThrows(), ContainsSubstring( "exCept", Catch::CaseSensitive::No ) for: "expected exception" contains: "exCept" (case insensitive)
+Exception.tests.cpp:<line number>: passed: throwCustom(), "custom exception - not std" for: "custom exception - not std" equals: "custom exception - not std"
+Exception.tests.cpp:<line number>: passed: throwCustom(), Catch::Matchers::ContainsSubstring( "custom" ) for: "custom exception - not std" contains: "custom"
 ToString.tests.cpp:<line number>: passed: tos == tos for: { stringification failed with an exception: "Invalid" }
 ==
 { stringification failed with an exception: "Invalid" }
@@ -1944,6 +1946,8 @@ ToStringChrono.tests.cpp:<line number>: passed: pico_second != atto_second for: 
 ToStringChrono.tests.cpp:<line number>: passed: now != later for: {iso8601-timestamp}
 !=
 {iso8601-timestamp}
+Exception.tests.cpp:<line number>: failed: throwsInt(), "Unknown exception" for: no message equals: "Unknown exception"
+Exception.tests.cpp:<line number>: failed: throwsInt(), Catch::Matchers::ContainsSubstring( "Unknown" ) for: no message contains: "Unknown"
 Misc.tests.cpp:<line number>: failed: s1 == s2 for: "if ($b == 10) {
 		$a	= 20;
 }"
@@ -2993,7 +2997,7 @@ InternalBenchmark.tests.cpp:<line number>: passed: med == 18. for: 18.0 == 18.0
 InternalBenchmark.tests.cpp:<line number>: passed: q3 == 23. for: 23.0 == 23.0
 Misc.tests.cpp:<line number>: passed:
 Misc.tests.cpp:<line number>: passed:
-test cases:  456 |  336 passed |  96 failed | 6 skipped | 18 failed as expected
-assertions: 2433 | 2232 passed | 158 failed | 43 failed as expected
+test cases:  458 |  337 passed |  97 failed | 6 skipped | 18 failed as expected
+assertions: 2437 | 2234 passed | 160 failed | 43 failed as expected
 
 

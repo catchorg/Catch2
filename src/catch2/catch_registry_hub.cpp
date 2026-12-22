@@ -100,5 +100,9 @@ namespace Catch {
         return getRegistryHub().getExceptionTranslatorRegistry().translateActiveException();
     }
 
+    Optional<std::string> tryTranslateActiveException() {
+        return getRegistryHub().getExceptionTranslatorRegistry().tryTranslateActiveException();
+    }
+
 
 } // end namespace Catch

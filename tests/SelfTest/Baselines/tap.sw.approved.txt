@@ -1178,6 +1178,10 @@ ok {test-number} - thisThrows(), EndsWith( "exception" ) for: "expected exceptio
 ok {test-number} - thisThrows(), ContainsSubstring( "except" ) for: "expected exception" contains: "except"
 # Exception messages can be tested for
 ok {test-number} - thisThrows(), ContainsSubstring( "exCept", Catch::CaseSensitive::No ) for: "expected exception" contains: "exCept" (case insensitive)
+# Exception messages of translated exceptions can be tested for
+ok {test-number} - throwCustom(), "custom exception - not std" for: "custom exception - not std" equals: "custom exception - not std"
+# Exception messages of translated exceptions can be tested for
+ok {test-number} - throwCustom(), Catch::Matchers::ContainsSubstring( "custom" ) for: "custom exception - not std" contains: "custom"
 # Exception thrown inside stringify does not fail the test
 ok {test-number} - tos == tos for: { stringification failed with an exception: "Invalid" } == { stringification failed with an exception: "Invalid" }
 # Exceptions matchers
@@ -3035,6 +3039,10 @@ ok {test-number} - half_minute != femto_second for: 1 [30/1]s != 1 fs
 ok {test-number} - pico_second != atto_second for: 1 ps != 1 as
 # Stringifying std::chrono::time_point<system_clock>
 ok {test-number} - now != later for: {iso8601-timestamp} != {iso8601-timestamp}
+# THROWS_WITH fails for exceptions without a message (#1818)
+not ok {test-number} - throwsInt(), "Unknown exception" for: no message equals: "Unknown exception"
+# THROWS_WITH fails for exceptions without a message (#1818)
+not ok {test-number} - throwsInt(), Catch::Matchers::ContainsSubstring( "Unknown" ) for: no message contains: "Unknown"
 # Tabs and newlines show in output
 not ok {test-number} - s1 == s2 for: "if ($b == 10) { 		$a	= 20; }" == "if ($b == 10) { 	$a = 20; } "
 # Tag alias can be registered against tag patterns
@@ -4885,5 +4893,5 @@ ok {test-number} - q3 == 23. for: 23.0 == 23.0
 ok {test-number} -
 # xmlentitycheck
 ok {test-number} -
-1..2445
+1..2449
 

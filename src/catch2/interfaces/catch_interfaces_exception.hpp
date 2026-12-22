@@ -8,6 +8,7 @@
 #ifndef CATCH_INTERFACES_EXCEPTION_HPP_INCLUDED
 #define CATCH_INTERFACES_EXCEPTION_HPP_INCLUDED
 
+#include <catch2/internal/catch_optional.hpp>
 #include <catch2/internal/catch_unique_ptr.hpp>
 
 #include <string>
@@ -29,6 +30,9 @@ namespace Catch {
     public:
         virtual ~IExceptionTranslatorRegistry(); // = default
         virtual std::string translateActiveException() const = 0;
+        //! Like `translateActiveException`, but returns an empty optional
+        //! if the active exception could not be converted into a message
+        virtual Optional<std::string> tryTranslateActiveException() const = 0;
     };
 
 } // namespace Catch

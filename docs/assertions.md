@@ -108,6 +108,10 @@ Expects that an exception of the _specified type_ is thrown during evaluation of
 
 Expects that an exception is thrown that, when converted to a string, matches the _string_ or _string matcher_ provided (see next section for Matchers).
 
+If the thrown exception cannot be converted to a string (e.g. `throw 5`,
+with no [exception translator](tostring.md#exceptions) registered for
+`int`), the assertion fails regardless of the provided matcher.
+
 e.g.
 ```cpp
 REQUIRE_THROWS_WITH( openThePodBayDoors(), ContainsSubstring( "afraid" ) && ContainsSubstring( "can't do that" ) );

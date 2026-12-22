@@ -1157,6 +1157,7 @@ at Exception.tests.cpp:<line number>
     <testCase name="Exception messages can be tested for/exact match" duration="{duration}"/>
     <testCase name="Exception messages can be tested for/different case" duration="{duration}"/>
     <testCase name="Exception messages can be tested for/wildcarded" duration="{duration}"/>
+    <testCase name="Exception messages of translated exceptions can be tested for" duration="{duration}"/>
     <testCase name="Expected exceptions that don't throw or unexpected exceptions fail the test" duration="{duration}">
       <error message="CHECK_THROWS_AS(thisThrows(), std::string)">
 FAILED:
@@ -1191,6 +1192,22 @@ FAILED:
 custom exception
 at Exception.tests.cpp:<line number>
       </error>
+    </testCase>
+    <testCase name="THROWS_WITH fails for exceptions without a message (#1818)" duration="{duration}">
+      <failure message="CHECK_THROWS_WITH(throwsInt(), &quot;Unknown exception&quot;)">
+FAILED:
+	CHECK_THROWS_WITH( throwsInt(), "Unknown exception" )
+with expansion:
+	no message equals: "Unknown exception"
+at Exception.tests.cpp:<line number>
+      </failure>
+      <failure message="CHECK_THROWS_WITH(throwsInt(), Catch::Matchers::ContainsSubstring( &quot;Unknown&quot; ))">
+FAILED:
+	CHECK_THROWS_WITH( throwsInt(), Catch::Matchers::ContainsSubstring( "Unknown" ) )
+with expansion:
+	no message contains: "Unknown"
+at Exception.tests.cpp:<line number>
+      </failure>
     </testCase>
     <testCase name="Thrown string literals are translated" duration="{duration}">
       <error message="TEST_CASE()">
