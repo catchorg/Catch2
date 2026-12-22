@@ -290,12 +290,16 @@ definitions to handle generic range-like types. These are:
 
 `IsEmpty` should be self-explanatory. It successfully matches objects
 that are empty according to either `std::empty`, or ADL-found `empty`
-free function.
+free function. If neither is usable, e.g. for a range that can only be
+iterated through a non-const reference, like `std::ranges::filter_view`,
+the range is empty if its `begin` and `end` compare equal.
 
 `SizeIs` checks range's size. If constructed with `size_t` arg, the
 matchers accepts ranges whose size is exactly equal to the arg. If
 constructed from another matcher, then the resulting matcher accepts
-ranges whose size is accepted by the provided matcher.
+ranges whose size is accepted by the provided matcher. The size is
+taken from `std::size` or ADL-found `size` free function. If neither
+is usable, the elements of the range are counted instead.
 
 `Contains` accepts ranges that contain specific element. There are
 again two variants, one that accepts the desired element directly,

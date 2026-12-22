@@ -18,11 +18,19 @@
 #include <helpers/range_test_helpers.hpp>
 
 #include <cmath>
+#include <initializer_list>
 #include <list>
 #include <map>
+#include <ostream>
 #include <type_traits>
 #include <vector>
 #include <memory>
+
+#if defined( CATCH_CPP20_OR_GREATER ) && defined( __has_include )
+#    if __has_include( <ranges> )
+#        include <ranges>
+#    endif
+#endif
 
 struct MoveOnlyTestElement {
     int num = 0;
@@ -188,6 +196,69 @@ TEST_CASE("Usage of the SizeIs range matcher", "[matchers][templated][size]") {
     }
 }
 
+
+namespace {
+    // Range that can only be iterated through a non-const reference,
+    // similarly to e.g. `std::ranges::filter_view`. It provides neither
+    // `empty` nor `size`.
+    class non_const_iterable {
+        std::vector<int> m_elements;
+
+    public:
+        non_const_iterable( std::initializer_list<int> init ):
+            m_elements( init ) {}
+
+        std::vector<int>::iterator begin() { return m_elements.begin(); }
+        std::vector<int>::iterator end() { return m_elements.end(); }
+
+        // Stringifying a range needs const iteration, which this type
+        // does not have. Some compilers (MSVC) still detect it as a range,
+        // so give it an explicit stream operator to keep the test portable.
+        friend std::ostream& operator<<( std::ostream& os,
+                                         non_const_iterable const& ) {
+            return os << "non_const_iterable";
+        }
+    };
+} // end unnamed namespace
+
+TEST_CASE( "IsEmpty and SizeIs support ranges iterable only through non-const reference",
+           "[matchers][templated][empty][size][approvals]" ) {
+    using Catch::Matchers::IsEmpty;
+    using Catch::Matchers::SizeIs;
+
+    non_const_iterable empty_range{};
+    non_const_iterable range{ 1, 2, 3 };
+
+    REQUIRE_THAT( empty_range, IsEmpty() );
+    REQUIRE_THAT( range, !IsEmpty() );
+
+    REQUIRE_THAT( empty_range, SizeIs( 0 ) );
+    REQUIRE_THAT( range, SizeIs( 3 ) );
+    REQUIRE_THAT( range, !SizeIs( 2 ) );
+    REQUIRE_THAT( range, SizeIs( Lt( 4 ) ) );
+    REQUIRE_THAT( range, !SizeIs( Lt( 3 ) ) );
+}
+
+#if defined( CATCH_CPP20_OR_GREATER ) && defined( __cpp_lib_ranges )
+
+TEST_CASE( "IsEmpty and SizeIs support std::ranges::filter_view",
+           "[matchers][templated][empty][size][approvals]" ) {
+    using Catch::Matchers::IsEmpty;
+    using Catch::Matchers::SizeIs;
+
+    std::vector<int> vec{ 1, 2, 3, 4 };
+    auto evens = std::views::filter( vec, []( int i ) { return i % 2 == 0; } );
+    auto none = std::views::filter( vec, []( int i ) { return i > 4; } );
+
+    REQUIRE_THAT( evens, !IsEmpty() );
+    REQUIRE_THAT( none, IsEmpty() );
+
+    REQUIRE_THAT( evens, SizeIs( 2 ) );
+    REQUIRE_THAT( none, SizeIs( 0 ) );
+    REQUIRE_THAT( evens, SizeIs( Lt( 3 ) ) );
+}
+
+#endif
 
 TEST_CASE("Usage of AllMatch range matcher", "[matchers][templated][quantifiers]") {
     using Catch::Matchers::AllMatch;

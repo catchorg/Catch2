@@ -11,20 +11,63 @@
 #include <catch2/matchers/catch_matchers_templated.hpp>
 #include <catch2/internal/catch_container_nonmembers.hpp>
 #include <catch2/internal/catch_move_and_forward.hpp>
+#include <catch2/internal/catch_preprocessor.hpp>
+
+#include <iterator>
 
 namespace Catch {
+    namespace Detail {
+        namespace RangeProperties {
+#if defined( CATCH_CONFIG_POLYFILL_NONMEMBER_CONTAINER_ACCESS )
+            using Catch::Detail::empty;
+            using Catch::Detail::size;
+#else
+            using std::empty;
+            using std::size;
+#endif
+            using std::begin;
+            using std::end;
+
+            template <typename RangeLike>
+            constexpr auto range_empty( RangeLike& rng, priority_tag<1> )
+                -> decltype( empty( rng ) ) {
+                return empty( rng );
+            }
+            // Fallback for ranges that provide neither (const-callable)
+            // `empty` nor ADL-found `empty`, e.g. ranges that can only be
+            // iterated through a non-const reference.
+            template <typename RangeLike>
+            constexpr auto range_empty( RangeLike& rng, priority_tag<0> )
+                -> decltype( void( begin( rng ) != end( rng ) ), bool() ) {
+                return !( begin( rng ) != end( rng ) );
+            }
+
+            template <typename RangeLike>
+            constexpr auto range_size( RangeLike& rng, priority_tag<1> )
+                -> decltype( size( rng ) ) {
+                return size( rng );
+            }
+            // Fallback for ranges without `size`, which counts the elements.
+            template <typename RangeLike>
+            constexpr auto range_size( RangeLike& rng, priority_tag<0> )
+                -> decltype( void( begin( rng ) != end( rng ) ),
+                             std::size_t() ) {
+                std::size_t count = 0;
+                const auto last = end( rng );
+                for ( auto it = begin( rng ); it != last; ++it ) { ++count; }
+                return count;
+            }
+        } // end namespace RangeProperties
+    } // end namespace Detail
+
     namespace Matchers {
 
         class IsEmptyMatcher final : public MatcherGenericBase {
         public:
             template <typename RangeLike>
             constexpr bool match(RangeLike&& rng) const {
-#if defined(CATCH_CONFIG_POLYFILL_NONMEMBER_CONTAINER_ACCESS)
-                using Catch::Detail::empty;
-#else
-                using std::empty;
-#endif
-                return empty(rng);
+                return Catch::Detail::RangeProperties::range_empty(
+                    rng, Catch::Detail::priority_tag<1>{} );
             }
 
             std::string describe() const override;
@@ -39,12 +82,8 @@ namespace Catch {
 
             template <typename RangeLike>
             constexpr bool match(RangeLike&& rng) const {
-#if defined(CATCH_CONFIG_POLYFILL_NONMEMBER_CONTAINER_ACCESS)
-                using Catch::Detail::size;
-#else
-                using std::size;
-#endif
-                return size(rng) == m_target_size;
+                return Catch::Detail::RangeProperties::range_size(
+                           rng, Catch::Detail::priority_tag<1>{} ) == m_target_size;
             }
 
             std::string describe() const override;
@@ -60,12 +99,8 @@ namespace Catch {
 
             template <typename RangeLike>
             constexpr bool match(RangeLike&& rng) const {
-#if defined(CATCH_CONFIG_POLYFILL_NONMEMBER_CONTAINER_ACCESS)
-                using Catch::Detail::size;
-#else
-                using std::size;
-#endif
-                return m_matcher.match(size(rng));
+                return m_matcher.match( Catch::Detail::RangeProperties::range_size(
+                    rng, Catch::Detail::priority_tag<1>{} ) );
             }
 
             std::string describe() const override {
