@@ -152,6 +152,30 @@ TEST_CASE( "looped tests", "[.][failing]" ) {
     }
 }
 
+// Regression test for #579: a section with child sections that is reached
+// repeatedly in a loop must be entered at most once per run, and must not
+// break the section tracking.
+TEST_CASE( "Nested sections inside a loop are entered at most once per run",
+           "[sections][regression]" ) {
+    int outerEntries = 0;
+    int leaves = 0;
+    for ( int i = 0; i < 3; ++i ) {
+        SECTION( "outer" ) {
+            ++outerEntries;
+            SECTION( "inner 1" ) {
+                ++leaves;
+                SUCCEED();
+            }
+            SECTION( "inner 2" ) {
+                ++leaves;
+                SUCCEED();
+            }
+        }
+    }
+    REQUIRE( outerEntries == 1 );
+    REQUIRE( leaves == 1 );
+}
+
 TEST_CASE( "Sends stuff to stdout and stderr", "[.]" ) {
     std::cout << "A string sent directly to stdout\n" << std::flush;
     std::cerr << "A string sent directly to stderr\n" << std::flush;

@@ -8832,6 +8832,58 @@ with expansion:
   99 > -6
 
 -------------------------------------------------------------------------------
+Nested sections inside a loop are entered at most once per run
+  outer
+  inner 1
+-------------------------------------------------------------------------------
+Misc.tests.cpp:<line number>
+...............................................................................
+
+Misc.tests.cpp:<line number>: PASSED:
+
+-------------------------------------------------------------------------------
+Nested sections inside a loop are entered at most once per run
+-------------------------------------------------------------------------------
+Misc.tests.cpp:<line number>
+...............................................................................
+
+Misc.tests.cpp:<line number>: PASSED:
+  REQUIRE( outerEntries == 1 )
+with expansion:
+  1 == 1
+
+Misc.tests.cpp:<line number>: PASSED:
+  REQUIRE( leaves == 1 )
+with expansion:
+  1 == 1
+
+-------------------------------------------------------------------------------
+Nested sections inside a loop are entered at most once per run
+  outer
+  inner 2
+-------------------------------------------------------------------------------
+Misc.tests.cpp:<line number>
+...............................................................................
+
+Misc.tests.cpp:<line number>: PASSED:
+
+-------------------------------------------------------------------------------
+Nested sections inside a loop are entered at most once per run
+-------------------------------------------------------------------------------
+Misc.tests.cpp:<line number>
+...............................................................................
+
+Misc.tests.cpp:<line number>: PASSED:
+  REQUIRE( outerEntries == 1 )
+with expansion:
+  1 == 1
+
+Misc.tests.cpp:<line number>: PASSED:
+  REQUIRE( leaves == 1 )
+with expansion:
+  1 == 1
+
+-------------------------------------------------------------------------------
 Nice descriptive name
 -------------------------------------------------------------------------------
 Misc.tests.cpp:<line number>
@@ -11768,6 +11820,50 @@ BDD.tests.cpp:<line number>: PASSED:
   REQUIRE( itDoesThat() )
 with expansion:
   true
+
+-------------------------------------------------------------------------------
+Scenario: Nested THEN/AND_THEN inside a loop
+       When: Foo
+       Then: Bar
+-------------------------------------------------------------------------------
+BDD.tests.cpp:<line number>
+...............................................................................
+
+BDD.tests.cpp:<line number>: PASSED:
+  REQUIRE( true )
+
+-------------------------------------------------------------------------------
+Scenario: Nested THEN/AND_THEN inside a loop
+-------------------------------------------------------------------------------
+BDD.tests.cpp:<line number>
+...............................................................................
+
+BDD.tests.cpp:<line number>: PASSED:
+  REQUIRE( whenEntries == 1 )
+with expansion:
+  1 == 1
+
+-------------------------------------------------------------------------------
+Scenario: Nested THEN/AND_THEN inside a loop
+       When: Foo
+        And: Baz
+-------------------------------------------------------------------------------
+BDD.tests.cpp:<line number>
+...............................................................................
+
+BDD.tests.cpp:<line number>: PASSED:
+  REQUIRE( true )
+
+-------------------------------------------------------------------------------
+Scenario: Nested THEN/AND_THEN inside a loop
+-------------------------------------------------------------------------------
+BDD.tests.cpp:<line number>
+...............................................................................
+
+BDD.tests.cpp:<line number>: PASSED:
+  REQUIRE( whenEntries == 1 )
+with expansion:
+  1 == 1
 
 -------------------------------------------------------------------------------
 Scenario: This is a really long scenario name to see how the list command deals
@@ -20249,6 +20345,6 @@ Misc.tests.cpp:<line number>
 Misc.tests.cpp:<line number>: PASSED:
 
 ===============================================================================
-test cases:  456 |  336 passed |  96 failed | 6 skipped | 18 failed as expected
-assertions: 2433 | 2232 passed | 158 failed | 43 failed as expected
+test cases:  458 |  338 passed |  96 failed | 6 skipped | 18 failed as expected
+assertions: 2443 | 2242 passed | 158 failed | 43 failed as expected
 

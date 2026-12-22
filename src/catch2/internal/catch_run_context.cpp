@@ -509,7 +509,12 @@ namespace Catch {
                                      TestCaseTracking::NameAndLocationRef(
                                          sectionName, sectionLineInfo ) );
 
-        if (!sectionTracker.isOpen())
+        // A partially run section (e.g. one inside a loop, whose child
+        // already finished this run) can be reached again after the
+        // current cycle has completed. It must not be re-entered until
+        // the next run.
+        if ( m_trackerContext.completedCycle() ||
+             !sectionTracker.isOpen() )
             return false;
         m_activeSections.push_back(&sectionTracker);
 

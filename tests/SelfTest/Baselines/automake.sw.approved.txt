@@ -209,6 +209,7 @@ Nor would this
 :test-result: PASS Multireporter calls reporters and listeners in correct order
 :test-result: PASS Multireporter updates ReporterPreferences properly
 :test-result: PASS Nested generators and captured variables
+:test-result: PASS Nested sections inside a loop are entered at most once per run
 :test-result: FAIL Nice descriptive name
 :test-result: FAIL Non-std exceptions can be translated
 :test-result: PASS Objects that evaluated in boolean contexts can be checked
@@ -248,6 +249,7 @@ Nor would this
 :test-result: PASS SUCCEED does not require an argument
 :test-result: PASS Scenario: BDD tests requiring Fixtures to provide commonly-accessed data or methods
 :test-result: PASS Scenario: Do that thing with the thing
+:test-result: PASS Scenario: Nested THEN/AND_THEN inside a loop
 :test-result: PASS Scenario: This is a really long scenario name to see how the list command deals with wrapping
 :test-result: PASS Scenario: Vector resizing affects size and capacity
 :test-result: FAIL Scoped message applies to all assertions in scope
