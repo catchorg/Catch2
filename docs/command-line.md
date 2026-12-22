@@ -346,7 +346,7 @@ When running with this option any throw checking assertions are skipped so as no
 <pre>-i, --invisibles</pre>
 
 If a string comparison fails due to differences in whitespace - especially leading or trailing whitespace - it can be hard to see what's going on.
-This option transforms tabs and newline characters into ```\t``` and ```\n``` respectively when printing.
+This option transforms tabs, newlines, carriage returns, form feeds and vertical tabs into ```\t```, ```\n```, ```\r```, ```\f``` and ```\v``` respectively when printing strings, including values captured with `CAPTURE`.
 
 <a id="warnings"></a>
 ## Warnings

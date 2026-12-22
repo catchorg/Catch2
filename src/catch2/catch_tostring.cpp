@@ -111,12 +111,14 @@ namespace Detail {
         ret += '"';
         for ( size_t i = 0; i < string.size(); ++i ) {
             const char c = string[i];
-            if ( c == '\r' || c == '\n' || c == '\t' || c == '\f' ) {
+            if ( c == '\r' || c == '\n' || c == '\t' || c == '\f' ||
+                 c == '\v' ) {
                 write_to( i );
                 if ( c == '\r' ) { ret.append( "\\r" ); }
                 if ( c == '\n' ) { ret.append( "\\n" ); }
                 if ( c == '\t' ) { ret.append( "\\t" ); }
                 if ( c == '\f' ) { ret.append( "\\f" ); }
+                if ( c == '\v' ) { ret.append( "\\v" ); }
             }
         }
         write_to( string.size() );
