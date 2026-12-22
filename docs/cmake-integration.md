@@ -342,6 +342,9 @@ that consume it. These are:
 
 * `BUILD_TESTING` -- When `ON` and the project is not used as a subproject,
 Catch2's test binary will be built. Defaults to `ON`.
+* `CATCH_INSTALL` -- When `ON`, Catch2's install rules are generated.
+Defaults to `ON` when Catch2 is the top level project, and to `OFF` when
+it is used as a subproject (e.g. via `add_subdirectory` or `FetchContent`).
 * `CATCH_INSTALL_DOCS` -- When `ON`, Catch2's documentation will be
 included in the installation. Defaults to `ON`.
 * `CATCH_INSTALL_EXTRAS` -- When `ON`, Catch2's extras folder (the CMake

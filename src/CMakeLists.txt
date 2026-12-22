@@ -402,7 +402,7 @@ set_target_properties(Catch2WithMain
 )
 set_target_properties(Catch2WithMain PROPERTIES DEBUG_POSTFIX "d")
 
-if(NOT_SUBPROJECT)
+if(CATCH_INSTALL)
   # create and install an export set for catch target as Catch2::Catch
   install(
     TARGETS
