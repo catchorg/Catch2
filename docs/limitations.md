@@ -44,6 +44,38 @@ if the last section in test case is aborted during execution (e.g. via
 the `REQUIRE` family of macros), Catch2 does not know that there are no
 more sections in that test case and must run the test case again.
 
+This applies whenever a `SECTION` is left via an exception, whether it
+comes from a failed `REQUIRE`, or from user code. It also applies if the
+exception is caught by the test case's own code outside the section.
+During the extra run, the aborted section is considered finished and
+is not entered again, so the code around it runs once more, including
+code that only runs when the section is skipped:
+
+```cpp
+TEST_CASE("section left via exception") {
+    int error = 0;
+    std::cout << "b0\n";
+    try {
+        SECTION("bar") {
+            std::cout << "b1\n";
+            throw 1;
+        }
+        std::cout << "b2\n";
+    } catch (int e) {
+        error = e;
+    }
+    std::cout << "b3\n";
+    REQUIRE(error > 0);
+}
+```
+
+This prints `b0 b1 b3`, then `b0 b2 b3`. The second run also fails
+the final `REQUIRE`, because the section did not throw this time.
+
+To avoid this, do not let exceptions escape the section: catch them
+inside the `SECTION`, or check for them with assertion macros such as
+`REQUIRE_THROWS`.
+
 
 ### MinGW/CygWin compilation (linking) is extremely slow
 
