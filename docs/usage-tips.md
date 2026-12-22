@@ -94,6 +94,9 @@ a test binary for each library in project keeps related tests together,
 and makes tests easy to navigate by reflecting the project's organizational
 structure.
 
+If you compile tests into a static library before linking it into a test
+binary, see [why the tests might not be run](faq.md#why-are-tests-in-my-static-library-not-run).
+
 
 ---
 
