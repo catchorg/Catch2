@@ -720,6 +720,20 @@ set_tests_properties(Warnings::InfiniteGenerators::SectionFilterWarns
 )
 
 
+add_executable(GeneratorsInFailingSections ${TESTS_DIR}/X96-GeneratorsInFailingSections.cpp)
+target_link_libraries(GeneratorsInFailingSections PRIVATE Catch2::Catch2WithMain)
+
+add_test(
+  NAME Generators::InFailingSections::AllValuesAreVisited
+  COMMAND $<TARGET_FILE:GeneratorsInFailingSections> --order decl
+)
+set_tests_properties(Generators::InFailingSections::AllValuesAreVisited
+  PROPERTIES
+    PASS_REGULAR_EXPRESSION "test cases: +7 \\| +1 passed \\| +6 failed as expected"
+    TIMEOUT 5
+)
+
+
 set(EXTRA_TEST_BINARIES
   AllSkipped
   PrefixedMacros
@@ -737,6 +751,7 @@ set(EXTRA_TEST_BINARIES
   MixingClearedAndUnclearedMessages
   FastCompileMacros
   InfiniteGenerators
+  GeneratorsInFailingSections
   ThreadSafetyTests
 #  DebugBreakMacros
 )
