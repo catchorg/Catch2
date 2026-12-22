@@ -126,9 +126,20 @@ specs. You can:
     This allows test cases that are tagged with **either** "[some-tag]" **or**
     "[other-tag]". A test case with both will obviously also pass the filter.
 
+    This works for all kinds of basic test specs, not just tags. For
+    example, `"Test 1","Test 2"` accepts test cases named either "Test 1"
+    or "Test 2", and `"Test 1",[some-tag]` accepts the test case named
+    "Test 1" and any test case tagged with "[some-tag]".
+
     Note that commas take precedence over simple concatenation. This means
     that `[a][b],[c]` accepts tests that are tagged with either both "[a]" and
     "[b]", or tests that are tagged with just "[c]".
+
+    Also note that passing specs as separate command line arguments
+    (separated by spaces) does **not** apply any of them. Instead, they
+    are combined as if concatenated, e.g. `"Test 1" "Test 2"` only accepts
+    test cases that match both names, which means no test cases at all.
+    To select multiple test cases by name, comma-join them instead.
 
   * Negate the spec by prepending it with `~`, e.g. `~[some-tag]`.
 
@@ -178,6 +189,8 @@ this is the result of these filters
 ./tests ~"Test 2"[foo]       # Selects test 4, because test 2 is explicitly rejected
 ./tests [foo][bar],"Test 1"  # Selects tests 1 and 4.
 ./tests "Test 1*"            # Selects test 1, wildcard can match zero characters
+./tests "Test 1","Test 2"    # Selects tests 1 and 2.
+./tests "Test 1" "Test 2"    # Selects no tests. No test is named both "Test 1" and "Test 2"
 ```
 
 _Note: Using plain asterisk on a command line can cause issues with shell
