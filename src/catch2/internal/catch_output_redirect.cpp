@@ -168,7 +168,18 @@ namespace Catch {
                 return sstr.str();
             }
 
-            void clear() { std::rewind( m_file ); }
+            void clear() {
+                std::rewind( m_file );
+                // The redirected stdout/stderr write directly into the
+                // file descriptor, bypassing our `FILE`. If the rewind
+                // was done within the buffer from the read in
+                // `getContents`, the descriptor's offset was not reset,
+                // so the next writes would land after the old contents
+                // while `ftell` reports 0, and they would get lost.
+                // Flushing makes stdio sync the descriptor's offset to
+                // the stream's position and drop the stale read buffer.
+                std::fflush( m_file );
+            }
 
         private:
             std::FILE* m_file = nullptr;
