@@ -36,6 +36,11 @@ TEST_CASE( "Looped section" ) {
 }
 ```
 
+The same applies to `SECTION`s (and BDD macros such as `GIVEN` or `WHEN`)
+inside a helper function that is called more than once during a single
+test case run: every call creates a section with the same name and source
+location, so only the first call's section is entered.
+
 ### Tests might be run again if last section fails
 
 If the last section in a test fails, it might be run again. This is because
