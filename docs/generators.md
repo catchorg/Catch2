@@ -194,6 +194,22 @@ the lifetime implications and use `GENERATE_COPY` or `GENERATE_REF`.**
 
 > `GENERATE_COPY` and `GENERATE_REF` were introduced in Catch2 2.7.1.
 
+`GENERATE` cannot be used inside the arguments of another `GENERATE`
+(e.g. inside a row of `table`). This is not supported, and is reported
+as a test failure. Instead, declare the inner generator first, and then
+use the resulting variable via `GENERATE_COPY` or `GENERATE_REF`:
+
+```cpp
+TEST_CASE("generator in a table", "[generators]") {
+    std::string str = GENERATE("a", "b");
+    auto row = GENERATE_COPY(table<std::string, int>({
+        { "c", 1 },
+        { str, 2 }
+    }));
+    // ...
+}
+```
+
 You can also override the inferred type by using `as<type>` as the first
 argument to the macro. This can be useful when dealing with string literals,
 if you want them to come out as `std::string`:
