@@ -11,14 +11,37 @@
 #include <catch2/interfaces/catch_interfaces_registry_hub.hpp>
 #include <catch2/internal/catch_string_manip.hpp>
 #include <catch2/internal/catch_move_and_forward.hpp>
+#include <catch2/internal/catch_test_failure_exception.hpp>
+#include <catch2/interfaces/catch_interfaces_capture.hpp>
 
 #include <algorithm>
+#include <exception>
 #include <iterator>
 
 namespace Catch {
     void ITestInvoker::prepareTestCase() {}
     void ITestInvoker::tearDownTestCase() {}
     ITestInvoker::~ITestInvoker() = default;
+
+    namespace Detail {
+        void handleExceptionEscapingFixtureTest() {
+#if !defined( CATCH_CONFIG_DISABLE_EXCEPTIONS )
+            try {
+                throw;
+            } catch ( TestFailureException const& ) {
+                throw;
+            } catch ( TestSkipException const& ) {
+                throw;
+            } catch ( ... ) {
+                getResultCapture().handleUnexpectedTestBodyException();
+                throw;
+            }
+#else
+            // Never called, as there are no exceptions to handle
+            std::terminate();
+#endif
+        }
+    } // namespace Detail
 
     namespace {
         static StringRef extractClassName( StringRef classOrMethodName ) {

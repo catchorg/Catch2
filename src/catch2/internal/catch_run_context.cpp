@@ -771,14 +771,7 @@ namespace Catch {
         } CATCH_CATCH_ANON (TestSkipException&) {
             // This just means the test was explicitly skipped
         } CATCH_CATCH_ALL {
-            // Under CATCH_CONFIG_FAST_COMPILE, unexpected exceptions under REQUIRE assertions
-            // are reported without translation at the point of origin.
-            if ( m_shouldReportUnexpected ) {
-                AssertionReaction dummyReaction;
-                handleUnexpectedInflightException( makeDummyAssertionInfo(),
-                                                   translateActiveException(),
-                                                   dummyReaction );
-            }
+            handleUnexpectedTestBodyException();
         }
         updateTotalsFromAtomics();
         Counts assertions = m_totals.assertions - prevAssertions;
@@ -902,6 +895,21 @@ namespace Catch {
         assertionEnded( CATCH_MOVE(assertionResult) );
         populateReaction( reaction,
                           info.resultDisposition & ResultDisposition::Normal );
+    }
+
+    void RunContext::handleUnexpectedTestBodyException() {
+        // Under CATCH_CONFIG_FAST_COMPILE, unexpected exceptions under REQUIRE assertions
+        // are reported without translation at the point of origin.
+        //
+        // Fixture-based test cases also report the exception early, so
+        // that it is translated while the fixture is still alive.
+        if ( m_shouldReportUnexpected ) {
+            AssertionReaction dummyReaction;
+            handleUnexpectedInflightException( makeDummyAssertionInfo(),
+                                               translateActiveException(),
+                                               dummyReaction );
+            m_shouldReportUnexpected = false;
+        }
     }
 
     void RunContext::populateReaction( AssertionReaction& reaction,
