@@ -22,7 +22,9 @@ namespace Catch {
 
     namespace {
         static bool enableBazelEnvSupport() {
-#if defined( CATCH_CONFIG_BAZEL_SUPPORT )
+#if defined( CATCH_CONFIG_NO_BAZEL_SUPPORT )
+            return false;
+#elif defined( CATCH_CONFIG_BAZEL_SUPPORT )
             return true;
 #else
             return Detail::getEnv( "BAZEL_TEST" ) != nullptr;

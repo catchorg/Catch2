@@ -114,6 +114,15 @@ yet have `BAZEL_TEST` env var support.
 
 > `CATCH_CONFIG_BAZEL_SUPPORT` was [deprecated](https://github.com/catchorg/Catch2/pull/2459) in Catch2 3.1.0.
 
+Compiling Catch2 with `CATCH_CONFIG_NO_BAZEL_SUPPORT` disables Catch2's
+support for Bazel's environment variables, even if `BAZEL_TEST` is set.
+Catch2 then behaves the same under `bazel test` as it does outside of it,
+e.g. it does not add a JUnit reporter writing into `XML_OUTPUT_FILE`.
+This can be useful for tests that rely on Catch2 not allocating memory
+during startup.
+
+> `CATCH_CONFIG_NO_BAZEL_SUPPORT` was [introduced](https://github.com/catchorg/Catch2/issues/2881) in Catch2 X.Y.Z.
+
 
 ## C++11 toggles
 
