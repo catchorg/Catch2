@@ -719,6 +719,37 @@ set_tests_properties(Warnings::InfiniteGenerators::SectionFilterWarns
     TIMEOUT 5
 )
 
+# Static analysis mode is not meant to be runnable (some helpers are declared
+# but never defined), so these checks are compile-only. They are excluded
+# from the normal build and compiled as part of a ctest run instead, so that
+# a failure shows up as a failed test rather than a broken build.
+foreach(variant Unprefixed Prefixed)
+  set(_sa_target "StaticAnalysisSupport-${variant}")
+  add_library(${_sa_target} OBJECT EXCLUDE_FROM_ALL
+    ${TESTS_DIR}/X96-StaticAnalysisSupport.cpp
+  )
+  target_link_libraries(${_sa_target} PRIVATE Catch2::Catch2)
+  target_compile_definitions(${_sa_target}
+    PRIVATE CATCH_CONFIG_EXPERIMENTAL_STATIC_ANALYSIS_SUPPORT
+  )
+  if (variant STREQUAL "Prefixed")
+    target_compile_definitions(${_sa_target} PRIVATE CATCH_CONFIG_PREFIX_ALL)
+  endif()
+  # The test is that a failed REQUIRE visibly does not fall through, so
+  # "control reaches end of non-void function" must be an error.
+  if (MSVC)
+    target_compile_options(${_sa_target} PRIVATE /we4715)
+  else()
+    target_compile_options(${_sa_target} PRIVATE -Werror=return-type)
+  endif()
+  add_test(
+    NAME StaticAnalysisSupport::RequireDoesNotFallThrough::${variant}
+    COMMAND ${CMAKE_COMMAND} --build ${CMAKE_BINARY_DIR}
+      --target ${_sa_target}
+      --config $<CONFIG>
+  )
+endforeach()
+
 
 set(EXTRA_TEST_BINARIES
   AllSkipped

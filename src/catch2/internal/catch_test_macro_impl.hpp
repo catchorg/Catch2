@@ -10,9 +10,11 @@
 
 #include <catch2/catch_user_config.hpp>
 #include <catch2/internal/catch_assertion_handler.hpp>
+#include <catch2/internal/catch_config_static_analysis_support.hpp>
 #include <catch2/internal/catch_preprocessor_internal_stringify.hpp>
 #include <catch2/internal/catch_stringref.hpp>
 #include <catch2/internal/catch_source_line_info.hpp>
+#include <catch2/internal/catch_test_failure_exception.hpp>
 
 namespace Catch {
     namespace Detail {
@@ -71,6 +73,41 @@ namespace Catch {
         } INTERNAL_CATCH_CATCH( catchAssertionHandler ) \
         catchAssertionHandler.complete(); \
     } while( INTERNAL_CATCH_TEST_LOOP_CONDITION( __VA_ARGS__ ) ) // the expression here is never evaluated at runtime, but is shown to some compilers
+
+#if defined( CATCH_CONFIG_EXPERIMENTAL_STATIC_ANALYSIS_SUPPORT )
+
+///////////////////////////////////////////////////////////////////////////////
+// Static analysis tools cannot see that a failed REQUIRE aborts the test,
+// because that is decided at runtime inside the AssertionHandler. To help
+// them, we add an explicit branch on the expression that calls a noreturn
+// function when the requirement fails. This evaluates the expression again,
+// which is fine because static analysis builds are not meant to be run.
+#define INTERNAL_CATCH_REQUIRE_TEST( macroName, resultDisposition, ... ) \
+    do { \
+        INTERNAL_CATCH_TEST( macroName, resultDisposition, __VA_ARGS__ ); \
+        CATCH_INTERNAL_START_WARNINGS_SUPPRESSION \
+        CATCH_INTERNAL_SUPPRESS_PARENTHESES_WARNINGS \
+        if ( !( __VA_ARGS__ ) ) { Catch::throw_test_failure_exception(); } \
+        CATCH_INTERNAL_STOP_WARNINGS_SUPPRESSION \
+    } while ( false )
+
+#define INTERNAL_CATCH_REQUIRE_FALSE_TEST( macroName, resultDisposition, ... ) \
+    do { \
+        INTERNAL_CATCH_TEST( macroName, resultDisposition, __VA_ARGS__ ); \
+        CATCH_INTERNAL_START_WARNINGS_SUPPRESSION \
+        CATCH_INTERNAL_SUPPRESS_PARENTHESES_WARNINGS \
+        if ( ( __VA_ARGS__ ) ) { Catch::throw_test_failure_exception(); } \
+        CATCH_INTERNAL_STOP_WARNINGS_SUPPRESSION \
+    } while ( false )
+
+#else // CATCH_CONFIG_EXPERIMENTAL_STATIC_ANALYSIS_SUPPORT
+
+#define INTERNAL_CATCH_REQUIRE_TEST( macroName, resultDisposition, ... ) \
+    INTERNAL_CATCH_TEST( macroName, resultDisposition, __VA_ARGS__ )
+#define INTERNAL_CATCH_REQUIRE_FALSE_TEST( macroName, resultDisposition, ... ) \
+    INTERNAL_CATCH_TEST( macroName, resultDisposition, __VA_ARGS__ )
+
+#endif // CATCH_CONFIG_EXPERIMENTAL_STATIC_ANALYSIS_SUPPORT
 
 ///////////////////////////////////////////////////////////////////////////////
 #define INTERNAL_CATCH_IF( macroName, resultDisposition, ... ) \
