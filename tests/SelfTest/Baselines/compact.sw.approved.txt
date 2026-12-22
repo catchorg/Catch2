@@ -1591,6 +1591,16 @@ GeneratorsImpl.tests.cpp:<line number>: passed: !(Catch::Generators::random( Tes
 GeneratorsImpl.tests.cpp:<line number>: passed: !(Catch::Generators::random( TestType{ 0 }, TestType{ 100 } ).isFinite()) for: !false
 GeneratorsImpl.tests.cpp:<line number>: passed: !(Catch::Generators::random( TestType{ 0 }, TestType{ 100 } ).isFinite()) for: !false
 ToString.tests.cpp:<line number>: passed: Catch::Detail::stringify(UsesSentinel{}) == "{  }" for: "{  }" == "{  }"
+Details.tests.cpp:<line number>: passed: oss.str() == lhs + " == " + rhs for: "aaaaaaaaaaaaaaaaaaaa == bbbbbbbbbbbbbbbbbbb"
+==
+"aaaaaaaaaaaaaaaaaaaa == bbbbbbbbbbbbbbbbbbb"
+Details.tests.cpp:<line number>: passed: oss.str() == lhs + "\n==\n" + rhs for: "aaaaaaaaaaaaaaaaaaaa
+==
+bbbbbbbbbbbbbbbbbbbb"
+==
+"aaaaaaaaaaaaaaaaaaaa
+==
+bbbbbbbbbbbbbbbbbbbb"
 Decomposition.tests.cpp:<line number>: failed: truthy(false) for: Hey, its truthy!
 Matchers.tests.cpp:<line number>: failed: testStringForMatching(), Matches( "this STRING contains 'abc' as a substring" ) for: "this string contains 'abc' as a substring" matches "this STRING contains 'abc' as a substring" case sensitively
 Matchers.tests.cpp:<line number>: failed: testStringForMatching(), Matches( "contains 'abc' as a substring" ) for: "this string contains 'abc' as a substring" matches "contains 'abc' as a substring" case sensitively
@@ -2993,7 +3003,7 @@ InternalBenchmark.tests.cpp:<line number>: passed: med == 18. for: 18.0 == 18.0
 InternalBenchmark.tests.cpp:<line number>: passed: q3 == 23. for: 23.0 == 23.0
 Misc.tests.cpp:<line number>: passed:
 Misc.tests.cpp:<line number>: passed:
-test cases:  456 |  336 passed |  96 failed | 6 skipped | 18 failed as expected
-assertions: 2433 | 2232 passed | 158 failed | 43 failed as expected
+test cases:  457 |  337 passed |  96 failed | 6 skipped | 18 failed as expected
+assertions: 2435 | 2234 passed | 158 failed | 43 failed as expected
 
 

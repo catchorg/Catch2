@@ -10,9 +10,13 @@
 #include <catch2/generators/catch_generators.hpp>
 #include <catch2/internal/catch_enforce.hpp>
 #include <catch2/internal/catch_case_insensitive_comparisons.hpp>
+#include <catch2/internal/catch_console_width.hpp>
+#include <catch2/internal/catch_decomposer.hpp>
 #include <catch2/internal/catch_optional.hpp>
 
 #include <helpers/type_with_lit_0_comparisons.hpp>
+
+#include <sstream>
 
 #if defined(_MSC_VER)
 #pragma warning(push)
@@ -172,6 +176,25 @@ TEST_CASE( "Decomposer checks that the argument is 0 when handling "
     CATCH_INTERNAL_STOP_WARNINGS_SUPPRESSION
 }
 
+
+TEST_CASE( "Reconstructed expressions are split based on console width",
+           "[decomposition]" ) {
+    // Combined length of lhs and rhs at which the expression gets split
+    constexpr std::size_t threshold = CATCH_CONFIG_CONSOLE_WIDTH / 2;
+    const std::string lhs( threshold / 2, 'a' );
+
+    std::ostringstream oss;
+    SECTION( "Short enough expressions stay on a single line" ) {
+        const std::string rhs( threshold - lhs.size() - 1, 'b' );
+        Catch::formatReconstructedExpression( oss, lhs, "==", rhs );
+        REQUIRE( oss.str() == lhs + " == " + rhs );
+    }
+    SECTION( "Longer expressions are split" ) {
+        const std::string rhs( threshold - lhs.size(), 'b' );
+        Catch::formatReconstructedExpression( oss, lhs, "==", rhs );
+        REQUIRE( oss.str() == lhs + "\n==\n" + rhs );
+    }
+}
 
 TEST_CASE( "foo", "[approvals][path-filters]" ) {
     SECTION( "A" ) {

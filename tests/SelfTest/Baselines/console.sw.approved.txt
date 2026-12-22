@@ -10786,6 +10786,38 @@ with expansion:
   "{  }" == "{  }"
 
 -------------------------------------------------------------------------------
+Reconstructed expressions are split based on console width
+  Short enough expressions stay on a single line
+-------------------------------------------------------------------------------
+Details.tests.cpp:<line number>
+...............................................................................
+
+Details.tests.cpp:<line number>: PASSED:
+  REQUIRE( oss.str() == lhs + " == " + rhs )
+with expansion:
+  "aaaaaaaaaaaaaaaaaaaa == bbbbbbbbbbbbbbbbbbb"
+  ==
+  "aaaaaaaaaaaaaaaaaaaa == bbbbbbbbbbbbbbbbbbb"
+
+-------------------------------------------------------------------------------
+Reconstructed expressions are split based on console width
+  Longer expressions are split
+-------------------------------------------------------------------------------
+Details.tests.cpp:<line number>
+...............................................................................
+
+Details.tests.cpp:<line number>: PASSED:
+  REQUIRE( oss.str() == lhs + "\n==\n" + rhs )
+with expansion:
+  "aaaaaaaaaaaaaaaaaaaa
+  ==
+  bbbbbbbbbbbbbbbbbbbb"
+  ==
+  "aaaaaaaaaaaaaaaaaaaa
+  ==
+  bbbbbbbbbbbbbbbbbbbb"
+
+-------------------------------------------------------------------------------
 Reconstruction should be based on stringification: #914
 -------------------------------------------------------------------------------
 Decomposition.tests.cpp:<line number>
@@ -20260,6 +20292,6 @@ Misc.tests.cpp:<line number>
 Misc.tests.cpp:<line number>: PASSED:
 
 ===============================================================================
-test cases:  456 |  336 passed |  96 failed | 6 skipped | 18 failed as expected
-assertions: 2433 | 2232 passed | 158 failed | 43 failed as expected
+test cases:  457 |  337 passed |  96 failed | 6 skipped | 18 failed as expected
+assertions: 2435 | 2234 passed | 158 failed | 43 failed as expected
 

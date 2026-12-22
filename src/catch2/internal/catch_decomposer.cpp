@@ -7,11 +7,14 @@
 // SPDX-License-Identifier: BSL-1.0
 
 #include <catch2/internal/catch_decomposer.hpp>
+#include <catch2/internal/catch_console_width.hpp>
 
 namespace Catch {
 
     void formatReconstructedExpression( std::ostream &os, std::string const& lhs, StringRef op, std::string const& rhs ) {
-        if( lhs.size() + rhs.size() < 40 &&
+        // Keep the threshold proportional to the configured console
+        // width, so that the default (80) still splits at 40 chars.
+        if( lhs.size() + rhs.size() < CATCH_CONFIG_CONSOLE_WIDTH / 2 &&
                 lhs.find('\n') == std::string::npos &&
                 rhs.find('\n') == std::string::npos )
             os << lhs << ' ' << op << ' ' << rhs;

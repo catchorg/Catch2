@@ -12953,6 +12953,39 @@ Approx( 0.98999999999999999 )
     </Expression>
     <OverallResult success="true" skips="0"/>
   </TestCase>
+  <TestCase name="Reconstructed expressions are split based on console width" tags="[decomposition]" filename="tests/<exe-name>/IntrospectiveTests/Details.tests.cpp" >
+    <Section name="Short enough expressions stay on a single line" filename="tests/<exe-name>/IntrospectiveTests/Details.tests.cpp" >
+      <Expression success="true" type="REQUIRE" filename="tests/<exe-name>/IntrospectiveTests/Details.tests.cpp" >
+        <Original>
+          oss.str() == lhs + " == " + rhs
+        </Original>
+        <Expanded>
+          "aaaaaaaaaaaaaaaaaaaa == bbbbbbbbbbbbbbbbbbb"
+==
+"aaaaaaaaaaaaaaaaaaaa == bbbbbbbbbbbbbbbbbbb"
+        </Expanded>
+      </Expression>
+      <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+    </Section>
+    <Section name="Longer expressions are split" filename="tests/<exe-name>/IntrospectiveTests/Details.tests.cpp" >
+      <Expression success="true" type="REQUIRE" filename="tests/<exe-name>/IntrospectiveTests/Details.tests.cpp" >
+        <Original>
+          oss.str() == lhs + "\n==\n" + rhs
+        </Original>
+        <Expanded>
+          "aaaaaaaaaaaaaaaaaaaa
+==
+bbbbbbbbbbbbbbbbbbbb"
+==
+"aaaaaaaaaaaaaaaaaaaa
+==
+bbbbbbbbbbbbbbbbbbbb"
+        </Expanded>
+      </Expression>
+      <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+    </Section>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
   <TestCase name="Reconstruction should be based on stringification: #914" tags="[.][Decomposition][failing]" filename="tests/<exe-name>/UsageTests/Decomposition.tests.cpp" >
     <Expression success="false" type="CHECK" filename="tests/<exe-name>/UsageTests/Decomposition.tests.cpp" >
       <Original>
@@ -23495,6 +23528,6 @@ Approx( -1.95996398454005449 )
     </Section>
     <OverallResult success="true" skips="0"/>
   </TestCase>
-  <OverallResults successes="2232" failures="158" expectedFailures="43" skips="12"/>
-  <OverallResultsCases successes="336" failures="96" expectedFailures="18" skips="6"/>
+  <OverallResults successes="2234" failures="158" expectedFailures="43" skips="12"/>
+  <OverallResultsCases successes="337" failures="96" expectedFailures="18" skips="6"/>
 </Catch2TestRun>
