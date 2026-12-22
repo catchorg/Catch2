@@ -25,6 +25,7 @@
 // can be combined, en-mass, with the _NO_ forms later.
 
 #include <catch2/internal/catch_platform.hpp>
+#include <catch2/internal/catch_config_static_analysis_support.hpp>
 #include <catch2/catch_user_config.hpp>
 
 #if (__cplusplus >= 201703L) || (defined(_MSVC_LANG) && _MSVC_LANG >= 201703L)
@@ -154,7 +155,15 @@
 // https://developer.nvidia.com/nvidia_bug/3321845.
 //
 // Therefore, `CATCH_INTERNAL_IGNORE_BUT_WARN` is not implemented.
-#if defined( __ibmxl__ ) || defined( __CUDACC__ ) || defined( __NVCOMPILER )
+//
+// Static analysis tools do not know that the operand of
+// `__builtin_constant_p` is not evaluated, so the assertion's expression
+// appears to be evaluated twice. This makes checks like clang-tidy's
+// `bugprone-use-after-move` report false positives for `std::move` inside
+// assertions. Such code is not meant to be run, so it does not need the
+// compiler warnings this provides either.
+#if defined( __ibmxl__ ) || defined( __CUDACC__ ) || defined( __NVCOMPILER ) || \
+    defined( CATCH_CONFIG_EXPERIMENTAL_STATIC_ANALYSIS_SUPPORT )
 #    define CATCH_INTERNAL_CONFIG_NO_USE_BUILTIN_CONSTANT_P
 #endif
 
