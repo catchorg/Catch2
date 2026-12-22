@@ -4632,6 +4632,22 @@ with expansion:
   SpecialException::what special exception has value of 2
 
 -------------------------------------------------------------------------------
+Exception matchers use registered exception translators
+-------------------------------------------------------------------------------
+Matchers.tests.cpp:<line number>
+...............................................................................
+
+Matchers.tests.cpp:<line number>: FAILED:
+  CHECK_THROWS_MATCHES( throwsTranslatedException( 2 ), TranslatedException, TranslatedMatcher{} )
+with expansion:
+  TranslatedException with value 2 has value of 1
+
+Matchers.tests.cpp:<line number>: FAILED:
+  REQUIRE_THROWS_MATCHES( throwsTranslatedException( 3 ), TranslatedException, TranslatedMatcher{} )
+with expansion:
+  TranslatedException with value 3 has value of 1
+
+-------------------------------------------------------------------------------
 Exception message can be matched
 -------------------------------------------------------------------------------
 Matchers.tests.cpp:<line number>
@@ -20260,6 +20276,6 @@ Misc.tests.cpp:<line number>
 Misc.tests.cpp:<line number>: PASSED:
 
 ===============================================================================
-test cases:  456 |  336 passed |  96 failed | 6 skipped | 18 failed as expected
-assertions: 2433 | 2232 passed | 158 failed | 43 failed as expected
+test cases:  457 |  336 passed |  97 failed | 6 skipped | 18 failed as expected
+assertions: 2435 | 2232 passed | 160 failed | 43 failed as expected
 

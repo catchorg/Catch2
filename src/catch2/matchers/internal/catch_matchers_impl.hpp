@@ -9,6 +9,7 @@
 #define CATCH_MATCHERS_IMPL_HPP_INCLUDED
 
 #include <catch2/internal/catch_assertion_handler.hpp>
+#include <catch2/interfaces/catch_interfaces_registry_hub.hpp>
 #include <catch2/internal/catch_source_line_info.hpp>
 #include <catch2/internal/catch_decomposer.hpp>
 #include <catch2/internal/catch_preprocessor_internal_stringify.hpp>
@@ -49,6 +50,28 @@ namespace Catch {
         {}
     };
 
+    // Like `MatchExpr`, but for matching a caught exception. Must only
+    // be streamed while the exception is being handled, because it is
+    // printed through the registered exception translators.
+    template<typename ArgT, typename MatcherT>
+    class ExceptionMatchExpr final : public ITransientExpression {
+        MatcherT const& m_matcher;
+
+        static void streamFn( void const* self, std::ostream& os ) {
+            auto const& expr = *static_cast<ExceptionMatchExpr const*>(
+                static_cast<ITransientExpression const*>( self ) );
+            os << Catch::translateActiveException()
+               << ' '
+               << expr.m_matcher.toString();
+        }
+
+    public:
+        constexpr ExceptionMatchExpr( ArgT const& arg, MatcherT const& matcher )
+        :   ITransientExpression{ &streamFn, true, matcher.match( arg ) },
+            m_matcher( matcher )
+        {}
+    };
+
 #ifdef __clang__
 #    pragma clang diagnostic pop
 #elif defined __GNUC__
@@ -69,6 +92,12 @@ namespace Catch {
     constexpr MatchExpr<ArgT, MatcherT>
     makeMatchExpr( ArgT&& arg, MatcherT const& matcher ) {
         return MatchExpr<ArgT, MatcherT>( CATCH_FORWARD(arg), matcher );
+    }
+
+    template<typename ArgT, typename MatcherT>
+    constexpr ExceptionMatchExpr<ArgT, MatcherT>
+    makeExceptionMatchExpr( ArgT const& arg, MatcherT const& matcher ) {
+        return ExceptionMatchExpr<ArgT, MatcherT>( arg, matcher );
     }
 
 } // namespace Catch
@@ -98,7 +127,7 @@ namespace Catch {
                 catchAssertionHandler.handleUnexpectedExceptionNotThrown(); \
             } \
             catch( exceptionType const& ex ) { \
-                catchAssertionHandler.handleExpr( Catch::makeMatchExpr( ex, matcher ) ); \
+                catchAssertionHandler.handleExpr( Catch::makeExceptionMatchExpr( ex, matcher ) ); \
             } \
             catch( ... ) { \
                 catchAssertionHandler.handleUnexpectedInflightException(); \
