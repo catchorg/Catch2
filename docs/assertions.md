@@ -47,7 +47,7 @@ Example:
 ```cpp
 Status ret = someFunction();
 REQUIRE_FALSE(ret); // ret must evaluate to false, and Catch2 will print
-                    // out the value of ret if possibly
+                    // out the value of ret if possible
 ```
 
 
