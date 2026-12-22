@@ -108,7 +108,7 @@ namespace Catch {
         CATCH_INTERNAL_SUPPRESS_GLOBALS_WARNINGS                           \
         namespace {                                                        \
             const Catch::ReporterRegistrar<reporterType>                   \
-                INTERNAL_CATCH_UNIQUE_NAME( catch_internal_RegistrarFor )( \
+                INTERNAL_CATCH_UNIQUE_NAME( catch_internal_RegistrarFor )( /* NOLINT */ \
                     name );                                                \
         }                                                                  \
         CATCH_INTERNAL_STOP_WARNINGS_SUPPRESSION
@@ -118,7 +118,7 @@ namespace Catch {
         CATCH_INTERNAL_SUPPRESS_GLOBALS_WARNINGS                           \
         namespace {                                                        \
             const Catch::ListenerRegistrar<listenerType>                   \
-                INTERNAL_CATCH_UNIQUE_NAME( catch_internal_RegistrarFor )( \
+                INTERNAL_CATCH_UNIQUE_NAME( catch_internal_RegistrarFor )( /* NOLINT */ \
                     #listenerType##_catch_sr );                            \
         }                                                                  \
         CATCH_INTERNAL_STOP_WARNINGS_SUPPRESSION
