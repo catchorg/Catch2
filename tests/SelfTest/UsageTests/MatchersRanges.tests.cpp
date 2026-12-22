@@ -21,6 +21,7 @@
 #include <initializer_list>
 #include <list>
 #include <map>
+#include <ostream>
 #include <type_traits>
 #include <vector>
 #include <memory>
@@ -209,6 +210,14 @@ namespace {
 
         std::vector<int>::iterator begin() { return m_elements.begin(); }
         std::vector<int>::iterator end() { return m_elements.end(); }
+
+        // Stringifying a range needs const iteration, which this type
+        // does not have. Some compilers (MSVC) still detect it as a range,
+        // so give it an explicit stream operator to keep the test portable.
+        friend std::ostream& operator<<( std::ostream& os,
+                                         non_const_iterable const& ) {
+            return os << "non_const_iterable";
+        }
     };
 } // end unnamed namespace
 
