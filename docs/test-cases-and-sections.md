@@ -104,7 +104,7 @@ This macro maps onto ```TEST_CASE``` and works in the same way, except that the 
 * **THEN(** _something_ **)**
 
 These macros map onto ```SECTION```s except that the section names are the _something_ texts prefixed by
-"given: ", "when: " or "then: " respectively. These macros also map onto the AAA or A<sup>3</sup> test pattern
+"Given: ", "When: " or "Then: " respectively. These macros also map onto the AAA or A<sup>3</sup> test pattern
 (standing either for [Assemble-Activate-Assert](http://wiki.c2.com/?AssembleActivateAssert) or
 [Arrange-Act-Assert](http://wiki.c2.com/?ArrangeActAssert)), and in this context, the macros provide both code
 documentation and reporting of these parts of a test case without the need for extra comments or code to do so.
@@ -166,6 +166,18 @@ with a more complicated (and failing) example.
 When any of these macros are used the console reporter recognises them and formats the test case header such that the Givens, Whens and Thens are aligned to aid readability.
 
 Other than the additional prefixes and the formatting in the console reporter these macros behave exactly as ```TEST_CASE```s and ```SECTION```s. As such there is nothing enforcing the correct sequencing of these macros - that's up to the programmer!
+
+The prefixes are part of the test case and section names, so they also have
+to be used when [selecting test cases](command-line.md#specifying-which-tests-to-run)
+or [sections](filtering-execution-path.md#top) to run. The full set of
+section prefixes is "Given: ", "And given: ", "When: ", "And when: ",
+"Then: " and "And: ". The comparison is case-sensitive, but ignores the
+leading whitespace that the macros add for alignment. For the example
+above, only the `WHEN` clause (and the `THEN` nested in it) can be run with
+```
+./tests "Scenario: vector can be sized and resized" -p "c:Given: An empty vector" -p "c:When: push_back() is called"
+```
+whereas `-p "c:An empty vector"` would not match any section.
 
 ## Type parametrised test cases
 
