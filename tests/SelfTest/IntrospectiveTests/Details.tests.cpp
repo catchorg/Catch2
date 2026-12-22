@@ -14,6 +14,9 @@
 
 #include <helpers/type_with_lit_0_comparisons.hpp>
 
+#include <type_traits>
+#include <vector>
+
 #if defined(_MSC_VER)
 #pragma warning(push)
 #pragma warning(disable:4702) // unreachable code in the macro expansions
@@ -129,6 +132,44 @@ TEST_CASE( "Optional supports move ops", "[optional][approvals]" ) {
         opt_B = CATCH_MOVE( opt_A );
         REQUIRE( opt_A->has_moved ); // NOLINT(clang-analyzer-cplusplus.Move)
     }
+}
+
+TEST_CASE( "BinaryExpr exposes its operands and operator",
+           "[decomposition][binary-expr]" ) {
+    CATCH_INTERNAL_START_WARNINGS_SUPPRESSION
+    CATCH_INTERNAL_SUPPRESS_PARENTHESES_WARNINGS
+
+    SECTION( "Operands captured by value" ) {
+        int a = 1;
+        int b = 2;
+        auto const& expr = Catch::Decomposer{} <= a == b;
+        STATIC_REQUIRE( std::is_same<decltype( expr.lhs() ), int const&>::value );
+        STATIC_REQUIRE( std::is_same<decltype( expr.rhs() ), int const&>::value );
+        STATIC_REQUIRE( std::is_same<decltype( expr.op() ), Catch::StringRef>::value );
+        REQUIRE( expr.lhs() == 1 );
+        REQUIRE( expr.rhs() == 2 );
+        REQUIRE( expr.op() == Catch::StringRef( "==" ) );
+        REQUIRE_FALSE( expr.getResult() );
+    }
+    SECTION( "Operands captured by reference" ) {
+        // Non-const lvalues: the stored LhsT is `std::vector<int>&`, but the
+        // accessors must still hand out const references to the originals.
+        std::vector<int> v1{ 1, 2, 3 };
+        std::vector<int> v2{ 1, 3, 4 };
+        auto const& expr = Catch::Decomposer{} <= v1 != v2;
+        STATIC_REQUIRE( std::is_same<decltype( expr.lhs() ),
+                                     std::vector<int> const&>::value );
+        STATIC_REQUIRE( std::is_same<decltype( expr.rhs() ),
+                                     std::vector<int> const&>::value );
+        REQUIRE( &expr.lhs() == &v1 );
+        REQUIRE( &expr.rhs() == &v2 );
+        REQUIRE( expr.lhs()[1] == 2 );
+        REQUIRE( expr.rhs()[2] == 4 );
+        REQUIRE( expr.op() == Catch::StringRef( "!=" ) );
+        REQUIRE( expr.getResult() );
+    }
+
+    CATCH_INTERNAL_STOP_WARNINGS_SUPPRESSION
 }
 
 TEST_CASE( "Decomposer checks that the argument is 0 when handling "

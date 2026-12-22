@@ -243,6 +243,16 @@ namespace Catch {
             m_op( op ),
             m_rhs( rhs )
         {}
+
+        // Read-only access to the decomposed operands and the operator,
+        // e.g. for building custom diagnostics for failed comparisons.
+        constexpr std::remove_reference_t<LhsT> const& lhs() const {
+            return m_lhs;
+        }
+        constexpr std::remove_reference_t<RhsT> const& rhs() const {
+            return m_rhs;
+        }
+        constexpr StringRef op() const { return m_op; }
     };
 
     template<typename LhsT>
@@ -260,6 +270,10 @@ namespace Catch {
         :   ITransientExpression{ &streamFn, false, static_cast<bool>(lhs) },
             m_lhs( lhs )
         {}
+
+        constexpr std::remove_reference_t<LhsT> const& lhs() const {
+            return m_lhs;
+        }
     };
 
 

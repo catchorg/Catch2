@@ -2841,6 +2841,90 @@ with expansion:
   {?} is empty
 
 -------------------------------------------------------------------------------
+BinaryExpr exposes its operands and operator
+  Operands captured by value
+-------------------------------------------------------------------------------
+Details.tests.cpp:<line number>
+...............................................................................
+
+Details.tests.cpp:<line number>: PASSED:
+with message:
+  std::is_same<decltype( expr.lhs() ), int const&>::value
+
+Details.tests.cpp:<line number>: PASSED:
+with message:
+  std::is_same<decltype( expr.rhs() ), int const&>::value
+
+Details.tests.cpp:<line number>: PASSED:
+with message:
+  std::is_same<decltype( expr.op() ), Catch::StringRef>::value
+
+Details.tests.cpp:<line number>: PASSED:
+  REQUIRE( expr.lhs() == 1 )
+with expansion:
+  1 == 1
+
+Details.tests.cpp:<line number>: PASSED:
+  REQUIRE( expr.rhs() == 2 )
+with expansion:
+  2 == 2
+
+Details.tests.cpp:<line number>: PASSED:
+  REQUIRE( expr.op() == Catch::StringRef( "==" ) )
+with expansion:
+  == == ==
+
+Details.tests.cpp:<line number>: PASSED:
+  REQUIRE_FALSE( expr.getResult() )
+with expansion:
+  !false
+
+-------------------------------------------------------------------------------
+BinaryExpr exposes its operands and operator
+  Operands captured by reference
+-------------------------------------------------------------------------------
+Details.tests.cpp:<line number>
+...............................................................................
+
+Details.tests.cpp:<line number>: PASSED:
+with message:
+  std::is_same<decltype( expr.lhs() ), std::vector<int> const&>::value
+
+Details.tests.cpp:<line number>: PASSED:
+with message:
+  std::is_same<decltype( expr.rhs() ), std::vector<int> const&>::value
+
+Details.tests.cpp:<line number>: PASSED:
+  REQUIRE( &expr.lhs() == &v1 )
+with expansion:
+  0x<hex digits> == 0x<hex digits>
+
+Details.tests.cpp:<line number>: PASSED:
+  REQUIRE( &expr.rhs() == &v2 )
+with expansion:
+  0x<hex digits> == 0x<hex digits>
+
+Details.tests.cpp:<line number>: PASSED:
+  REQUIRE( expr.lhs()[1] == 2 )
+with expansion:
+  2 == 2
+
+Details.tests.cpp:<line number>: PASSED:
+  REQUIRE( expr.rhs()[2] == 4 )
+with expansion:
+  4 == 4
+
+Details.tests.cpp:<line number>: PASSED:
+  REQUIRE( expr.op() == Catch::StringRef( "!=" ) )
+with expansion:
+  != == !=
+
+Details.tests.cpp:<line number>: PASSED:
+  REQUIRE( expr.getResult() )
+with expansion:
+  true
+
+-------------------------------------------------------------------------------
 CAPTURE can deal with complex expressions
 -------------------------------------------------------------------------------
 Message.tests.cpp:<line number>
@@ -20260,6 +20344,6 @@ Misc.tests.cpp:<line number>
 Misc.tests.cpp:<line number>: PASSED:
 
 ===============================================================================
-test cases:  456 |  336 passed |  96 failed | 6 skipped | 18 failed as expected
-assertions: 2433 | 2232 passed | 158 failed | 43 failed as expected
+test cases:  457 |  337 passed |  96 failed | 6 skipped | 18 failed as expected
+assertions: 2448 | 2247 passed | 158 failed | 43 failed as expected
 
