@@ -13,7 +13,8 @@ elsewhere. For now, these macros are separated into 2 rough categories,
 stringification machinery to the _expr_ and records the result. As with
 `if`, the block after a `CHECKED_IF` is entered only if the expression
 evaluates to `true`. `CHECKED_ELSE( expr )` work similarly, but the block
-is entered only if the _expr_ evaluated to `false`.
+is entered only if the _expr_ evaluated to `false`. Either way, the
+recorded expression is counted as a passed assertion in the totals.
 
 > `CHECKED_X` macros were changed to not count as failure in Catch2 3.0.1.
 
@@ -33,6 +34,8 @@ CHECKED_IF( a == b ) {
 `CHECK_NOFAIL( expr )` is a variant of `CHECK` that does not fail the test
 case if _expr_ evaluates to `false`. This can be useful for checking some
 assumption, that might be violated without the test necessarily failing.
+A failed `CHECK_NOFAIL` is counted as a passed assertion in the totals,
+and therefore also satisfies `-w NoAssertions`.
 
 Example output:
 ```
