@@ -8,12 +8,17 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <catch2/catch_assertion_result.hpp>
+#include <catch2/catch_section_info.hpp>
 #include <catch2/catch_test_case_info.hpp>
+#include <catch2/catch_test_run_info.hpp>
+#include <catch2/catch_totals.hpp>
 #include <catch2/catch_config.hpp>
 #include <catch2/interfaces/catch_interfaces_reporter.hpp>
 #include <catch2/interfaces/catch_interfaces_reporter_factory.hpp>
 #include <catch2/interfaces/catch_interfaces_registry_hub.hpp>
 #include <catch2/internal/catch_console_colour.hpp>
+#include <catch2/internal/catch_console_width.hpp>
 #include <catch2/internal/catch_enforce.hpp>
 #include <catch2/internal/catch_list.hpp>
 #include <catch2/internal/catch_reporter_registry.hpp>
@@ -343,4 +348,145 @@ TEST_CASE( "rejectSuperfluousConfigKeys helper",
         ContainsSubstring( "Unknown reporter argument: Xbar" ) );
     REQUIRE_NOTHROW(
         Catch::rejectSuperfluousConfigKeys( options, { "Xfoo", "Xbaz", "Xbar" } ) );
+}
+
+namespace {
+    // Returns all lines in `text` that are longer than `maxWidth`, except
+    // for lines containing `exempt` (source locations are intentionally
+    // never wrapped, so that IDEs can parse them).
+    std::vector<std::string> linesLongerThan( std::string const& text,
+                                              std::size_t maxWidth,
+                                              std::string const& exempt ) {
+        std::vector<std::string> tooLong;
+        std::istringstream iss( text );
+        std::string line;
+        while ( std::getline( iss, line ) ) {
+            if ( line.size() > maxWidth &&
+                 line.find( exempt ) == std::string::npos ) {
+                tooLong.push_back( line );
+            }
+        }
+        return tooLong;
+    }
+} // namespace
+
+TEST_CASE( "Console reporter respects CATCH_CONFIG_CONSOLE_WIDTH - #1339",
+           "[reporters][console-reporter][console-width]" ) {
+    using Catch::Matchers::ContainsSubstring;
+    using namespace std::string_literals;
+
+    auto const& factories =
+        Catch::getRegistryHub().getReporterRegistry().getFactories();
+    auto it = factories.find( "console" );
+    REQUIRE( it != factories.end() );
+
+    auto sstream = Catch::Detail::make_unique<StringIStream>();
+    auto& sstreamRef = *sstream;
+
+    Catch::ConfigData cfg_data;
+    cfg_data.rngSeed = 1234;
+    Catch::Config config( cfg_data );
+    auto reporter = it->second->create( Catch::ReporterConfig{
+        &config,
+        CATCH_MOVE( sstream ),
+        Catch::ColourMode::None,
+        Catch::Verbosity::Normal,
+        {} } );
+
+    // Content lines (and separators) are CATCH_CONFIG_CONSOLE_WIDTH - 1 wide.
+    const std::size_t maxWidth = CATCH_CONFIG_CONSOLE_WIDTH - 1;
+    const std::string fakeFile = "fake-console-width-file.cpp";
+
+    // Long enough to exceed any reasonable configured console width,
+    // with plenty of spaces so that it can be wrapped.
+    std::string longText;
+    while ( longText.size() < 3 * CATCH_CONFIG_CONSOLE_WIDTH ) {
+        longText += "someIdentifier == otherIdentifier && ";
+    }
+    longText += "lastIdentifier";
+
+    SECTION( "Original expression of a failed assertion is wrapped" ) {
+        Catch::TestRunInfo runInfo( "console-width-test"_catch_sr );
+        Catch::TestCaseInfo testInfo{
+            ""s,
+            { "console width test case"_catch_sr, "[fake]"_catch_sr },
+            { fakeFile.c_str(), 1 } };
+        Catch::SectionInfo sectionInfo( { fakeFile.c_str(), 1 },
+                                        "console width test case" );
+
+        Catch::AssertionInfo assertionInfo{
+            "REQUIRE"_catch_sr,
+            { fakeFile.c_str(), 2 },
+            Catch::StringRef( longText ),
+            Catch::ResultDisposition::Normal };
+        Catch::AssertionResultData data( Catch::ResultWas::ExpressionFailed,
+                                         Catch::LazyExpression( false ) );
+        data.reconstructedExpression = "false";
+        Catch::AssertionResult result( assertionInfo, CATCH_MOVE( data ) );
+        Catch::Totals totals;
+        totals.assertions.failed = 1;
+        Catch::AssertionStats stats( result, {}, totals );
+
+        reporter->testRunStarting( runInfo );
+        reporter->testCaseStarting( testInfo );
+        reporter->sectionStarting( sectionInfo );
+        reporter->assertionEnded( stats );
+
+        auto output = sstreamRef.str();
+        // Sanity check: the expression actually got printed (in some form)
+        REQUIRE_THAT( output, ContainsSubstring( "lastIdentifier"s ) );
+        REQUIRE_THAT( output, ContainsSubstring( "REQUIRE( someIdentifier"s ) );
+
+        auto tooLong = linesLongerThan( output, maxWidth, fakeFile );
+        CAPTURE( output );
+        for ( auto const& line : tooLong ) {
+            INFO( "Line of length " << line.size()
+                                    << " exceeds console width " << maxWidth
+                                    << ": " << line );
+            CHECK( line.size() <= maxWidth );
+        }
+    }
+
+    SECTION( "Run info banner is wrapped" ) {
+        // A long executable name should not push the banner past the
+        // configured console width.
+        Catch::TestRunInfo runInfo{ Catch::StringRef( longText ) };
+        Catch::TestCaseInfo testInfo{
+            ""s,
+            { "console width test case"_catch_sr, "[fake]"_catch_sr },
+            { fakeFile.c_str(), 1 } };
+        Catch::SectionInfo sectionInfo( { fakeFile.c_str(), 1 },
+                                        "console width test case" );
+
+        Catch::AssertionInfo assertionInfo{
+            "REQUIRE"_catch_sr,
+            { fakeFile.c_str(), 2 },
+            "a == b"_catch_sr,
+            Catch::ResultDisposition::Normal };
+        Catch::AssertionResultData data( Catch::ResultWas::ExpressionFailed,
+                                         Catch::LazyExpression( false ) );
+        data.reconstructedExpression = "1 == 2";
+        Catch::AssertionResult result( assertionInfo, CATCH_MOVE( data ) );
+        Catch::Totals totals;
+        totals.assertions.failed = 1;
+        Catch::AssertionStats stats( result, {}, totals );
+
+        reporter->testRunStarting( runInfo );
+        reporter->testCaseStarting( testInfo );
+        reporter->sectionStarting( sectionInfo );
+        reporter->assertionEnded( stats );
+
+        auto output = sstreamRef.str();
+        REQUIRE_THAT( output, ContainsSubstring( "host application"s ) );
+        REQUIRE_THAT( output, ContainsSubstring( "Run with -? for options"s ) );
+
+        auto tooLong = linesLongerThan( output, maxWidth, fakeFile );
+        CAPTURE( output );
+        for ( auto const& line : tooLong ) {
+            INFO( "Line of length " << line.size()
+                                    << " exceeds console width " << maxWidth
+                                    << ": " << line );
+            CHECK( line.size() <= maxWidth );
+        }
+    }
 }
