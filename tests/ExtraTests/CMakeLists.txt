@@ -560,6 +560,25 @@ set_tests_properties(PrematureExitGuardFileCanBeUsedFromCLI::CheckWithoutCrash
 )
 
 
+add_executable(ReportingCrashWithXmlReporter ${TESTS_DIR}/X41-ReportingCrashWithXmlReporter.cpp)
+target_link_libraries(ReportingCrashWithXmlReporter PRIVATE Catch2::Catch2WithMain)
+add_test(
+  NAME Reporters::CrashInXmlReporter
+  COMMAND ${CMAKE_COMMAND} -E env $<TARGET_FILE:ReportingCrashWithXmlReporter> --reporter XML --success
+)
+string(CONCAT regexp
+  "<StdOut>[ \r\n]*Earlier partial stdout[.] Before assertion stdout[.] Before crash stdout[.]"
+  "[ \r\n]*</StdOut>[ \r\n]*<StdErr>[ \r\n]*"
+  "Earlier partial stderr[.] Before assertion stderr[.] Before crash stderr[.]"
+  "[ \r\n]*</StdErr>.*</Catch2TestRun>"
+)
+set_tests_properties(Reporters::CrashInXmlReporter
+  PROPERTIES
+    PASS_REGULAR_EXPRESSION "${regexp}"
+    LABELS "uses-signals"
+)
+
+
 add_executable(AssertionStartingEventGoesBeforeAssertionIsEvaluated
   X20-AssertionStartingEventGoesBeforeAssertionIsEvaluated.cpp
 )

@@ -407,8 +407,8 @@ namespace Catch {
         seedRng( *m_config );
 
         uint64_t testRuns = 0;
-        std::string redirectedCout;
-        std::string redirectedCerr;
+        m_redirectedCout.clear();
+        m_redirectedCerr.clear();
         do {
             m_trackerContext.startCycle();
             m_testCaseTracker = &SectionTracker::acquire(m_trackerContext, TestCaseTracking::NameAndLocationRef(testInfo.name, testInfo.lineInfo));
@@ -421,8 +421,8 @@ namespace Catch {
             std::string oneRunCout = m_outputRedirect->getStdout();
             std::string oneRunCerr = m_outputRedirect->getStderr();
             m_outputRedirect->clearBuffers();
-            redirectedCout += oneRunCout;
-            redirectedCerr += oneRunCerr;
+            m_redirectedCout += oneRunCout;
+            m_redirectedCerr += oneRunCerr;
 
             updateTotalsFromAtomics();
             const auto singleRunTotals = m_totals.delta(beforeRunTotals);
@@ -442,8 +442,8 @@ namespace Catch {
         testCase.tearDownTestCase();
         m_reporter->testCaseEnded(TestCaseStats(testInfo,
                                   deltaTotals,
-                                  CATCH_MOVE(redirectedCout),
-                                  CATCH_MOVE(redirectedCerr),
+                                  CATCH_MOVE(m_redirectedCout),
+                                  CATCH_MOVE(m_redirectedCerr),
                                   aborting()));
 
         m_activeTestCase = nullptr;
@@ -693,6 +693,10 @@ namespace Catch {
         // using multiple threads, but the worst thing that can happen
         // is that the process aborts harder :-D
         Detail::LockGuard lock( m_assertionMutex );
+        auto _ = scopedDeactivate( *m_outputRedirect );
+
+        m_redirectedCout += m_outputRedirect->getStdout();
+        m_redirectedCerr += m_outputRedirect->getStderr();
 
         // Best effort cleanup for sections that have not been destructed yet
         // Since this is a fatal error, we have not had and won't have the opportunity to destruct them properly
@@ -719,8 +723,8 @@ namespace Catch {
         deltaTotals.assertions.failed = 1;
         m_reporter->testCaseEnded(TestCaseStats(testInfo,
                                   deltaTotals,
-                                  std::string(),
-                                  std::string(),
+                                  CATCH_MOVE(m_redirectedCout),
+                                  CATCH_MOVE(m_redirectedCerr),
                                   false));
         m_totals.testCases.failed++;
         updateTotalsFromAtomics();
