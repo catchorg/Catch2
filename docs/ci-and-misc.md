@@ -31,6 +31,12 @@ The disadvantage is that, being specific to Catch, no existing build servers und
 
 The JUnit Reporter writes in an XML format that mimics the JUnit ANT schema.
 
+The suite's `tests` attribute counts the `<testcase>` elements in the
+report. A single Catch2 test case can produce multiple entries for nested
+sections. Each entry contributes at most once to the suite's error, failure
+or skip counts. The `assertions` property records the total number of
+assertions, previously reported in `tests`.
+
 The advantage of this format is that the JUnit Ant schema is widely understood by most build servers and so can usually be consumed with no additional work.
 
 The disadvantage is that this schema was designed to correspond to how JUnit works - and there is a significant mismatch with how Catch works. Additionally the format is not streamable (because opening elements hold counts of failed and passing tests as attributes) - so the whole test run must complete before it can be written.
