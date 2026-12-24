@@ -88,7 +88,8 @@ namespace {
 
             case '>':
                 // See: http://www.w3.org/TR/xml/#syntax
-                if ( idx > 2 && m_str[idx - 1] == ']' && m_str[idx - 2] == ']' ) {
+                if ( idx >= 2 && m_str[idx - 1] == ']' &&
+                     m_str[idx - 2] == ']' ) {
                     write_to( idx );
                     os << "&gt;"_sr;
                 }
