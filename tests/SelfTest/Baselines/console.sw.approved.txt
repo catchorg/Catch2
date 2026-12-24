@@ -3986,6 +3986,31 @@ with expansion:
   !false
 
 -------------------------------------------------------------------------------
+Console reporter prints nested section durations in entry order
+-------------------------------------------------------------------------------
+Reporters.tests.cpp:<line number>
+...............................................................................
+
+Reporters.tests.cpp:<line number>: PASSED:
+  REQUIRE( givenPos != std::string::npos )
+with expansion:
+  9
+  !=
+  18446744073709551615 (0x<hex digits>)
+
+Reporters.tests.cpp:<line number>: PASSED:
+  REQUIRE( thenPos != std::string::npos )
+with expansion:
+  31
+  !=
+  18446744073709551615 (0x<hex digits>)
+
+Reporters.tests.cpp:<line number>: PASSED:
+  CHECK( givenPos < thenPos )
+with expansion:
+  9 < 31
+
+-------------------------------------------------------------------------------
 Contains string matcher
 -------------------------------------------------------------------------------
 Matchers.tests.cpp:<line number>
@@ -20260,6 +20285,6 @@ Misc.tests.cpp:<line number>
 Misc.tests.cpp:<line number>: PASSED:
 
 ===============================================================================
-test cases:  456 |  336 passed |  96 failed | 6 skipped | 18 failed as expected
-assertions: 2433 | 2232 passed | 158 failed | 43 failed as expected
+test cases:  457 |  337 passed |  96 failed | 6 skipped | 18 failed as expected
+assertions: 2436 | 2235 passed | 158 failed | 43 failed as expected
 

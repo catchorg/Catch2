@@ -130,6 +130,7 @@
 :test-result: PASS Composed generic matchers shortcircuit
 :test-result: PASS Composed matchers shortcircuit
 :test-result: PASS ConcatGenerator
+:test-result: PASS Console reporter prints nested section durations in entry order
 :test-result: FAIL Contains string matcher
 :test-result: PASS Copy and then generate a range
 :test-result: PASS Cout stream properly declares it writes to stdout

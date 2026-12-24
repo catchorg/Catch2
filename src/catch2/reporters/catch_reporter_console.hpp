@@ -11,6 +11,9 @@
 #include <catch2/reporters/catch_reporter_streaming_base.hpp>
 #include <catch2/internal/catch_unique_ptr.hpp>
 
+#include <string>
+#include <vector>
+
 namespace Catch {
     // Fwd decls
     class TablePrinter;
@@ -55,9 +58,11 @@ namespace Catch {
         void printHeaderString(std::string const& _string, std::size_t indent = 0);
 
         void printTotalsDivider(Totals const& totals);
+        void flushPendingSectionDurations();
 
         bool m_headerPrinted = false;
         bool m_testRunInfoPrinted = false;
+        std::vector<std::string> m_pendingSectionDurations;
     };
 
 } // end namespace Catch

@@ -305,6 +305,8 @@
 ##teamcity[testFinished name='Composed matchers shortcircuit' duration="{duration}"]
 ##teamcity[testStarted name='ConcatGenerator']
 ##teamcity[testFinished name='ConcatGenerator' duration="{duration}"]
+##teamcity[testStarted name='Console reporter prints nested section durations in entry order']
+##teamcity[testFinished name='Console reporter prints nested section durations in entry order' duration="{duration}"]
 ##teamcity[testStarted name='Contains string matcher']
 ##teamcity[testFailed name='Contains string matcher' message='Matchers.tests.cpp:<line number>|n...............................................................................|n|nMatchers.tests.cpp:<line number>|nexpression failed|n  CHECK_THAT( testStringForMatching(), ContainsSubstring( "not there", Catch::CaseSensitive::No ) )|nwith expansion:|n  "this string contains |'abc|' as a substring" contains: "not there" (case insensitive)|n']
 ##teamcity[testFailed name='Contains string matcher' message='Matchers.tests.cpp:<line number>|nexpression failed|n  CHECK_THAT( testStringForMatching(), ContainsSubstring( "STRING" ) )|nwith expansion:|n  "this string contains |'abc|' as a substring" contains: "STRING"|n']

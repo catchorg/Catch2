@@ -312,6 +312,7 @@ at AssertionHandler.tests.cpp:<line number>
     <testCase name="uniform_integer_distribution can return the bounds" duration="{duration}"/>
   </file>
   <file path="tests/<exe-name>/IntrospectiveTests/Reporters.tests.cpp">
+    <testCase name="Console reporter prints nested section durations in entry order" duration="{duration}"/>
     <testCase name="Multireporter calls reporters and listeners in correct order" duration="{duration}"/>
     <testCase name="Multireporter updates ReporterPreferences properly" duration="{duration}"/>
     <testCase name="Multireporter updates ReporterPreferences properly/Adding listeners" duration="{duration}"/>
