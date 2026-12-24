@@ -64,6 +64,7 @@ namespace Matchers {
         StringMatcherBase( CATCH_MOVE( comparator ), "contains"_sr, caseSensitivity ) {}
 
     bool StringContainsMatcher::match( std::string const& source ) const {
+        if ( m_target.empty() ) { return true; }
         if ( m_caseSensitivity == CaseSensitive::Yes ) {
             return contains( source, m_target );
         }
