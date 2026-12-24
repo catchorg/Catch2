@@ -51,12 +51,17 @@ There is a simple and a slightly more advanced version of the `BENCHMARK` macro.
 
 Let's have a look how a naive Fibonacci implementation could be benchmarked:
 ```c++
+#include <cstdint>
+
 std::uint64_t Fibonacci(std::uint64_t number) {
     return number < 2 ? 1 : Fibonacci(number - 1) + Fibonacci(number - 2);
 }
 ```
 Now the most straight forward way to benchmark this function, is just adding a `BENCHMARK` macro to our test case:
 ```c++
+#include <catch2/benchmark/catch_benchmark.hpp>
+#include <catch2/catch_test_macros.hpp>
+
 TEST_CASE("Fibonacci") {
     CHECK(Fibonacci(0) == 1);
     // some more asserts..
