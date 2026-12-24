@@ -10,6 +10,7 @@
 #include <catch2/internal/catch_stringref.hpp>
 
 #include <cstring>
+#include <set>
 
 TEST_CASE( "StringRef", "[Strings][StringRef]" ) {
     using Catch::StringRef;
@@ -202,5 +203,49 @@ TEST_CASE("StringRef::compare", "[Strings][StringRef][approvals]") {
         REQUIRE(sr2.compare(sr3) > 0);
         REQUIRE(sr3.compare(sr1) < 0);
         REQUIRE(sr3.compare(sr2) < 0);
+    }
+}
+
+TEST_CASE( "StringRef comparisons include embedded nulls",
+           "[Strings][StringRef][approvals]" ) {
+    using Catch::StringRef;
+    using Catch::operator""_sr;
+
+    SECTION( "Equal lengths with different characters after the null" ) {
+        const auto lhs = "a\0b"_sr;
+        const auto rhs = "a\0c"_sr;
+
+        CHECK( lhs != rhs );
+        CHECK( lhs < rhs );
+        CHECK_FALSE( rhs < lhs );
+        CHECK( lhs.compare( rhs ) < 0 );
+        CHECK( rhs.compare( lhs ) > 0 );
+    }
+
+    SECTION( "Characters after the null take precedence over length" ) {
+        const auto shorter = "a\0z"_sr;
+        const auto longer = "a\0aa"_sr;
+
+        CHECK_FALSE( shorter < longer );
+        CHECK( longer < shorter );
+        CHECK( shorter.compare( longer ) > 0 );
+        CHECK( longer.compare( shorter ) < 0 );
+    }
+
+    SECTION( "Matching prefixes are ordered by length" ) {
+        const auto prefix = "a\0b"_sr;
+        const auto longer = "a\0b\0"_sr;
+
+        CHECK( prefix < longer );
+        CHECK_FALSE( longer < prefix );
+        CHECK( prefix.compare( longer ) < 0 );
+        CHECK( longer.compare( prefix ) > 0 );
+        CHECK( prefix.compare( prefix ) == 0 );
+    }
+
+    SECTION( "Ordered containers keep distinct strings" ) {
+        const std::set<StringRef> strings{ "a\0b"_sr, "a\0c"_sr };
+
+        CHECK( strings.size() == 2 );
     }
 }
