@@ -157,13 +157,13 @@ ok {test-number} -
 # #1954 - 7 arg template test case sig compiles - 5, 3, 1, 1, 1, 0, 0
 ok {test-number} -
 # #2152 - ULP checks between differently signed values were wrong - double
-ok {test-number} - smallest_non_zero, WithinULP( -smallest_non_zero, 2 ) for: 0.0 is within 2 ULPs of -4.9406564584124654e-324 ([-1.4821969375237396e-323, 4.9406564584124654e-324])
+ok {test-number} - smallest_non_zero, WithinULP( -smallest_non_zero, 2 ) for: 4.9406564584124654e-324 is within 2 ULPs of -4.9406564584124654e-324 ([-1.4821969375237396e-323, 4.9406564584124654e-324])
 # #2152 - ULP checks between differently signed values were wrong - double
-ok {test-number} - smallest_non_zero, !WithinULP( -smallest_non_zero, 1 ) for: 0.0 not is within 1 ULPs of -4.9406564584124654e-324 ([-9.8813129168249309e-324, -0.0000000000000000e+00])
+ok {test-number} - smallest_non_zero, !WithinULP( -smallest_non_zero, 1 ) for: 4.9406564584124654e-324 not is within 1 ULPs of -4.9406564584124654e-324 ([-9.8813129168249309e-324, -0.0000000000000000e+00])
 # #2152 - ULP checks between differently signed values were wrong - float
-ok {test-number} - smallest_non_zero, WithinULP( -smallest_non_zero, 2 ) for: 0.0f is within 2 ULPs of -1.40129846e-45f ([-4.20389539e-45, 1.40129846e-45])
+ok {test-number} - smallest_non_zero, WithinULP( -smallest_non_zero, 2 ) for: 1.40129846e-45f is within 2 ULPs of -1.40129846e-45f ([-4.20389539e-45, 1.40129846e-45])
 # #2152 - ULP checks between differently signed values were wrong - float
-ok {test-number} - smallest_non_zero, !WithinULP( -smallest_non_zero, 1 ) for: 0.0f not is within 1 ULPs of -1.40129846e-45f ([-2.80259693e-45, -0.00000000e+00])
+ok {test-number} - smallest_non_zero, !WithinULP( -smallest_non_zero, 1 ) for: 1.40129846e-45f not is within 1 ULPs of -1.40129846e-45f ([-2.80259693e-45, -0.00000000e+00])
 # #2615 - Throwing in constructor generator fails test case but does not abort
 not ok {test-number} - unexpected exception with message: 'failure to init'; expression was: {Unknown expression after the reported line}
 # #3001: Enum-based bitfields can be captured
@@ -1239,7 +1239,7 @@ ok {test-number} - 1., !WithinRel( 0., 0.99 ) for: 1.0 not and 0.0 are within 99
 # Floating point matchers: double
 ok {test-number} - -0., WithinRel( 0. ) for: -0.0 and 0.0 are within 2.22045e-12% of each other
 # Floating point matchers: double
-ok {test-number} - v1, WithinRel( v2 ) for: 0.0 and 0.0 are within 2.22045e-12% of each other
+ok {test-number} - v1, WithinRel( v2 ) for: 2.2250738585072014e-308 and 2.2250738585072009e-308 are within 2.22045e-12% of each other
 # Floating point matchers: double
 ok {test-number} - 1., WithinAbs( 1., 0 ) for: 1.0 is within 0.0 of 1.0
 # Floating point matchers: double
@@ -1295,7 +1295,7 @@ ok {test-number} - 1.f, !WithinRel( 0.f, 0.99f ) for: 1.0f not and 0.0 are withi
 # Floating point matchers: float
 ok {test-number} - -0.f, WithinRel( 0.f ) for: -0.0f and 0.0 are within 0.00119209% of each other
 # Floating point matchers: float
-ok {test-number} - v1, WithinRel( v2 ) for: 0.0f and 0.0 are within 0.00119209% of each other
+ok {test-number} - v1, WithinRel( v2 ) for: 1.17549435e-38f and 1.1754942106924411e-38 are within 0.00119209% of each other
 # Floating point matchers: float
 ok {test-number} - 1.f, WithinAbs( 1.f, 0 ) for: 1.0f is within 0.0 of 1.0
 # Floating point matchers: float
@@ -4015,6 +4015,26 @@ not ok {test-number} - empty, UnorderedEquals( v ) for: {  } UnorderedEquals: { 
 not ok {test-number} - permuted, UnorderedEquals( v ) for: { 1, 3 } UnorderedEquals: { 1, 2, 3 }
 # Vector matchers that fail
 not ok {test-number} - permuted, UnorderedEquals( v ) for: { 3, 1 } UnorderedEquals: { 1, 2, 3 }
+# Very small floating point values are not stringified as zero
+ok {test-number} - stringify( 1.5e-20 ) == "1.5000000000000001e-20" for: "1.5000000000000001e-20" == "1.5000000000000001e-20"
+# Very small floating point values are not stringified as zero
+ok {test-number} - stringify( -1.5e-20 ) == "-1.5000000000000001e-20" for: "-1.5000000000000001e-20" == "-1.5000000000000001e-20"
+# Very small floating point values are not stringified as zero
+ok {test-number} - stringify( 4.9406564584124654e-324 ) == "4.9406564584124654e-324" for: "4.9406564584124654e-324" == "4.9406564584124654e-324"
+# Very small floating point values are not stringified as zero
+ok {test-number} - stringify( 0.0 ) == "0.0" for: "0.0" == "0.0"
+# Very small floating point values are not stringified as zero
+ok {test-number} - stringify( -0.0 ) == "-0.0" for: "-0.0" == "-0.0"
+# Very small floating point values are not stringified as zero
+ok {test-number} - stringify( 1e-10 ) == "0.0000000001" for: "0.0000000001" == "0.0000000001"
+# Very small floating point values are not stringified as zero
+ok {test-number} - stringify( 1e-30f ) == "1.00000000e-30f" for: "1.00000000e-30f" == "1.00000000e-30f"
+# Very small floating point values are not stringified as zero
+ok {test-number} - stringify( -1e-30f ) == "-1.00000000e-30f" for: "-1.00000000e-30f" == "-1.00000000e-30f"
+# Very small floating point values are not stringified as zero
+ok {test-number} - stringify( 0.0f ) == "0.0f" for: "0.0f" == "0.0f"
+# Very small floating point values are not stringified as zero
+ok {test-number} - stringify( 0.000001f ) == "0.000001f" for: "0.000001f" == "0.000001f"
 # When checked exceptions are thrown they can be expected or unexpected
 ok {test-number} - thisThrows(), std::domain_error
 # When checked exceptions are thrown they can be expected or unexpected
@@ -4885,5 +4905,5 @@ ok {test-number} - q3 == 23. for: 23.0 == 23.0
 ok {test-number} -
 # xmlentitycheck
 ok {test-number} -
-1..2445
+1..2455
 

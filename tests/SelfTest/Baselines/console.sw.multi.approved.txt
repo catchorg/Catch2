@@ -733,14 +733,14 @@ Matchers.tests.cpp:<line number>
 Matchers.tests.cpp:<line number>: PASSED:
   CHECK_THAT( smallest_non_zero, WithinULP( -smallest_non_zero, 2 ) )
 with expansion:
-  0.0 is within 2 ULPs of -4.9406564584124654e-324 ([-1.4821969375237396e-323,
-  4.9406564584124654e-324])
+  4.9406564584124654e-324 is within 2 ULPs of -4.9406564584124654e-324 ([-1.
+  4821969375237396e-323, 4.9406564584124654e-324])
 
 Matchers.tests.cpp:<line number>: PASSED:
   CHECK_THAT( smallest_non_zero, !WithinULP( -smallest_non_zero, 1 ) )
 with expansion:
-  0.0 not is within 1 ULPs of -4.9406564584124654e-324 ([-9.8813129168249309e-
-  324, -0.0000000000000000e+00])
+  4.9406564584124654e-324 not is within 1 ULPs of -4.9406564584124654e-324 ([-
+  9.8813129168249309e-324, -0.0000000000000000e+00])
 
 -------------------------------------------------------------------------------
 #2152 - ULP checks between differently signed values were wrong - float
@@ -751,13 +751,14 @@ Matchers.tests.cpp:<line number>
 Matchers.tests.cpp:<line number>: PASSED:
   CHECK_THAT( smallest_non_zero, WithinULP( -smallest_non_zero, 2 ) )
 with expansion:
-  0.0f is within 2 ULPs of -1.40129846e-45f ([-4.20389539e-45, 1.40129846e-45])
+  1.40129846e-45f is within 2 ULPs of -1.40129846e-45f ([-4.20389539e-45, 1.
+  40129846e-45])
 
 Matchers.tests.cpp:<line number>: PASSED:
   CHECK_THAT( smallest_non_zero, !WithinULP( -smallest_non_zero, 1 ) )
 with expansion:
-  0.0f not is within 1 ULPs of -1.40129846e-45f ([-2.80259693e-45, -0.
-  00000000e+00])
+  1.40129846e-45f not is within 1 ULPs of -1.40129846e-45f ([-2.80259693e-45, -
+  0.00000000e+00])
 
 -------------------------------------------------------------------------------
 #2615 - Throwing in constructor generator fails test case but does not abort
@@ -4923,7 +4924,8 @@ Matchers.tests.cpp:<line number>
 Matchers.tests.cpp:<line number>: PASSED:
   REQUIRE_THAT( v1, WithinRel( v2 ) )
 with expansion:
-  0.0 and 0.0 are within 2.22045e-12% of each other
+  2.2250738585072014e-308 and 2.2250738585072009e-308 are within 2.22045e-12%
+  of each other
 
 -------------------------------------------------------------------------------
 Floating point matchers: double
@@ -5109,7 +5111,8 @@ Matchers.tests.cpp:<line number>
 Matchers.tests.cpp:<line number>: PASSED:
   REQUIRE_THAT( v1, WithinRel( v2 ) )
 with expansion:
-  0.0f and 0.0 are within 0.00119209% of each other
+  1.17549435e-38f and 1.1754942106924411e-38 are within 0.00119209% of each
+  other
 
 -------------------------------------------------------------------------------
 Floating point matchers: float
@@ -16667,6 +16670,76 @@ with expansion:
   { 3, 1 } UnorderedEquals: { 1, 2, 3 }
 
 -------------------------------------------------------------------------------
+Very small floating point values are not stringified as zero
+  Doubles
+-------------------------------------------------------------------------------
+ToStringGeneral.tests.cpp:<line number>
+...............................................................................
+
+ToStringGeneral.tests.cpp:<line number>: PASSED:
+  CHECK( stringify( 1.5e-20 ) == "1.5000000000000001e-20" )
+with expansion:
+  "1.5000000000000001e-20"
+  ==
+  "1.5000000000000001e-20"
+
+ToStringGeneral.tests.cpp:<line number>: PASSED:
+  CHECK( stringify( -1.5e-20 ) == "-1.5000000000000001e-20" )
+with expansion:
+  "-1.5000000000000001e-20"
+  ==
+  "-1.5000000000000001e-20"
+
+ToStringGeneral.tests.cpp:<line number>: PASSED:
+  CHECK( stringify( 4.9406564584124654e-324 ) == "4.9406564584124654e-324" )
+with expansion:
+  "4.9406564584124654e-324"
+  ==
+  "4.9406564584124654e-324"
+
+ToStringGeneral.tests.cpp:<line number>: PASSED:
+  CHECK( stringify( 0.0 ) == "0.0" )
+with expansion:
+  "0.0" == "0.0"
+
+ToStringGeneral.tests.cpp:<line number>: PASSED:
+  CHECK( stringify( -0.0 ) == "-0.0" )
+with expansion:
+  "-0.0" == "-0.0"
+
+ToStringGeneral.tests.cpp:<line number>: PASSED:
+  CHECK( stringify( 1e-10 ) == "0.0000000001" )
+with expansion:
+  "0.0000000001" == "0.0000000001"
+
+-------------------------------------------------------------------------------
+Very small floating point values are not stringified as zero
+  Floats
+-------------------------------------------------------------------------------
+ToStringGeneral.tests.cpp:<line number>
+...............................................................................
+
+ToStringGeneral.tests.cpp:<line number>: PASSED:
+  CHECK( stringify( 1e-30f ) == "1.00000000e-30f" )
+with expansion:
+  "1.00000000e-30f" == "1.00000000e-30f"
+
+ToStringGeneral.tests.cpp:<line number>: PASSED:
+  CHECK( stringify( -1e-30f ) == "-1.00000000e-30f" )
+with expansion:
+  "-1.00000000e-30f" == "-1.00000000e-30f"
+
+ToStringGeneral.tests.cpp:<line number>: PASSED:
+  CHECK( stringify( 0.0f ) == "0.0f" )
+with expansion:
+  "0.0f" == "0.0f"
+
+ToStringGeneral.tests.cpp:<line number>: PASSED:
+  CHECK( stringify( 0.000001f ) == "0.000001f" )
+with expansion:
+  "0.000001f" == "0.000001f"
+
+-------------------------------------------------------------------------------
 When checked exceptions are thrown they can be expected or unexpected
 -------------------------------------------------------------------------------
 Exception.tests.cpp:<line number>
@@ -20249,6 +20322,6 @@ Misc.tests.cpp:<line number>
 Misc.tests.cpp:<line number>: PASSED:
 
 ===============================================================================
-test cases:  456 |  336 passed |  96 failed | 6 skipped | 18 failed as expected
-assertions: 2433 | 2232 passed | 158 failed | 43 failed as expected
+test cases:  457 |  337 passed |  96 failed | 6 skipped | 18 failed as expected
+assertions: 2443 | 2242 passed | 158 failed | 43 failed as expected
 

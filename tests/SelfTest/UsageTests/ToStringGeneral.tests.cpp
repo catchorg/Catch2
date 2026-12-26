@@ -152,6 +152,28 @@ TEST_CASE("Precision of floating point stringification can be set", "[toString][
     }
 }
 
+TEST_CASE( "Very small floating point values are not stringified as zero",
+           "[toString][floatingPoint]" ) {
+    using Catch::Detail::stringify;
+
+    SECTION( "Doubles" ) {
+        CHECK( stringify( 1.5e-20 ) == "1.5000000000000001e-20" );
+        CHECK( stringify( -1.5e-20 ) == "-1.5000000000000001e-20" );
+        CHECK( stringify( 4.9406564584124654e-324 ) ==
+               "4.9406564584124654e-324" );
+        // Values that are representable in fixed notation are unchanged
+        CHECK( stringify( 0.0 ) == "0.0" );
+        CHECK( stringify( -0.0 ) == "-0.0" );
+        CHECK( stringify( 1e-10 ) == "0.0000000001" );
+    }
+    SECTION( "Floats" ) {
+        CHECK( stringify( 1e-30f ) == "1.00000000e-30f" );
+        CHECK( stringify( -1e-30f ) == "-1.00000000e-30f" );
+        CHECK( stringify( 0.0f ) == "0.0f" );
+        CHECK( stringify( 0.000001f ) == "0.000001f" );
+    }
+}
+
 namespace {
 
 struct WhatException : std::exception {
