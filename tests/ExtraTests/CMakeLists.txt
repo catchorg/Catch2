@@ -748,8 +748,13 @@ set_tests_properties(Warnings::InfiniteGenerators::SectionFilterWarns
 )
 
 
+add_executable(CleanupSingletonsNoAlloc ${TESTS_DIR}/X96-CleanupSingletonsNoAlloc.cpp)
+target_link_libraries(CleanupSingletonsNoAlloc PRIVATE Catch2::Catch2)
+add_test(NAME CleanupSingletonsNoAlloc COMMAND CleanupSingletonsNoAlloc)
+
 set(EXTRA_TEST_BINARIES
   AllSkipped
+  CleanupSingletonsNoAlloc
   PrefixedMacros
   DisabledMacros
   DisabledExceptions-DefaultHandler

@@ -14,8 +14,6 @@ namespace Catch {
     namespace {
         static auto getSingletons() -> std::vector<ISingleton*>*& {
             static std::vector<ISingleton*>* g_singletons = nullptr;
-            if( !g_singletons )
-                g_singletons = new std::vector<ISingleton*>();
             return g_singletons;
         }
     }
@@ -23,10 +21,15 @@ namespace Catch {
     ISingleton::~ISingleton() = default;
 
     void addSingleton(ISingleton* singleton ) {
-        getSingletons()->push_back( singleton );
+        auto& singletons = getSingletons();
+        if( !singletons )
+            singletons = new std::vector<ISingleton*>();
+        singletons->push_back( singleton );
     }
     void cleanupSingletons() {
         auto& singletons = getSingletons();
+        if( !singletons )
+            return;
         for( auto singleton : *singletons )
             delete singleton;
         delete singletons;
