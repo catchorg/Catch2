@@ -814,3 +814,78 @@ TEST_CASE( "MapGenerator can handle not default constructible types",
     REQUIRE( map_generator.next() );
     REQUIRE( map_generator.get().m_i == 3 );
 }
+
+TEST_CASE( "RepeatGenerator caches elements on next rather than get",
+           "[generators][repeat][approvals]" ) {
+    using namespace Catch::Generators;
+
+    SECTION( "Repeated get calls do not duplicate cached elements" ) {
+        auto gen = repeat( 3, values( { 1, 2 } ) );
+        int const& first_ref = gen.get();
+        REQUIRE( first_ref == 1 );
+        REQUIRE( &gen.get() == &first_ref );
+        REQUIRE( gen.get() == 1 );
+
+        std::vector<int> seen;
+        seen.push_back( gen.get() );
+        while ( gen.next() ) {
+            // Call get() twice per step to exercise idempotency across repeats
+            REQUIRE( gen.get() == gen.get() );
+            seen.push_back( gen.get() );
+        }
+        REQUIRE( seen == std::vector<int>{ 1, 2, 1, 2, 1, 2 } );
+    }
+
+    SECTION( "Skipping without calling get preserves repeated sequence" ) {
+        auto gen = repeat( 2, values( { 1, 2, 3 } ) );
+        gen.skipToNthElement( 3 );
+        std::vector<int> remaining;
+        remaining.push_back( gen.get() );
+        while ( gen.next() ) {
+            remaining.push_back( gen.get() );
+        }
+        REQUIRE( remaining == std::vector<int>{ 1, 2, 3 } );
+
+        auto gen_mid = repeat( 2, values( { 10, 20, 30 } ) );
+        gen_mid.skipToNthElement( 4 );
+        REQUIRE( gen_mid.get() == 20 );
+        REQUIRE( gen_mid.next() );
+        REQUIRE( gen_mid.get() == 30 );
+        REQUIRE_FALSE( gen_mid.next() );
+
+        auto gen_third = repeat( 3, values( { 1, 2 } ) );
+        gen_third.skipToNthElement( 5 );
+        REQUIRE( gen_third.get() == 2 );
+        REQUIRE_FALSE( gen_third.next() );
+
+        auto gen_single = repeat( 2, value( 42 ) );
+        gen_single.skipToNthElement( 1 );
+        REQUIRE( gen_single.get() == 42 );
+        REQUIRE_FALSE( gen_single.next() );
+
+        auto gen_once = repeat( 1, values( { 10, 20, 30 } ) );
+        gen_once.skipToNthElement( 2 );
+        REQUIRE( gen_once.get() == 30 );
+        REQUIRE_FALSE( gen_once.next() );
+
+        auto gen_oob = repeat( 2, values( { 1, 2 } ) );
+        REQUIRE_THROWS_AS( gen_oob.skipToNthElement( 4 ),
+                           Catch::GeneratorException );
+    }
+
+    SECTION( "Skipping into repeated MapGenerator evaluates each element once" ) {
+        int calls = 0;
+        auto mapper = [&calls]( int i ) {
+            ++calls;
+            return i * 10;
+        };
+        auto gen = repeat( 2, map( mapper, values( { 1, 2 } ) ) );
+        gen.skipToNthElement( 2 );
+        REQUIRE( calls == 2 );
+        REQUIRE( gen.get() == 10 );
+        REQUIRE( gen.next() );
+        REQUIRE( gen.get() == 20 );
+        REQUIRE_FALSE( gen.next() );
+        REQUIRE( calls == 2 );
+    }
+}

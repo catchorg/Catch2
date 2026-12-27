@@ -117,7 +117,7 @@ namespace Generators {
             "RepeatGenerator currently does not support bools"
             "because of std::vector<bool> specialization");
         GeneratorWrapper<T> m_generator;
-        mutable std::vector<T> m_returned;
+        std::vector<T> m_returned;
         size_t m_target_repeats;
         size_t m_current_repeat = 0;
         size_t m_repeat_index = 0;
@@ -134,8 +134,7 @@ namespace Generators {
 
         T const& get() const override {
             if (m_current_repeat == 0) {
-                m_returned.push_back(m_generator.get());
-                return m_returned.back();
+                return m_generator.get();
             }
             return m_returned[m_repeat_index];
         }
@@ -148,6 +147,9 @@ namespace Generators {
             // In the first case, we need to poke the underlying generator.
             // If it happily moves, we are left in that state, otherwise it is time to start reading from our cache
             if (m_current_repeat == 0) {
+                if (m_target_repeats > 1) {
+                    m_returned.push_back(m_generator.get());
+                }
                 const auto success = m_generator.next();
                 if (!success) {
                     ++m_current_repeat;
