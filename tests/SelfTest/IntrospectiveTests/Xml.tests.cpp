@@ -53,6 +53,15 @@ TEST_CASE( "XmlEncode", "[XML]" ) {
     }
 }
 
+TEST_CASE( "XmlEncode escapes leading CDATA closing delimiters",
+           "[XML][approvals]" ) {
+    CHECK( encode( "]]>" ) == "]]&gt;" );
+    CHECK( encode( "]]>text" ) == "]]&gt;text" );
+    CHECK( encode( "]]>]]>" ) == "]]&gt;]]&gt;" );
+    CHECK( encode( ">" ) == ">" );
+    CHECK( encode( "]>" ) == "]>" );
+}
+
 // Thanks to Peter Bindels (dascandy) for some of the tests
 TEST_CASE("XmlEncode: UTF-8", "[XML][UTF-8][approvals]") {
     SECTION("Valid utf-8 strings") {
