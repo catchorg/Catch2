@@ -53,6 +53,18 @@ TEST_CASE( "XmlEncode", "[XML]" ) {
     }
 }
 
+TEST_CASE( "XmlEncode escapes vertical tab and form feed",
+           "[XML][approvals]" ) {
+    // Neither is a valid XML 1.0 character, so they have to be escaped
+    // like the other control characters.
+    CHECK( encode( "[\x0B]" ) == "[\\x0B]" );
+    CHECK( encode( "[\x0C]" ) == "[\\x0C]" );
+    CHECK( encode( "[\x0B]", Catch::XmlEncode::ForAttributes ) == "[\\x0B]" );
+    CHECK( encode( "[\x0C]", Catch::XmlEncode::ForAttributes ) == "[\\x0C]" );
+    // Tab, line feed and carriage return are valid and are kept as they are
+    CHECK( encode( "[\t\n\r]" ) == "[\t\n\r]" );
+}
+
 // Thanks to Peter Bindels (dascandy) for some of the tests
 TEST_CASE("XmlEncode: UTF-8", "[XML][UTF-8][approvals]") {
     SECTION("Valid utf-8 strings") {
