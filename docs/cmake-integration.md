@@ -80,8 +80,8 @@ to your CMake module path.
 ### `Catch.cmake` and `CatchAddTests.cmake`
 
 `Catch.cmake` provides function `catch_discover_tests` to get tests from
-a target. This function works by running the resulting executable with
-`--list-test` flag, and then parsing the output to find all existing tests.
+a target. It runs the resulting executable with `--list-tests` and parses
+the JSON reporter output to register the discovered tests with CTest.
 
 #### Usage
 ```cmake
@@ -91,7 +91,7 @@ project(baz LANGUAGES CXX VERSION 0.0.1)
 
 find_package(Catch2 REQUIRED)
 add_executable(tests test.cpp)
-target_link_libraries(tests PRIVATE Catch2::Catch2)
+target_link_libraries(tests PRIVATE Catch2::Catch2WithMain)
 
 include(CTest)
 include(Catch)
@@ -134,8 +134,8 @@ catch_discover_tests(target
 
 * `TEST_SPEC arg1...`
 
-Specifies test cases, wildcarded test cases, tags and tag expressions to
-pass to the Catch executable alongside the `--list-test-names-only` flag.
+Filters discovery by test name, wildcard, tag, or tag expression.
+The filter is passed to the Catch executable when listing tests.
 
 
 * `EXTRA_ARGS arg1...`
