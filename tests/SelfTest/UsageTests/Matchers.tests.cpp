@@ -123,6 +123,16 @@ TEST_CASE( "String matchers", "[matchers]" ) {
                 EndsWith( " SuBsTrInG", Catch::CaseSensitive::No ) );
 }
 
+TEST_CASE( "ContainsSubstring matches empty target string",
+           "[matchers][approvals]" ) {
+    CHECK_THAT( "", ContainsSubstring( "" ) );
+    CHECK_THAT( "", ContainsSubstring( "", Catch::CaseSensitive::No ) );
+    CHECK_THAT( "non-empty", ContainsSubstring( "" ) );
+    CHECK_THAT( "non-empty", ContainsSubstring( "", Catch::CaseSensitive::No ) );
+    CHECK_THAT( "", !ContainsSubstring( "a" ) );
+    CHECK_THAT( "", !ContainsSubstring( "a", Catch::CaseSensitive::No ) );
+}
+
 TEST_CASE( "Contains string matcher", "[.][failing][matchers]" ) {
     CHECK_THAT( testStringForMatching(),
                 ContainsSubstring( "not there", Catch::CaseSensitive::No ) );
