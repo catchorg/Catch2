@@ -169,9 +169,10 @@ namespace Detail {
     }
 
     bool WithinRelMatcher::match(double const& matchee) const {
-        const auto relMargin = m_epsilon * (std::max)(std::fabs(matchee), std::fabs(m_target));
-        return marginComparison(matchee, m_target,
-                                std::isinf(relMargin)? 0 : relMargin);
+        const auto scale = (std::max)(std::fabs(matchee), std::fabs(m_target));
+        // Compare infinities exactly without multiplying infinity by zero.
+        const auto relMargin = std::isinf(scale) ? 0 : m_epsilon * scale;
+        return marginComparison(matchee, m_target, relMargin);
     }
 
     std::string WithinRelMatcher::describe() const {
