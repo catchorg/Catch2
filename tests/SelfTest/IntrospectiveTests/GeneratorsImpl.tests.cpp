@@ -20,6 +20,8 @@
 #include <catch2/generators/catch_generators_random.hpp>
 #include <catch2/generators/catch_generators_range.hpp>
 
+#include <cstdint>
+#include <limits>
 #include <vector>
 
 // Tests of generator implementation details
@@ -301,6 +303,42 @@ TEST_CASE("Generators internals", "[generators][internals]") {
 
 }
 
+
+TEST_CASE( "Integer ranges stop before the next step overflows",
+           "[generators][approvals]" ) {
+    using Catch::Generators::range;
+
+    SECTION( "Ascending unsigned range" ) {
+        auto gen = range<std::uint8_t>( 240, 255, 10 );
+        REQUIRE( gen.get() == 240 );
+        REQUIRE( gen.next() );
+        REQUIRE( gen.get() == 250 );
+        REQUIRE_FALSE( gen.next() );
+    }
+    SECTION( "Ascending signed range" ) {
+        constexpr auto highest = (std::numeric_limits<int>::max)();
+        auto gen = range( 0, highest, highest - 1 );
+        REQUIRE( gen.get() == 0 );
+        REQUIRE( gen.next() );
+        REQUIRE( gen.get() == highest - 1 );
+        REQUIRE_FALSE( gen.next() );
+    }
+    SECTION( "Descending signed range" ) {
+        auto gen = range<std::int8_t>( -98, -128, -25 );
+        REQUIRE( gen.get() == -98 );
+        REQUIRE( gen.next() );
+        REQUIRE( gen.get() == -123 );
+        REQUIRE_FALSE( gen.next() );
+    }
+    SECTION( "Most negative step" ) {
+        constexpr auto lowest = std::numeric_limits<int>::lowest();
+        auto gen = range( 1, lowest, lowest );
+        REQUIRE( gen.get() == 1 );
+        REQUIRE( gen.next() );
+        REQUIRE( gen.get() == lowest + 1 );
+        REQUIRE_FALSE( gen.next() );
+    }
+}
 
 // todo: uncopyable type used in a generator
 //  idea: uncopyable tag type for a stupid generator

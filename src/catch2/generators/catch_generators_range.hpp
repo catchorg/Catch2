@@ -12,6 +12,7 @@
 
 #include <cassert>
 #include <iterator>
+#include <limits>
 #include <type_traits>
 
 namespace Catch {
@@ -46,6 +47,14 @@ public:
     }
 
     bool next() override {
+        // A step that would overflow is already past the end of the range.
+        using Limits = std::numeric_limits<T>;
+        if ( Limits::is_integer &&
+             ( m_positive ? m_current > (Limits::max)() - m_step
+                          : m_current < (Limits::min)() - m_step ) ) {
+            return false;
+        }
+
         m_current += m_step;
         return (m_positive) ? (m_current < m_end) : (m_current > m_end);
     }
