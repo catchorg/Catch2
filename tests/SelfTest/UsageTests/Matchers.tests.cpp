@@ -579,6 +579,13 @@ TEST_CASE( "Floating point matchers that are problematic in approvals",
     REQUIRE_THAT( NAN, !( WithinAbs( NAN, 100 ) || WithinULP( NAN, 123 ) ) );
     REQUIRE_THAT( NAN, !WithinULP( NAN, 123 ) );
     REQUIRE_THAT( INFINITY, WithinRel( INFINITY ) );
+    CHECK_THAT( INFINITY, WithinRel( static_cast<float>( INFINITY ), 0.f ) );
+    CHECK_THAT( -INFINITY, WithinRel( static_cast<float>( -INFINITY ), 0.f ) );
+    CHECK_THAT( INFINITY, WithinRel( static_cast<double>( INFINITY ), 0. ) );
+    CHECK_THAT( -INFINITY, WithinRel( static_cast<double>( -INFINITY ), 0. ) );
+    CHECK_THAT( -INFINITY, !WithinRel( static_cast<double>( INFINITY ), 0. ) );
+    CHECK_THAT( 1., !WithinRel( static_cast<double>( INFINITY ), 0. ) );
+    CHECK_THAT( INFINITY, !WithinRel( 1., 0. ) );
     REQUIRE_THAT( -INFINITY, !WithinRel( INFINITY ) );
     REQUIRE_THAT( 1., !WithinRel( INFINITY ) );
     REQUIRE_THAT( INFINITY, !WithinRel( 1. ) );
