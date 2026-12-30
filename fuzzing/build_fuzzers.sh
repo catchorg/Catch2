@@ -5,12 +5,12 @@
 # By Paul Dreik 20200923
 set -exu
 
-CATCHROOT=$(readlink -f $(dirname $0)/..)
+CATCHROOT=$(readlink -f "$(dirname "$0")/..")
 
 
 BUILDDIR=$CATCHROOT/build-fuzzers
-mkdir -p $BUILDDIR
-cd $BUILDDIR
+mkdir -p "$BUILDDIR"
+cd "$BUILDDIR"
 
 if which /usr/lib/ccache/clang++ >/dev/null 2>&1 ; then
  CXX=/usr/lib/ccache/clang++
@@ -18,7 +18,7 @@ else
  CXX=clang++
 fi
 
-cmake $CATCHROOT \
+cmake "$CATCHROOT" \
   -DCMAKE_CXX_COMPILER=$CXX \
   -DCMAKE_CXX_FLAGS="-fsanitize=fuzzer-no-link,address,undefined -O3 -g" \
   -DCATCH_DEVELOPMENT_BUILD=On \
