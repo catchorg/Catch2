@@ -6,6 +6,7 @@
 
 // SPDX-License-Identifier: BSL-1.0
 //
+#include <catch2/benchmark/detail/catch_benchmark_stats.hpp>
 #include <catch2/catch_test_case_info.hpp>
 #include <catch2/catch_test_spec.hpp>
 #include <catch2/catch_version.hpp>
@@ -136,7 +137,8 @@ namespace Catch {
     }
 
     std::string JsonReporter::getDescription() {
-        return "Outputs listings as JSON. Test listing is Work-in-Progress!";
+        return "Outputs listings and test results as JSON. Test results are "
+               "Work-in-Progress!";
     }
 
     void JsonReporter::testRunStarting( TestRunInfo const& runInfo ) {
@@ -307,11 +309,69 @@ namespace Catch {
         // TODO: totals?
     }
 
+    void JsonReporter::benchmarkPreparing( StringRef name ) {
+        assert( isInside( Writer::Array ) );
+        auto& benchmark = startObject();
+        benchmark.write( "kind"_sr ).write( "benchmark"_sr );
+        benchmark.write( "name"_sr ).write( name );
+        startArray( "path"_sr );
+    }
 
-    void JsonReporter::benchmarkPreparing( StringRef name ) { (void)name; }
     void JsonReporter::benchmarkStarting( BenchmarkInfo const& ) {}
-    void JsonReporter::benchmarkEnded( BenchmarkStats<> const& ) {}
-    void JsonReporter::benchmarkFailed( StringRef error ) { (void)error; }
+
+    void JsonReporter::benchmarkEnded( BenchmarkStats<> const& stats ) {
+        endArray();
+        auto& benchmark = m_objectWriters.top();
+        {
+            auto details = benchmark.write( "details"_sr ).writeObject();
+            details.write( "samples"_sr ).write( stats.info.samples );
+            details.write( "resamples"_sr ).write( stats.info.resamples );
+            details.write( "iterations"_sr ).write( stats.info.iterations );
+            details.write( "clock-resolution"_sr )
+                .write( stats.info.clockResolution );
+            details.write( "estimated-duration"_sr )
+                .write( stats.info.estimatedDuration );
+        }
+        {
+            auto mean = benchmark.write( "mean"_sr ).writeObject();
+            mean.write( "value"_sr ).write( stats.mean.point.count() );
+            mean.write( "lower-bound"_sr )
+                .write( stats.mean.lower_bound.count() );
+            mean.write( "upper-bound"_sr )
+                .write( stats.mean.upper_bound.count() );
+            mean.write( "confidence-interval"_sr )
+                .write( stats.mean.confidence_interval );
+        }
+        {
+            auto deviation =
+                benchmark.write( "standard-deviation"_sr ).writeObject();
+            deviation.write( "value"_sr )
+                .write( stats.standardDeviation.point.count() );
+            deviation.write( "lower-bound"_sr )
+                .write( stats.standardDeviation.lower_bound.count() );
+            deviation.write( "upper-bound"_sr )
+                .write( stats.standardDeviation.upper_bound.count() );
+            deviation.write( "confidence-interval"_sr )
+                .write( stats.standardDeviation.confidence_interval );
+        }
+        {
+            auto outliers = benchmark.write( "outliers"_sr ).writeObject();
+            outliers.write( "variance"_sr ).write( stats.outlierVariance );
+            outliers.write( "low-mild"_sr ).write( stats.outliers.low_mild );
+            outliers.write( "low-severe"_sr )
+                .write( stats.outliers.low_severe );
+            outliers.write( "high-mild"_sr ).write( stats.outliers.high_mild );
+            outliers.write( "high-severe"_sr )
+                .write( stats.outliers.high_severe );
+        }
+        endObject();
+    }
+
+    void JsonReporter::benchmarkFailed( StringRef error ) {
+        endArray();
+        m_objectWriters.top().write( "error"_sr ).write( error );
+        endObject();
+    }
 
     void JsonReporter::listReporters(
         std::vector<ReporterDescription> const& descriptions ) {
