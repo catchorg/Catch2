@@ -160,9 +160,8 @@ def run_test(baseName, args):
 
     print(args)
     rawResultsPath = get_rawResultsPath(baseName)
-    f = open(rawResultsPath, 'w')
-    subprocess.call(args, stdout=f, stderr=f)
-    f.close()
+    with open(rawResultsPath, 'w') as output:
+        subprocess.call(args, stdout=output, stderr=output)
 
 
 def check_outputs(baseName):
@@ -171,12 +170,10 @@ def check_outputs(baseName):
     baselinesPath = get_baselinesPath(baseName)
     filteredResultsPath = get_filteredResultsPath(baseName)
 
-    rawFile = io.open(rawResultsPath, 'r', encoding='utf-8', errors='surrogateescape')
-    filteredFile = io.open(filteredResultsPath, 'w', encoding='utf-8', errors='surrogateescape')
-    for line in rawFile:
-        filteredFile.write(filterLine(line, 'compact' in baseName).rstrip() + "\n")
-    filteredFile.close()
-    rawFile.close()
+    with io.open(rawResultsPath, 'r', encoding='utf-8', errors='surrogateescape') as rawFile:
+        with io.open(filteredResultsPath, 'w', encoding='utf-8', errors='surrogateescape') as filteredFile:
+            for line in rawFile:
+                filteredFile.write(filterLine(line, 'compact' in baseName).rstrip() + "\n")
 
     os.remove(rawResultsPath)
     print()
