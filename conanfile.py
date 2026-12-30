@@ -103,7 +103,6 @@ class CatchConan(ConanFile):
         cmake = CMake(self)
         cmake.install()
         rmdir(self, os.path.join(self.package_folder, "share"))
-        rmdir(self, os.path.join(self.package_folder, "lib", "cmake"))
         copy(self, "*.cmake", src=os.path.join(self.export_sources_folder, "extras"),
                               dst=os.path.join(self.package_folder, "lib", "cmake", "Catch2"))
 
@@ -113,6 +112,8 @@ class CatchConan(ConanFile):
         self.cpp_info.set_property("cmake_file_name", "Catch2")
         self.cpp_info.set_property("cmake_target_name", "Catch2::Catch2WithMain")
         self.cpp_info.set_property("pkg_config_name", "catch2-with-main")
+        # Use Catch2's own config to support multi-config generators.
+        self.cpp_info.set_property("cmake_find_mode", "none")
 
         # Catch2
         self.cpp_info.components["catch2base"].set_property("cmake_file_name", "Catch2::Catch2")
