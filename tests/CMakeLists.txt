@@ -186,6 +186,16 @@ set_tests_properties(List::Tests::Output PROPERTIES
   FAIL_REGULAR_EXPRESSION "Hidden Test"
 )
 
+
+# The CTest reporter provides one prefixed, tab-separated record per test.
+string(ASCII 9 _CTestTab)
+add_test(NAME List::Tests::CTestReporter
+  COMMAND $<TARGET_FILE:SelfTest> --list-tests --reporter ctest "Factorials are computed"
+)
+set_tests_properties(List::Tests::CTestReporter PROPERTIES
+  PASS_REGULAR_EXPRESSION "TEST${_CTestTab}Factorials are computed${_CTestTab}\"Factorials are computed\"${_CTestTab}factorial"
+)
+
 add_test(NAME VerbosityIsPerReporter COMMAND $<TARGET_FILE:SelfTest> --list-tests --verbosity high --reporter console::verbosity=quiet)
 set_tests_properties(VerbosityIsPerReporter
   PROPERTIES

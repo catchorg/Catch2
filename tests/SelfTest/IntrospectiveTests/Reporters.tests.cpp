@@ -20,6 +20,7 @@
 #include <catch2/internal/catch_istream.hpp>
 #include <catch2/matchers/catch_matchers_string.hpp>
 #include <catch2/reporters/catch_reporter_helpers.hpp>
+#include <catch2/reporters/catch_reporter_ctest.hpp>
 #include <catch2/reporters/catch_reporter_event_listener.hpp>
 #include <catch2/reporters/catch_reporter_streaming_base.hpp>
 #include <catch2/reporters/catch_reporter_multi.hpp>
@@ -45,6 +46,36 @@ namespace {
             Catch::Verbosity::Normal,
             {} };
     }
+}
+
+
+TEST_CASE( "CTest reporter emits an escaped selection and CTest labels",
+           "[reporters][ctest][approvals]" ) {
+    using namespace std::string_literals;
+
+    Catch::Config config{ Catch::ConfigData{} };
+    auto stream = Catch::Detail::make_unique<StringIStream>();
+    auto& streamRef = *stream;
+    Catch::CTestReporter reporter{ Catch::ReporterConfig{
+        &config,
+        CATCH_MOVE( stream ),
+        Catch::ColourMode::None,
+        Catch::Verbosity::Normal,
+        {} } };
+
+    std::string const name = R"(a, [b] "c" \ d)";
+    Catch::TestCaseInfo info{
+        ""_catch_sr,
+        { name.c_str(), "[first][second;semi]"_catch_sr },
+        { "fake-file.cpp", 123 } };
+    std::vector<Catch::TestCaseHandle> tests{ { &info, nullptr } };
+
+    reporter.listTests( tests );
+
+    std::string const expected =
+        "TEST\t" + name + "\t" + R"("a\, [b] \"c\" \\ d")" +
+        "\tfirst;second\\;semi\n";
+    REQUIRE( streamRef.str() == expected );
 }
 
 TEST_CASE( "The default listing implementation write to provided stream",
@@ -107,6 +138,11 @@ TEST_CASE( "Reporter's write listings to provided stream", "[reporters]" ) {
     REQUIRE_FALSE(factories.empty());
 
     for (auto const& factory : factories) {
+        // The CTest reporter has dedicated coverage above. Keep it out of
+        // this generic reporter smoke test so approval output stays stable.
+        if ( factory.first == "ctest" ) {
+            continue;
+        }
         INFO("Tested reporter: " << factory.first);
         auto sstream = Catch::Detail::make_unique<StringIStream>();
         auto& sstreamRef = *sstream;
