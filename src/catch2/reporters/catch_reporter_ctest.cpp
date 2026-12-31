@@ -9,6 +9,7 @@
 #include <catch2/reporters/catch_reporter_ctest.hpp>
 #include <catch2/reporters/catch_reporter_helpers.hpp>
 
+#include <ostream>
 #include <string>
 
 namespace Catch {
@@ -52,8 +53,8 @@ namespace Catch {
         std::vector<TestCaseHandle> const& tests ) {
         for ( auto const& test : tests ) {
             auto const& info = test.getTestCaseInfo();
-            m_stream << "TEST\\t" << info.name << '\\t'
-                     << serializeTestName( info.name ) << '\\t';
+            m_stream << "TEST\t" << info.name << '\t'
+                     << serializeTestName( info.name ) << '\t';
 
             bool firstTag = true;
             for ( auto const& tag : info.tags ) {
@@ -63,7 +64,7 @@ namespace Catch {
                 firstTag = false;
                 writeTag( m_stream, tag.original );
             }
-            m_stream << '\\n';
+            m_stream << '\n';
         }
     }
 } // namespace Catch
