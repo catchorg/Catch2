@@ -141,13 +141,13 @@ def check_ctest_reporter(build_path: str):
     )
     special_records = [
         line for line in special_listing.stdout.splitlines()
-        if line.startswith('TEST\\t@Script[')
+        if line.startswith('TEST\t@Script[')
     ]
     assert len(special_records) == 1, (
         "Could not find the special-character test in CTest listing. "
         f"stdout: {special_listing.stdout!r}"
     )
-    fields = special_records[0].split('\\t')
+    fields = special_records[0].split('\t')
     assert len(fields) == 4, special_records[0]
     round_trip = subprocess.run(
         [executable, '--list-tests', '--reporter', 'ctest', fields[2]],
@@ -157,7 +157,7 @@ def check_ctest_reporter(build_path: str):
     )
     round_trip_records = [
         line for line in round_trip.stdout.splitlines()
-        if line.startswith('TEST\\t')
+        if line.startswith('TEST\t')
     ]
     assert round_trip_records == [special_records[0]], (
         "The serialized test selection did not select exactly its source test. "
