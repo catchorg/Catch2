@@ -6,21 +6,17 @@
 // SPDX-License-Identifier: BSL-1.0
 
 #include <catch2/catch_test_case_info.hpp>
-#include <catch2/interfaces/catch_interfaces_registry_hub.hpp>
-#include <catch2/internal/catch_test_spec_parser.hpp>
 #include <catch2/reporters/catch_reporter_ctest.hpp>
 #include <catch2/reporters/catch_reporter_helpers.hpp>
 
-#include <sstream>
 #include <string>
 
 namespace Catch {
     namespace {
         std::string serializeTestName( std::string const& name ) {
-            // Parse a quoted test name, escaping the two characters that are
-            // meaningful inside Catch2's quoted-name syntax. Streaming the
-            // resulting TestSpec then guarantees the filter is round-trippable
-            // according to Catch2's own parser and serializer.
+            // CTest's selection field uses Catch2's quoted test-name syntax.
+            // Escape backslashes, commas (which separate test-spec filters),
+            // and quotes (which delimit quoted names).
             std::string filter = "\"";
             for ( char c : name ) {
                 if ( c == '\\' || c == ',' || c == '"' ) {
@@ -29,11 +25,7 @@ namespace Catch {
                 filter += c;
             }
             filter += '"';
-
-            TestSpecParser parser{ getRegistryHub().getTagAliasRegistry() };
-            std::ostringstream serialized;
-            serialized << parser.parse( filter ).testSpec();
-            return serialized.str();
+            return filter;
         }
 
         void writeTag( std::ostream& out, StringRef tag ) {
@@ -60,8 +52,8 @@ namespace Catch {
         std::vector<TestCaseHandle> const& tests ) {
         for ( auto const& test : tests ) {
             auto const& info = test.getTestCaseInfo();
-            m_stream << "TEST\t" << info.name << '\t'
-                     << serializeTestName( info.name ) << '\t';
+            m_stream << "TEST\\t" << info.name << '\\t'
+                     << serializeTestName( info.name ) << '\\t';
 
             bool firstTag = true;
             for ( auto const& tag : info.tags ) {
@@ -71,7 +63,7 @@ namespace Catch {
                 firstTag = false;
                 writeTag( m_stream, tag.original );
             }
-            m_stream << '\n';
+            m_stream << '\\n';
         }
     }
 } // namespace Catch
