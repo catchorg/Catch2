@@ -85,7 +85,7 @@ For example:
 ```cmake
 discover_tests(COMMAND $<TARGET_FILE:my_tests>
   DISCOVERY_ARGS --list-tests --reporter ctest
-  DISCOVERY_MATCH "^TEST\\t([^\\t]+)\\t([^\\t]+)\\t(.*)$"
+  DISCOVERY_MATCH "^TEST\t([^\t]+)\t([^\t]+)\t(.*)$"
   TEST_NAME "\\1"
   TEST_ARGS "\\2"
   TEST_PROPERTIES
