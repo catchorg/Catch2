@@ -184,15 +184,21 @@ namespace Catch {
 
                 static sample jackknife( double ( *estimator )( double const*,
                                                                 double const* ),
-                                         double* first,
-                                         double* last ) {
-                    const auto second = first + 1;
+                                         double const* first,
+                                         double const* last ) {
+                    std::vector<double> copy( first, last );
                     sample results;
-                    results.reserve( static_cast<size_t>( last - first ) );
+                    if ( copy.empty() ) {
+                        return results;
+                    }
+                    results.reserve( copy.size() );
+                    auto copy_first = copy.data();
+                    auto copy_last = copy_first + copy.size();
+                    const auto second = copy_first + 1;
 
-                    for ( auto it = first; it != last; ++it ) {
-                        std::iter_swap( it, first );
-                        results.push_back( estimator( second, last ) );
+                    for ( auto it = copy_first; it != copy_last; ++it ) {
+                        std::iter_swap( it, copy_first );
+                        results.push_back( estimator( second, copy_last ) );
                     }
 
                     return results;

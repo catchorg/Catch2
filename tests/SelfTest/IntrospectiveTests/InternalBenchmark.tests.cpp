@@ -391,6 +391,25 @@ TEST_CASE("analyse no analysis", "[benchmark]") {
     CHECK(analysis.outlier_variance == 0);
 }
 
+TEST_CASE("analyse_samples does not mutate or corrupt samples", "[approvals][benchmark]") {
+    constexpr size_t sample_count = 100;
+    std::vector<double> original( sample_count );
+    std::iota( original.begin(), original.end(), 1.0 );
+
+    bool unchanged = true;
+    for ( int run = 0; run < 100; ++run ) {
+        std::vector<double> samples = original;
+        auto analysis = Catch::Benchmark::Detail::analyse_samples(
+            0.95, 100, samples.data(), samples.data() + samples.size() );
+        (void)analysis;
+        if ( samples != original ) {
+            unchanged = false;
+            break;
+        }
+    }
+    REQUIRE( unchanged );
+}
+
 TEST_CASE("run_for_at_least, int", "[benchmark]") {
     manual_clock::duration time(100);
 
