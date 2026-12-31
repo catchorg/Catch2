@@ -5,7 +5,7 @@ Reporters are a customization point for most of Catch2's output, e.g.
 formatting and writing out [assertions (whether passing or failing),
 sections, test cases, benchmarks, and so on](reporter-events.md#top).
 
-Catch2 comes with a bunch of reporters by default (currently 9), and
+Catch2 comes with a bunch of reporters by default (currently 10), and
 you can also write your own reporter. Because multiple reporters can
 be active at the same time, your own reporters do not even have to handle
 all reporter event, just the ones you are interested in, e.g. benchmarks.
@@ -69,6 +69,39 @@ printed out from tests as it is being written, but instead it is written
 out in batch after each runthrough of a test case is finished.
 
 
+
+
+## CTest generic test discovery
+
+Catch2 provides a dedicated `ctest` reporter for CMake's generic
+`discover_tests()` command (available starting with CMake 4.4). It emits one
+record per test, prefixed with `TEST` and followed by tab-separated fields:
+the test name, a Catch2-escaped selection expression, and the test's tags as
+semicolon-separated CTest labels. The prefix allows CTest to ignore unrelated
+stdout, such as output from static constructors.
+
+For example:
+
+```cmake
+discover_tests(COMMAND $<TARGET_FILE:my_tests>
+  DISCOVERY_ARGS --list-tests --reporter ctest
+  DISCOVERY_MATCH "^TEST\\t([^\\t]+)\\t([^\\t]+)\\t(.*)$"
+  TEST_NAME "\\1"
+  TEST_ARGS "\\2"
+  TEST_PROPERTIES
+    LABELS "\\3"
+    SKIP_RETURN_CODE 4
+)
+```
+
+The selection expression is serialized by Catch2 itself, rather than
+reconstructed by a CMake script. Tags containing semicolons are escaped so
+they remain a single CTest label. Because `discover_tests()` parses output
+one line at a time and this protocol uses tabs as field separators, test names or tags
+containing literal tabs or line breaks cannot be represented by this
+integration. The existing JSON-based `catch_discover_tests()` helper remains
+available for projects that need its broader name handling or its additional
+options.
 
 ## Writing your own reporter
 

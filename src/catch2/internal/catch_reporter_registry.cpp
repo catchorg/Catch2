@@ -13,6 +13,7 @@
 #include <catch2/reporters/catch_reporter_automake.hpp>
 #include <catch2/reporters/catch_reporter_compact.hpp>
 #include <catch2/reporters/catch_reporter_console.hpp>
+#include <catch2/reporters/catch_reporter_ctest.hpp>
 #include <catch2/reporters/catch_reporter_json.hpp>
 #include <catch2/reporters/catch_reporter_junit.hpp>
 #include <catch2/reporters/catch_reporter_registrars.hpp>
@@ -36,6 +37,8 @@ namespace Catch {
             Detail::make_unique<ReporterFactory<AutomakeReporter>>();
         m_impl->factories["compact"] =
             Detail::make_unique<ReporterFactory<CompactReporter>>();
+        m_impl->factories["ctest"] =
+            Detail::make_unique<ReporterFactory<CTestReporter>>();
         m_impl->factories["console"] =
             Detail::make_unique<ReporterFactory<ConsoleReporter>>();
         m_impl->factories["JUnit"] =

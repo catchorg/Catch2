@@ -103,6 +103,69 @@ def get_test_names(build_path: str) -> List[TestInfo]:
     return tests
 
 
+
+def check_ctest_reporter(build_path: str):
+    # The static constructor in register-tests.cpp intentionally writes to
+    # stdout. The distinctive TEST prefix lets CTest ignore that unrelated
+    # output while still discovering the selected test.
+    config_path = "Debug" if os.name == 'nt' else ""
+    executable = os.path.join(build_path, config_path, 'tests')
+    result = subprocess.run(
+        [executable, '--list-tests', '--reporter', 'ctest', 'Some test'],
+        capture_output=True,
+        check=True,
+        text=True
+    )
+
+    records = [line for line in result.stdout.splitlines()
+               if line.startswith('TEST\t')]
+    expected = 'TEST\tSome test\t"Some test"\t'
+    assert records == [expected], (
+        "Unexpected CTest reporter output.\n"
+        f"stdout: {result.stdout!r}\n"
+        f"records: {records!r}"
+    )
+    assert 'Hello' in result.stdout and 'Hullo' in result.stdout, (
+        "The reporter test did not exercise unrelated startup output"
+    )
+
+    # The fixture's first test name includes brackets, a semicolon, quotes,
+    # and backslashes. Re-run the listing with the emitted selection
+    # expression to verify that the serialized filter selects that test.
+    special_listing = subprocess.run(
+        [executable, '--list-tests', '--reporter', 'ctest',
+         '[script regressions]'],
+        capture_output=True,
+        check=True,
+        text=True
+    )
+    special_records = [
+        line for line in special_listing.stdout.splitlines()
+        if line.startswith('TEST\\t@Script[')
+    ]
+    assert len(special_records) == 1, (
+        "Could not find the special-character test in CTest listing. "
+        f"stdout: {special_listing.stdout!r}"
+    )
+    fields = special_records[0].split('\\t')
+    assert len(fields) == 4, special_records[0]
+    round_trip = subprocess.run(
+        [executable, '--list-tests', '--reporter', 'ctest', fields[2]],
+        capture_output=True,
+        check=True,
+        text=True
+    )
+    round_trip_records = [
+        line for line in round_trip.stdout.splitlines()
+        if line.startswith('TEST\\t')
+    ]
+    assert round_trip_records == [special_records[0]], (
+        "The serialized test selection did not select exactly its source test. "
+        f"expected: {special_records[0]!r}; "
+        f"actual: {round_trip_records!r}"
+    )
+
+
 def get_ctest_listing(build_path):
     old_path = os.getcwd()
     os.chdir(build_path)
@@ -265,6 +328,7 @@ if __name__ == '__main__':
     sources_dir = os.path.dirname(os.path.abspath(sys.argv[0]))
 
     build_path = build_project(sources_dir, output_base_path, catch2_path)
+    check_ctest_reporter(build_path)
 
     raw_catch_test_names = get_test_names(build_path)
     catch_test_names = escape_catch2_test_names(raw_catch_test_names)
