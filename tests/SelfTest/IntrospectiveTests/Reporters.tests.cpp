@@ -50,7 +50,7 @@ namespace {
 
 
 TEST_CASE( "CTest reporter emits an escaped selection and CTest labels",
-           "[reporters][ctest]" ) {
+           "[reporters][ctest][approvals]" ) {
     using namespace std::string_literals;
 
     Catch::Config config{ Catch::ConfigData{} };
@@ -138,6 +138,11 @@ TEST_CASE( "Reporter's write listings to provided stream", "[reporters]" ) {
     REQUIRE_FALSE(factories.empty());
 
     for (auto const& factory : factories) {
+        // The CTest reporter has dedicated coverage above. Keep it out of
+        // this generic reporter smoke test so approval output stays stable.
+        if ( factory.first == "ctest" ) {
+            continue;
+        }
         INFO("Tested reporter: " << factory.first);
         auto sstream = Catch::Detail::make_unique<StringIStream>();
         auto& sstreamRef = *sstream;
