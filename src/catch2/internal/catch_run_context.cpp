@@ -771,14 +771,7 @@ namespace Catch {
         } CATCH_CATCH_ANON (TestSkipException&) {
             // This just means the test was explicitly skipped
         } CATCH_CATCH_ALL {
-            // Under CATCH_CONFIG_FAST_COMPILE, unexpected exceptions under REQUIRE assertions
-            // are reported without translation at the point of origin.
-            if ( m_shouldReportUnexpected ) {
-                AssertionReaction dummyReaction;
-                handleUnexpectedInflightException( makeDummyAssertionInfo(),
-                                                   translateActiveException(),
-                                                   dummyReaction );
-            }
+            handleUncaughtException();
         }
         updateTotalsFromAtomics();
         Counts assertions = m_totals.assertions - prevAssertions;
@@ -807,6 +800,42 @@ namespace Catch {
 
         m_activeTestCase->invoke();
     }
+
+    void RunContext::handleUncaughtException() {
+        // Under CATCH_CONFIG_FAST_COMPILE, unexpected exceptions under REQUIRE assertions
+        // are reported without translation at the point of origin.
+        if ( m_shouldReportUnexpected ) {
+            AssertionReaction dummyReaction;
+            handleUnexpectedInflightException( makeDummyAssertionInfo(),
+                                               translateActiveException(),
+                                               dummyReaction );
+        } else {
+            // The early-reported exception has now been caught and handled.
+            // Reset the flag so that any subsequent exception (e.g. from a
+            // fixture destructor) will still be reported.
+            m_shouldReportUnexpected = true;
+        }
+    }
+
+    namespace Detail {
+        void handleTestInvokerUncaughtException() {
+#if !defined( CATCH_CONFIG_DISABLE_EXCEPTIONS )
+            try {
+                throw;
+            } catch ( TestFailureException& ) {
+                throw;
+            } catch ( TestSkipException& ) {
+                throw;
+            } catch ( ... ) {
+                if ( auto* capture = getCurrentContext().getResultCapture() ) {
+                    static_cast<RunContext*>( capture )->handleUncaughtException();
+                } else {
+                    throw;
+                }
+            }
+#endif
+        }
+    } // namespace Detail
 
     void RunContext::handleUnfinishedSections() {
         // If sections ended prematurely due to an exception we stored their

@@ -8,6 +8,7 @@
 #ifndef CATCH_TEST_REGISTRY_HPP_INCLUDED
 #define CATCH_TEST_REGISTRY_HPP_INCLUDED
 
+#include <catch2/internal/catch_compiler_capabilities.hpp>
 #include <catch2/internal/catch_config_static_analysis_support.hpp>
 #include <catch2/internal/catch_source_line_info.hpp>
 #include <catch2/internal/catch_noncopyable.hpp>
@@ -28,6 +29,10 @@
 
 namespace Catch {
 
+namespace Detail {
+    void handleTestInvokerUncaughtException();
+}
+
 template<typename C>
 class TestInvokerAsMethod final : public ITestInvoker {
     void (C::*m_testAsMethod)();
@@ -37,7 +42,11 @@ public:
 
     void invoke() const override {
         C obj;
-        (obj.*m_testAsMethod)();
+        CATCH_TRY {
+            (obj.*m_testAsMethod)();
+        } CATCH_CATCH_ALL {
+            Detail::handleTestInvokerUncaughtException();
+        }
     }
 };
 

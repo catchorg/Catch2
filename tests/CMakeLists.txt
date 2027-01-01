@@ -634,6 +634,48 @@ set_tests_properties("Reporters::JUnit::NamespacesAreNormalized"
     PASS_REGULAR_EXPRESSION "testcase classname=\"SelfTest(\.exe)?\\.A\\.B\\.TestClass\""
 )
 
+add_test(NAME "RegressionCheck-2868::TestCaseMethod"
+  COMMAND
+    $<TARGET_FILE:SelfTest>
+      "TEST_CASE_METHOD uncaught exception message is retrieved before fixture destruction"
+)
+set_tests_properties("RegressionCheck-2868::TestCaseMethod"
+  PROPERTIES
+    PASS_REGULAR_EXPRESSION "fixture is still alive"
+    FAIL_REGULAR_EXPRESSION "fixture was already destroyed"
+)
+
+add_test(NAME "RegressionCheck-2868::MethodAsTestCase"
+  COMMAND
+    $<TARGET_FILE:SelfTest>
+      "METHOD_AS_TEST_CASE uncaught exception message is retrieved before fixture destruction"
+)
+set_tests_properties("RegressionCheck-2868::MethodAsTestCase"
+  PROPERTIES
+    PASS_REGULAR_EXPRESSION "fixture is still alive"
+    FAIL_REGULAR_EXPRESSION "fixture was already destroyed"
+)
+
+add_test(NAME "RegressionCheck-2868::ThrowingConstructor"
+  COMMAND
+    $<TARGET_FILE:SelfTest>
+      "TEST_CASE_METHOD handles throwing fixture constructor"
+)
+set_tests_properties("RegressionCheck-2868::ThrowingConstructor"
+  PROPERTIES
+    PASS_REGULAR_EXPRESSION "fixture constructor failed"
+)
+
+add_test(NAME "RegressionCheck-2868::ThrowingDestructorAfterUncaughtException"
+  COMMAND
+    $<TARGET_FILE:SelfTest>
+      "TEST_CASE_METHOD handles throwing fixture destructor after uncaught exception"
+)
+set_tests_properties("RegressionCheck-2868::ThrowingDestructorAfterUncaughtException"
+  PROPERTIES
+    PASS_REGULAR_EXPRESSION "test body failed.*fixture destructor failed"
+)
+
 if(CATCH_ENABLE_CONFIGURE_TESTS)
   foreach(testName "DefaultReporter" "Disable" "DisableStringification"
                     "ExperimentalRedirect")

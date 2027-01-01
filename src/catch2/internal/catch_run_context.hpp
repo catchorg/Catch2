@@ -107,12 +107,14 @@ namespace Catch {
         bool aborting() const;
 
     private:
+        friend void Detail::handleTestInvokerUncaughtException();
         void assertionPassedFastPath( SourceLineInfo lineInfo );
         // Update the non-thread-safe m_totals from the atomic assertion counts.
         void updateTotalsFromAtomics();
 
         void runCurrentTest();
         void invokeActiveTestCase();
+        void handleUncaughtException();
 
         bool testForMissingAssertions( Counts& assertions );
 
