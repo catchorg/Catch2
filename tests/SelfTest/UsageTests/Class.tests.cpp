@@ -13,6 +13,10 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/catch_template_test_macros.hpp>
 #include <array>
+#include <cstdlib>
+#include <exception>
+#include <memory>
+#include <stdexcept>
 
 namespace {
 
@@ -156,4 +160,81 @@ TEST_CASE_METHOD( A::B::TestClass,
                   "A TEST_CASE_METHOD testing junit classname normalization",
                   "[class][approvals]" ) {
     SUCCEED();
+}
+
+namespace {
+    struct ExceptionLifetimeFixture {
+        struct State {
+            bool alive = true;
+        };
+        std::shared_ptr<State> state = std::make_shared<State>();
+
+        ~ExceptionLifetimeFixture() {
+            state->alive = false;
+        }
+
+        struct ErrorUsingFixture : std::exception {
+            std::shared_ptr<State> state;
+            explicit ErrorUsingFixture( std::shared_ptr<State> const& s ):
+                state( s ) {}
+            const char* what() const noexcept override {
+                return state->alive ? "fixture is still alive"
+                                    : "fixture was already destroyed";
+            }
+        };
+
+        void throwUsingFixture() {
+            throw ErrorUsingFixture( state );
+        }
+    };
+
+    struct ThrowingConstructorFixture {
+        ThrowingConstructorFixture() {
+            throw std::runtime_error( "fixture constructor failed" );
+        }
+        ~ThrowingConstructorFixture() {
+            std::abort();
+        }
+    };
+
+    struct ThrowingDestructorFixture {
+        ~ThrowingDestructorFixture() noexcept( false ) {
+            throw std::runtime_error( "fixture destructor failed" );
+        }
+    };
+} // namespace
+
+TEST_CASE_METHOD( Fixture,
+                  "TEST_CASE_METHOD constructs a fresh fixture for each section",
+                  "[class][approvals]" ) {
+    REQUIRE( m_a == 1 );
+    SECTION( "First section mutates fixture" ) {
+        m_a = 2;
+        REQUIRE( m_a == 2 );
+    }
+    SECTION( "Second section observes fresh fixture" ) {
+        REQUIRE( m_a == 1 );
+    }
+}
+
+TEST_CASE_METHOD( ExceptionLifetimeFixture,
+                  "TEST_CASE_METHOD uncaught exception message is retrieved before fixture destruction",
+                  "[.][class][approvals][!throws]" ) {
+    throw ErrorUsingFixture( state );
+}
+
+METHOD_AS_TEST_CASE( ExceptionLifetimeFixture::throwUsingFixture,
+                     "METHOD_AS_TEST_CASE uncaught exception message is retrieved before fixture destruction",
+                     "[.][class][approvals][!throws]" )
+
+TEST_CASE_METHOD( ThrowingConstructorFixture,
+                  "TEST_CASE_METHOD handles throwing fixture constructor",
+                  "[.][class][approvals][!throws]" ) {
+    SUCCEED();
+}
+
+TEST_CASE_METHOD( ThrowingDestructorFixture,
+                  "TEST_CASE_METHOD handles throwing fixture destructor after uncaught exception",
+                  "[.][class][approvals][!throws]" ) {
+    throw std::runtime_error( "test body failed" );
 }
